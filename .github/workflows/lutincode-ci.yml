@@ -1,13 +1,18 @@
-name: CI
+name: LutinCode CI
 
 on:
   push:
     branches: [main]
+    paths: ["lutincode/**", ".github/workflows/lutincode-ci.yml"]
   pull_request:
+    paths: ["lutincode/**"]
 
 jobs:
   tests:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lutincode
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

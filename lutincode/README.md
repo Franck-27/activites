@@ -17,7 +17,7 @@ Aucune référence chrétienne. Aucun compte, aucun serveur, aucun cookie : la p
 
 ## Jouer en ligne
 
-Lien GitHub Pages : **https://techno-snt.github.io/lutincode/**
+Lien GitHub Pages : **https://franck-27.github.io/activites/lutincode/** (si Pages est activé sur ce dépôt)
 
 ## Lancer le jeu
 
