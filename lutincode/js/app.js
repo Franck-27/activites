@@ -95,7 +95,7 @@ function afficherAccueil() {
 }
 
 function rendreSelectionLutin() {
-  document.querySelectorAll(".skin-card").forEach((carte) => {
+  document.querySelectorAll(".carte-lutin").forEach((carte) => {
     carte.setAttribute("aria-checked", String(carte.dataset.skin === etat.skin));
   });
   $("badge-lutin").textContent = `Lutin : ${etat.skin.toUpperCase()}`;
@@ -375,7 +375,7 @@ function gererClavierEditeur(evt) {
 // Démarrage
 // ----------------------------------------------------------------------
 function brancherEvenements() {
-  document.querySelectorAll(".skin-card").forEach((carte) => {
+  document.querySelectorAll(".carte-lutin").forEach((carte) => {
     carte.addEventListener("click", () => {
       etat.skin = carte.dataset.skin === "f" ? "f" : "m";
       sauvegarder();

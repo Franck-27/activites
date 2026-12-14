@@ -18,8 +18,9 @@ async function charger() {
   const py = await loadPyodide({ indexURL: PYODIDE_INDEX });
   py.FS.mkdirTree("/home/pyodide/lutin");
   for (const fichier of FICHIERS_MOTEUR) {
-    const reponse = await fetch(new URL(`../../py/lutin/${fichier}`, self.location));
-    if (!reponse.ok) throw new Error(`Fichier du moteur introuvable : ${fichier}`);
+    const url = new URL(`../../py/lutin/${fichier}`, self.location);
+    const reponse = await fetch(url);
+    if (!reponse.ok) throw new Error(`Fichier du moteur introuvable (${reponse.status}) : ${url.href}`);
     py.FS.writeFile(`/home/pyodide/lutin/${fichier}`, await reponse.text());
   }
   py.runPython("import sys\nsys.path.insert(0, '/home/pyodide')\nimport lutin.runner as runner");
