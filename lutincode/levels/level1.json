@@ -1,0 +1,40 @@
+{
+  "id": 1,
+  "titre": "Les bûches du village",
+  "notion": "boucle_for_sans_compteur",
+  "notion_detail": "repeter_n",
+  "situation": "parcours_repetitif",
+  "description": "Des bûches bloquent le chemin. Sauter par-dessus chacune demande toujours les mêmes gestes : répète-les !",
+  "decor": "foret_sapins",
+  "objectif": "atteindre le coffre à cadeaux",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    ".SB.B.BP........"
+  ],
+  "max_lignes": 5,
+  "aleatoire": {},
+  "fonctions_disponibles": [
+    "avancer",
+    "reculer",
+    "sauter",
+    "descendre",
+    "ouvrir",
+    "imprimer",
+    "attendre"
+  ],
+  "solution_exemple": "for _ in range(3):\n    sauter()\n    avancer()\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "Chaque bûche se passe de la même façon : sauter, avancer, avancer.",
+    "Une boucle `for _ in range(3):` répète ces trois actions trois fois.",
+    "Tu peux écrire : `for _ in range(3):`, puis les trois actions indentées, puis `ouvrir()`."
+  ]
+}

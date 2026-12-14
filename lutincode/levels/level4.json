@@ -1,0 +1,59 @@
+{
+  "id": 4,
+  "titre": "Le mur et le panneau",
+  "notion": "conditionnelle_if_else",
+  "notion_detail": "if_else_panneau",
+  "situation": "parcours_aleatoire",
+  "description": "Un mur bloque la route. Le panneau indique s'il est haut ou bas : lis-le et choisis le bon saut.",
+  "decor": "chemin_glace",
+  "objectif": "atteindre le coffre à cadeaux",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "....!...........",
+    ".....?..........",
+    ".....?..........",
+    ".....M..........",
+    ".....M..........",
+    ".....M..........",
+    "..T.SM..P......."
+  ],
+  "max_lignes": 8,
+  "aleatoire": {
+    "sens": {
+      "choix": [
+        "haut",
+        "bas"
+      ],
+      "symbole": "?",
+      "table": {
+        "haut": {
+          "?": "M",
+          "!": "."
+        },
+        "bas": {
+          "?": ".",
+          "!": "M"
+        }
+      }
+    }
+  },
+  "fonctions_disponibles": [
+    "avancer",
+    "reculer",
+    "sauter",
+    "descendre",
+    "ouvrir",
+    "imprimer",
+    "attendre",
+    "lire_panneau"
+  ],
+  "solution_exemple": "if lire_panneau() == \"haut\":\n    sauter(6)\nelse:\n    sauter(4)\navancer()\navancer()\navancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "Le panneau dit `haut` ou `bas` : c'est la hauteur du mur.",
+    "Lis le panneau avec `lire_panneau()` et compare-le à `\"haut\"` avec `if`.",
+    "Si le mur est haut, il faut sauter de 6 cases ; s'il est bas, de 4 cases seulement."
+  ]
+}

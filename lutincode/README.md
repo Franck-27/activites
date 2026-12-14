@@ -1,0 +1,155 @@
+# LutinCode
+
+Un jeu sérieux de plateforme pour apprendre à programmer, dans un village de Noël imaginaire.
+Le joueur guide un lutin case par case et écrit son programme :
+
+- **Mode Python** (`?mode=python`, 2nde / 1re) : on écrit du Python dans un éditeur.
+- **Mode Blocs** (`?mode=blocs`, 3e) : on assemble des blocs inspirés de Scratch ; le Python généré est visible.
+
+Les deux modes partagent **le même moteur, les mêmes niveaux et le même rendu**. Seule la façon d'écrire le programme change.
+
+Inspiration pédagogique : [Pyrates](https://py-rates.fr/) (déplacement case par case, piles d'obstacles en variable,
+messages en français, progression par notions). Aucun niveau ni décor n'est repris.
+
+Aucune référence chrétienne. Aucun compte, aucun serveur, aucun cookie : la progression est dans le navigateur de l'élève.
+
+---
+
+## Jouer en ligne
+
+Lien GitHub Pages : **https://techno-snt.github.io/lutincode/**
+
+## Lancer le jeu
+
+Le jeu est 100 % statique. Pour le tester en local :
+
+```bash
+python3 -m http.server 8080
+# puis ouvrir http://localhost:8080/?mode=python  ou  ?mode=blocs
+```
+
+Liens utiles :
+
+- `?mode=python` ou `?mode=blocs` : choix du mode.
+- `&niveau=3` : ouvre directement le niveau 3.
+- `&seed=123` : fixe la carte aléatoire (utile pour le débogage ou pour comparer deux élèves).
+
+**Connexion internet nécessaire** la première fois : Python (Pyodide) et Blockly sont chargés depuis le CDN jsDelivr.
+Le navigateur les garde ensuite en cache.
+
+### Déploiement (GitHub Pages)
+
+Placer `index.html`, `css/`, `js/`, `py/`, `levels/`, `data/` et `assets/` à la racine du dépôt,
+puis activer GitHub Pages sur la branche `main`, dossier `/ (root)`.
+
+---
+
+## Organisation du projet
+
+```text
+index.html                 page unique (accueil, jeu, fenêtre de victoire)
+css/style.css              styles (mode sombre automatique, responsive)
+js/app.js                  contrôleur : accueil, niveaux, exécution, sauvegarde
+js/render.js               rendu Canvas 960 x 640 et rejeu animé du journal d'actions
+js/runner.js               pont avec le Web Worker (délai de 10 s, arrêt, erreur réseau)
+js/workers/pyodide-worker.js  charge Pyodide et exécute le moteur Python
+js/blocs/blockly-setup.js  espace Blockly et définition des blocs du jeu (CDN)
+js/blocs/generator.js      blocs -> Python (pur JavaScript, testé)
+js/ui.js, js/storage.js    console, indices, aide-mémoire, sauvegarde locale
+py/lutin/engine.py         règles du jeu : grille, gravité, actions, victoire
+py/lutin/levels.py         tirage aléatoire d'un niveau (graine reproductible)
+py/lutin/errors.py         traduction des erreurs Python en français
+py/lutin/runner.py         point d'entrée : préparer un niveau, exécuter un programme
+levels/level1.json ... level8.json   les 8 niveaux (données)
+data/api.json, data/memo.json        aide-mémoire des fonctions et mémo Scratch -> Python
+assets/                    sprites et décors (pixel art, 60 x 60 px par case)
+docs/brief-assets.md       cahier des charges pour régénérer les graphismes
+tests/python/              tests du moteur et de tous les niveaux (CPython)
+tests/js/blocs.test.mjs    tests du générateur de blocs (Node)
+tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
+```
+
+---
+
+## Les règles du jeu
+
+- Grille de **16 × 10 cases** ; le lutin occupe une case entière. `x` va de 0 (gauche) à 15 (droite), `y` de 0 (haut) à 9 (sol).
+- **Gravité** : après `avancer()`, `reculer()` ou `descendre()`, le lutin tombe tant que la case en dessous est vide.
+- **Saut vertical** : `sauter(n)` monte de `n` cases, sans gravité jusqu'à la prochaine action.
+- Un obstacle ou un plafond arrête le lutin : le programme s'arrête et un message en français explique pourquoi.
+- `ouvrir()` gagne si le coffre est sur la case du lutin ou à côté.
+
+| Fonction | Rôle |
+|---|---|
+| `avancer()` / `reculer()` | déplacement d'une case, puis gravité |
+| `sauter(n)` / `descendre(n)` | déplacement vertical de `n` cases (1 par défaut) |
+| `detruire()` | détruit la guirlande juste devant |
+| `ouvrir()` | ouvre le coffre (victoire) |
+| `attendre()` / `imprimer(msg)` | pause d'une image / message dans la console |
+| `lire_carte()` | renvoie la hauteur `n` de la pile de paquets |
+| `lire_panneau()` | renvoie `"haut"` ou `"bas"` |
+| `devant_est_guirlande()` | `True` si une guirlande bloque le passage |
+
+### Les niveaux
+
+| # | Titre | Notion | Solution en bref |
+|---|---|---|---|
+| 1 | Les bûches du village | `for` sans compteur | répéter `sauter`, `avancer`, `avancer` |
+| 2 | Le pont de flocons | `for` sans compteur (variante) | répéter `sauter(3)`, `avancer`, `avancer` |
+| 3 | La pile de paquets | variable (`lire_carte`) | `n = lire_carte()` puis `sauter(n + 1)` |
+| 4 | Le mur et le panneau | `if` / `else` | `if lire_panneau() == "haut":` saut de 6 ou de 4 |
+| 5 | L'escalier de glace | `for` avec compteur | `for i in range(1, 5):` avec `sauter(i)` |
+| 6 | Les replats de guirlandes | `for` avec compteur (variante) | même motif, replats séparés par des trous |
+| 7 | Les guirlandes à détruire | `while` | `while devant_est_guirlande():` `detruire()` `avancer()` |
+| 8 | Le chemin du sapin géant | combinaison | pile, panneau et guirlandes enchaînés |
+
+**Aléatoire** : chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil. Hauteur de la pile (niveaux 3 et 8),
+sens du panneau (4 et 8), nombre de guirlandes (7 et 8). La hauteur `n` se voit sur la pile (on peut compter les paquets) ;
+elle ne s'écrit nulle part en texte, et `lire_carte()` ou `lire_panneau()` sont les seules façons de la lire dans le programme.
+Le navigateur ne reçoit jamais la valeur tirée elle-même : seulement la grille déjà dessinée.
+
+**Étoiles** : ⭐ niveau réussi ; ⭐⭐ réussi avec au plus 2 lignes de plus que la solution de référence ; ⭐⭐⭐ réussi avec une solution aussi courte que la référence.
+
+**Limite de lignes** : niveaux 1-2 : 5 lignes ; 3-4 : 8 ; 5-6 : 10 ; 7-8 : pas de limite (comptées hors lignes vides et commentaires).
+
+---
+
+## Décisions d'architecture (compléments à la fiche de cadrage)
+
+**ADR-13 — Moteur écrit en Python (au lieu de JavaScript).**
+La fiche prévoyait un moteur JavaScript partagé et un worker Pyodide qui exécute le code.
+Ici, le moteur est en Python et s'exécute dans le même worker Pyodide. Raisons :
+(1) le moteur se teste directement avec Python (`python3 -m unittest`), sans navigateur ;
+(2) le code de l'élève et le moteur parlent la même langue, donc les messages d'erreur sont justes ;
+(3) JavaScript ne fait plus que l'affichage : il reçoit un journal d'actions et le rejoue.
+Le rendu, l'éditeur et la sauvegarde restent en JavaScript.
+
+**Tests** : `unittest` (Python) et `node --test` (JavaScript) au lieu de Vitest et Playwright, pour ne rien installer.
+Le banc d'essai du rendu (`tests/e2e/harness.html`) rejoue des journaux produits par le vrai moteur.
+
+**Niveau 6** : l'idée de la fiche (décalage et zigzag) est réalisée sous forme de replats séparés par des trous.
+Sa solution reprend le motif de sauts du niveau 5, mais la carte impose un autre enchaînement de sauts.
+
+---
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests/python -v   # moteur, niveaux (40 graines), messages d'erreur
+node --test tests/js/blocs.test.mjs               # générateur de blocs (et ses solutions)
+```
+
+Vérifié automatiquement : chaque niveau est résolu par sa solution d'exemple et par ses variantes sur 40 graines ;
+les mauvaises solutions échouent ; les messages d'erreur sont en français ; la boucle infinie est arrêtée ;
+le générateur de blocs produit exactement les solutions des niveaux 1, 3, 4, 5 et 7.
+
+**Non vérifié dans l'environnement de développement** (pas d'accès au CDN) : l'exécution réelle de Pyodide et
+de Blockly dans le navigateur. Il faut ouvrir le jeu avec une connexion internet pour le confirmer.
+
+---
+
+## Prochaines étapes
+
+- Guide pédagogique (tranche 9) : solutions commentées et conseils de mise en place en classe.
+- Traduction anglaise (`js/i18n/`) : prévue, non réalisée.
+- Son optionnel, animations de fin de niveau plus soignées.

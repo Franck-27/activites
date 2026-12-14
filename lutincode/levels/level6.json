@@ -1,0 +1,40 @@
+{
+  "id": 6,
+  "titre": "Les replats de guirlandes",
+  "notion": "boucle_for_avec_compteur",
+  "notion_detail": "range_decale",
+  "situation": "parcours_structure",
+  "description": "Des guirlandes forment des replats séparés par des trous. La hauteur augmente à chaque replat.",
+  "decor": "atelier",
+  "objectif": "atteindre le coffre à cadeaux",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "........D.......",
+    "......D.D.......",
+    "....D.D.D.......",
+    ".SD.D.D.D.P....."
+  ],
+  "max_lignes": 10,
+  "aleatoire": {},
+  "fonctions_disponibles": [
+    "avancer",
+    "reculer",
+    "sauter",
+    "descendre",
+    "ouvrir",
+    "imprimer",
+    "attendre"
+  ],
+  "solution_exemple": "for i in range(1, 5):\n    sauter(i)\n    avancer()\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "Entre deux replats, il y a un trou : saute, puis avance deux fois.",
+    "La hauteur du saut est `i` et change à chaque tour de boucle.",
+    "Essaie `for i in range(1, 5):` avec `sauter(i)`, `avancer()`, `avancer()`."
+  ]
+}

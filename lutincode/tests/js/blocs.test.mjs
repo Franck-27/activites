@@ -1,0 +1,129 @@
+// Tests du générateur Blocs -> Python (node --test tests/js)
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { blocsVersPython, nomVariable } from "../../js/blocs/generator.js";
+
+const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const niveau = (n) => JSON.parse(readFileSync(path.join(racine, "levels", `level${n}.json`), "utf8"));
+
+// Faux blocs : même interface que Blockly (type, getFieldValue, getInputTargetBlock, getNextBlock).
+function bloc(type, { champs = {}, entrees = {}, suivant = null } = {}) {
+  return {
+    type,
+    getFieldValue: (nom) => champs[nom],
+    getInputTargetBlock: (nom) => entrees[nom] ?? null,
+    getNextBlock: () => suivant,
+  };
+}
+// Construit une suite de blocs liés par « suivant », dans l'ordre donné.
+function suite(...blocs) {
+  const copies = blocs.map((b) => ({ ...b }));
+  copies.forEach((c, i) => {
+    c.getNextBlock = () => copies[i + 1] ?? null;
+  });
+  return copies[0];
+}
+const avancer = () => bloc("lutin_avancer");
+const sauter = (h) => bloc("lutin_sauter", h === undefined ? {} : { entrees: { HAUTEUR: h } });
+const ouvrir = () => bloc("lutin_ouvrir");
+const nombre = (n) => bloc("valeur_nombre", { champs: { N: n } });
+
+// Équivalence : le Python généré à partir des blocs doit être celui des solutions de niveau.
+function lignesSolution(n) {
+  return niveau(n).solution_exemple;
+}
+
+test("nomVariable garde un identifiant valide, sinon n", () => {
+  assert.equal(nomVariable("hauteur"), "hauteur");
+  assert.equal(nomVariable("for"), "n");
+  assert.equal(nomVariable("2x"), "n");
+  assert.equal(nomVariable(""), "n");
+});
+
+test("niveau 1 : répéter 3 fois (sauter, avancer, avancer) puis ouvrir", () => {
+  const boucle = bloc("controle_repeter", {
+    champs: { N: 3 },
+    entrees: { DO: suite(sauter(), avancer(), avancer()) },
+  });
+  const code = blocsVersPython([suite(boucle, ouvrir())]);
+  assert.equal(code, lignesSolution(1));
+});
+
+test("niveau 3 : variable n = lire_carte(), puis sauter(n + 1)", () => {
+  const plus = bloc("valeur_plus", {
+    entrees: {
+      A: bloc("valeur_variable", { champs: { VAR: "n" } }),
+      B: nombre(1),
+    },
+  });
+  const code = blocsVersPython([
+    suite(
+      bloc("variable_mettre", { champs: { VAR: "n" }, entrees: { VALEUR: bloc("valeur_lire_carte") } }),
+      sauter(plus),
+      avancer(),
+      avancer(),
+      avancer(),
+      ouvrir(),
+    ),
+  ]);
+  assert.equal(code, lignesSolution(3));
+});
+
+test("niveau 4 : si lire_panneau() == \"haut\" alors sauter(6) sinon sauter(4)", () => {
+  const cond = bloc("valeur_comparer", {
+    champs: { OP: "==" },
+    entrees: {
+      A: bloc("valeur_lire_panneau"),
+      B: bloc("valeur_texte", { champs: { T: "haut" } }),
+    },
+  });
+  const si = bloc("controle_si_sinon", {
+    entrees: {
+      CONDITION: cond,
+      DO: suite(sauter(nombre(6))),
+      ELSE: suite(sauter(nombre(4))),
+    },
+  });
+  const code = blocsVersPython([suite(si, avancer(), avancer(), avancer(), ouvrir())]);
+  assert.equal(code, lignesSolution(4));
+});
+
+test("niveau 7 : tant que devant_est_guirlande() : détruire, avancer", () => {
+  const boucle = bloc("controle_tant_que", {
+    entrees: {
+      CONDITION: bloc("valeur_devant_guirlande"),
+      DO: suite(bloc("lutin_detruire"), avancer()),
+    },
+  });
+  const code = blocsVersPython([suite(avancer(), boucle, ouvrir())]);
+  assert.equal(code, lignesSolution(7));
+});
+
+test("corps vide : pass, et entrée manquante : valeur par défaut", () => {
+  const code = blocsVersPython([
+    bloc("controle_repeter", { champs: { N: 2 } }),
+    bloc("lutin_sauter"),
+  ]);
+  assert.equal(code, "for _ in range(2):\n    pass\nsauter()");
+});
+
+test("espace de travail vide : programme vide", () => {
+  assert.equal(blocsVersPython([]), "");
+});
+
+test("opérateur de comparaison refusé s'il n'est pas dans la liste", () => {
+  const cond = bloc("valeur_comparer", { champs: { OP: "; drop" }, entrees: {} });
+  assert.throws(() => blocsVersPython([bloc("controle_si", { entrees: { CONDITION: cond } })]));
+});
+
+test("boucle avec compteur : for i in range(a, b)", () => {
+  const boucle = bloc("controle_repeter_avec", {
+    champs: { VAR: "i", DEBUT: 1, FIN: 5 },
+    entrees: { DO: suite(sauter(bloc("valeur_variable", { champs: { VAR: "i" } })), avancer(), avancer()) },
+  });
+  const code = blocsVersPython([suite(boucle, ouvrir())]);
+  assert.equal(code, lignesSolution(5));
+});

@@ -1,0 +1,436 @@
+/**
+ * Contrôleur principal de LutinCode : accueil, niveaux, éditeur (Python ou Blocs),
+ * exécution, animation, sauvegarde et fenêtre de victoire.
+ *
+ * Mode : ?mode=python (défaut) ou ?mode=blocs. Niveau : ?niveau=3. Graine : ?seed=123.
+ */
+
+import { PythonRunner } from "./runner.js";
+import { chargerSprites, Scene, jouerEvenements } from "./render.js";
+import { Console, rendreIndices, rendreAideApi, rendreMemo, el } from "./ui.js";
+import {
+  lire, ecrire, niveauDebloque, meilleuresEtoiles, exporterProgression,
+} from "./storage.js";
+import { creerEditeurBlocs } from "./blocs/blockly-setup.js";
+import { nombreDeLignes } from "./blocs/generator.js";
+
+const NB_NIVEAUX = 8;
+const DELAI_DEBOUNCE_MS = 400;
+const params = new URLSearchParams(window.location.search);
+const MODE = params.get("mode") === "blocs" ? "blocs" : "python";
+const SEED_IMPOSEE = Number.isInteger(Number(params.get("seed"))) && params.get("seed") !== null
+  ? Number(params.get("seed"))
+  : null;
+const NIVEAU_DEMANDE = Number(params.get("niveau")) || null;
+const RALENTI = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.4 : 1;
+
+const $ = (id) => document.getElementById(id);
+
+let etat = lire();
+let sprites = null;
+const cacheNiveaux = new Map();
+let niveau = null;       // données JSON du niveau courant
+let niveauJson = null;   // même chose, sous forme de texte (pour le worker)
+let grilleDepart = null; // grille résolue (renvoyée par Python, sans valeur secrète)
+let graine = null;
+let scene = null;
+let editeurBlocs = null;
+let sauvegardeEnAttente = null;
+let occupe = false;
+
+const runner = new PythonRunner({ onStatus: (texte) => { $("statut-python").textContent = texte; } });
+const consoleJeu = new Console($("console-liste"));
+
+// ----------------------------------------------------------------------
+// Sauvegarde
+// ----------------------------------------------------------------------
+function sauvegarder() {
+  ecrire(etat);
+}
+
+function sauvegarderDifferee() {
+  clearTimeout(sauvegardeEnAttente);
+  sauvegardeEnAttente = setTimeout(sauvegarder, DELAI_DEBOUNCE_MS);
+}
+
+// ----------------------------------------------------------------------
+// Niveaux et graines
+// ----------------------------------------------------------------------
+async function chargerNiveau(id) {
+  if (!cacheNiveaux.has(id)) {
+    const reponse = await fetch(`./levels/level${id}.json`);
+    if (!reponse.ok) throw new Error(`Niveau ${id} introuvable`);
+    cacheNiveaux.set(id, await reponse.json());
+  }
+  return cacheNiveaux.get(id);
+}
+
+function nouvelleGraine() {
+  return 1 + Math.floor(Math.random() * 2147483646);
+}
+
+function graineDuNiveau(id) {
+  if (SEED_IMPOSEE !== null) return SEED_IMPOSEE;
+  if (!etat.seeds[id]) {
+    etat.seeds[id] = nouvelleGraine();
+    sauvegarder();
+  }
+  return etat.seeds[id];
+}
+
+// ----------------------------------------------------------------------
+// Accueil
+// ----------------------------------------------------------------------
+function afficherAccueil() {
+  $("ecran-jeu").hidden = true;
+  $("ecran-accueil").hidden = false;
+  rendreSelectionLutin();
+  rendreListeNiveaux();
+  const premiereNonFaite = [...Array(NB_NIVEAUX)].map((_, i) => i + 1)
+    .find((id) => niveauDebloque(etat, id) && meilleuresEtoiles(etat, id) === 0);
+  const bouton = $("btn-commencer");
+  bouton.textContent = premiereNonFaite ? "Continuer l'aventure" : "Recommencer depuis le début";
+  bouton.onclick = () => ouvrirNiveau(premiereNonFaite || 1);
+  $("btn-reprendre").hidden = !Object.keys(etat.brouillons).length;
+}
+
+function rendreSelectionLutin() {
+  document.querySelectorAll(".skin-card").forEach((carte) => {
+    carte.setAttribute("aria-checked", String(carte.dataset.skin === etat.skin));
+  });
+  $("badge-lutin").textContent = `Lutin : ${etat.skin.toUpperCase()}`;
+  if (scene) scene.skin = etat.skin;
+}
+
+function rendreListeNiveaux() {
+  const liste = $("liste-niveaux");
+  liste.replaceChildren();
+  for (let id = 1; id <= NB_NIVEAUX; id++) {
+    const debloque = niveauDebloque(etat, id);
+    const etoiles = meilleuresEtoiles(etat, id);
+    const texteEtoiles = "★".repeat(etoiles) + "☆".repeat(3 - etoiles);
+    liste.append(
+      el("li", {}, [
+        el("button", {
+          type: "button",
+          class: "niveau-carte",
+          disabled: !debloque,
+          onclick: () => ouvrirNiveau(id),
+          "aria-label": `Niveau ${id}${debloque ? "" : ", verrouillé"}, ${etoiles} étoile${etoiles > 1 ? "s" : ""} sur 3`,
+        }, [
+          el("span", { class: "niveau-numero", text: String(id) }),
+          el("span", { class: "niveau-titre", text: debloque ? "" : "Verrouillé" }),
+          el("span", { class: "niveau-etoiles", "aria-hidden": "true", text: debloque ? texteEtoiles : "🔒" }),
+        ]),
+      ])
+    );
+  }
+}
+
+// ----------------------------------------------------------------------
+// Jeu
+// ----------------------------------------------------------------------
+async function ouvrirNiveau(id, { forcer = false } = {}) {
+  if (!forcer && !niveauDebloque(etat, id)) return;
+  if (occupe) return;
+  let donnees;
+  try {
+    donnees = await chargerNiveau(id);
+  } catch (err) {
+    alert(`Le niveau ${id} n'a pas pu être chargé. Vérifie ta connexion et réessaie.`);
+    return;
+  }
+  niveau = donnees;
+  niveauJson = JSON.stringify(donnees);
+  graine = graineDuNiveau(id);
+
+  $("ecran-accueil").hidden = true;
+  $("ecran-jeu").hidden = false;
+  $("titre-niveau").textContent = `Niveau ${id} · ${donnees.titre}`;
+  $("objectif-niveau").textContent = `${donnees.description} Objectif : ${donnees.objectif}.`;
+  $("badge-graine").textContent = `Carte n° ${graine}`;
+  $("badge-mode").textContent = MODE === "blocs" ? "Mode Blocs" : "Mode Python";
+  $("lien-mode-autre").href = `?mode=${MODE === "blocs" ? "python" : "blocs"}&niveau=${id}`;
+  $("lien-mode-autre").textContent = MODE === "blocs" ? "Passer en mode Python" : "Passer en mode Blocs";
+  $("lien-mode-autre").hidden = false;
+
+  consoleJeu.vider();
+  rendreIndices($("liste-indices"), donnees.indices, Math.max(0, etat.indices_utilises[id] || 0));
+  mettreAJourBoutonIndice();
+  rendreAideApi($("liste-api"), await chargerJson("./data/api.json"), donnees.fonctions_disponibles);
+  rendreMemo($("corps-memo"), await chargerJson("./data/memo.json"), id);
+
+  $("zone-python").hidden = MODE !== "python";
+  $("zone-blocs").hidden = MODE !== "blocs";
+  if (MODE === "python") {
+    $("editeur").value = etat.brouillons[`python:${id}`] ?? "";
+    mettreAJourCompteLignes();
+  } else {
+    await initialiserBlocs(id);
+  }
+
+  if (!scene) {
+    scene = new Scene($("canvas-jeu"), sprites);
+  }
+  scene.skin = etat.skin;
+  demarrerBoucleDessin();
+  await preparerNiveau();
+  $("editeur").focus({ preventScroll: true });
+  history.replaceState(null, "", `?mode=${MODE}&niveau=${id}${SEED_IMPOSEE !== null ? `&seed=${SEED_IMPOSEE}` : ""}`);
+}
+
+async function chargerJson(url) {
+  const reponse = await fetch(url);
+  return reponse.json();
+}
+
+async function preparerNiveau() {
+  try {
+    const resultat = await runner.preparer(niveauJson, graine);
+    grilleDepart = resultat.grille;
+    scene.setNiveau({ grille: grilleDepart, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    $("btn-reessayer").hidden = true;
+  } catch (err) {
+    consoleJeu.ajouter("erreur", err.message);
+    $("btn-reessayer").hidden = false;
+  }
+}
+
+async function initialiserBlocs(id) {
+  const conteneur = $("espace-blocs");
+  if (!editeurBlocs) {
+    try {
+      editeurBlocs = await creerEditeurBlocs(conteneur, {
+        surChangement: (code) => {
+          $("apercu-python").textContent = code || "# Les blocs apparaîtront ici en Python.";
+          $("compte-lignes").textContent = `Lignes : ${nombreDeLignes(code)} / ${niveau.max_lignes ?? "∞"}`;
+          if (niveau) {
+            etat.brouillons[`blocs:${niveau.id}`] = editeurBlocs.sauvegarder();
+            sauvegarderDifferee();
+          }
+        },
+      });
+    } catch (err) {
+      consoleJeu.ajouter("erreur", err.message);
+      return;
+    }
+  }
+  const brouillon = etat.brouillons[`blocs:${id}`];
+  if (brouillon) editeurBlocs.charger(brouillon);
+  else editeurBlocs.vider();
+  editeurBlocs.redimensionner();
+}
+
+function codeCourant() {
+  if (MODE === "blocs") return editeurBlocs ? editeurBlocs.code() : "";
+  return $("editeur").value;
+}
+
+function mettreAJourCompteLignes() {
+  const n = nombreDeLignes(codeCourant());
+  const max = niveau?.max_lignes ?? "∞";
+  $("compte-lignes").textContent = `Lignes : ${n} / ${max}`;
+}
+
+function mettreAJourBoutonIndice() {
+  const id = niveau?.id;
+  const utilises = etat.indices_utilises[id] || 0;
+  const total = niveau?.indices?.length || 0;
+  $("btn-indice").disabled = !niveau || utilises >= total;
+  $("btn-indice").textContent = utilises >= total ? "Plus d'indice" : `Indice (${utilises}/${total})`;
+}
+
+function verrouiller(actif) {
+  occupe = actif;
+  $("btn-executer").disabled = actif;
+  $("btn-arreter").disabled = !actif;
+  $("btn-reinitialiser").disabled = actif;
+  $("btn-nouvelle-carte").disabled = actif;
+}
+
+function demarrerBoucleDessin() {
+  if (demarrerBoucleDessin.active) return;
+  demarrerBoucleDessin.active = true;
+  const boucle = (t) => {
+    if (scene) scene.dessiner(t);
+    requestAnimationFrame(boucle);
+  };
+  requestAnimationFrame(boucle);
+}
+
+async function executer() {
+  if (occupe || !niveau) return;
+  if (MODE === "blocs" && !editeurBlocs) {
+    consoleJeu.ajouter("erreur", "L'éditeur de blocs n'est pas disponible. Vérifie ta connexion, ou passe en mode Python.");
+    return;
+  }
+  const code = codeCourant();
+  if (!code.trim()) {
+    consoleJeu.ajouter("erreur", "Ton programme est vide. Écris au moins une action !");
+    return;
+  }
+  verrouiller(true);
+  consoleJeu.vider();
+  consoleJeu.ajouter("info", "Ton lutin se met en route…");
+  try {
+    const res = await runner.executer(code, niveauJson, graine);
+    scene.setNiveau({ grille: grilleDepart, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    await jouerEvenements(scene, res.evenements, { ralenti: RALENTI });
+
+    for (const texte of res.impressions) consoleJeu.ajouter("info", texte);
+    for (const lecture of res.lectures) {
+      consoleJeu.ajouter("lecture", `${lecture.fonction}() renvoie ${lecture.valeur}`);
+    }
+    if (res.erreur) {
+      consoleJeu.ajouter("erreur", res.erreur.message, res.erreur.ligne);
+    }
+    if (res.gagne) {
+      consoleJeu.ajouter("succes", "Coffre ouvert : bravo !");
+      enregistrerReussite(res.etoiles);
+      afficherVictoire(res.etoiles);
+    }
+  } catch (err) {
+    if (err.code === "arret") {
+      // Arrêt demandé par l'élève : le message est déjà affiché par le bouton.
+    } else if (err.code === "timeout") {
+      consoleJeu.ajouter("erreur", "Ton programme a dépassé le temps imparti (10 s). Vérifie qu'aucune boucle ne tourne indéfiniment.");
+      scene.setNiveau({ grille: grilleDepart, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    } else {
+      consoleJeu.ajouter("erreur", err.message);
+    }
+  } finally {
+    verrouiller(false);
+  }
+}
+
+function enregistrerReussite(etoiles) {
+  const id = niveau.id;
+  etat.etoiles[id] = Math.max(etoiles, etat.etoiles[id] || 0);
+  sauvegarder();
+}
+
+function afficherVictoire(etoiles) {
+  const dialogue = $("victoire");
+  $("victoire-etoiles").textContent = "★".repeat(etoiles) + "☆".repeat(3 - etoiles);
+  $("victoire-etoiles").setAttribute("aria-label", `${etoiles} étoile${etoiles > 1 ? "s" : ""} sur 3`);
+  const suivant = niveau.id < NB_NIVEAUX ? niveau.id + 1 : null;
+  $("victoire-texte").textContent = etoiles === 3
+    ? "Solution très compacte : bien joué !"
+    : etoiles === 2
+      ? "Réussi ! Essaie avec un programme plus court pour gagner une étoile de plus."
+      : "Réussi ! Essaie d'écrire une solution plus courte.";
+  $("sapin-geant").hidden = niveau.id !== NB_NIVEAUX;
+  $("btn-niveau-suivant").hidden = !suivant;
+  $("btn-niveau-suivant").onclick = () => {
+    dialogue.close();
+    ouvrirNiveau(suivant);
+  };
+  $("btn-rejouer").onclick = () => dialogue.close();
+  dialogue.showModal();
+}
+
+// ----------------------------------------------------------------------
+// Indices, console, aide, réinitialisation
+// ----------------------------------------------------------------------
+function revelerIndice() {
+  const id = niveau.id;
+  const utilises = etat.indices_utilises[id] || 0;
+  if (utilises >= niveau.indices.length) return;
+  etat.indices_utilises[id] = utilises + 1;
+  sauvegarder();
+  rendreIndices($("liste-indices"), niveau.indices, utilises + 1);
+  mettreAJourBoutonIndice();
+}
+
+function reinitialiserCode() {
+  if (MODE === "blocs" && editeurBlocs) editeurBlocs.vider();
+  else $("editeur").value = "";
+  if (niveau) delete etat.brouillons[`${MODE}:${niveau.id}`];
+  sauvegarder();
+  mettreAJourCompteLignes();
+}
+
+function nouvelleCarte() {
+  if (!niveau) return;
+  graine = nouvelleGraine();
+  etat.seeds[niveau.id] = graine;
+  sauvegarder();
+  $("badge-graine").textContent = `Carte n° ${graine}`;
+  preparerNiveau();
+}
+
+function gererClavierEditeur(evt) {
+  if (evt.key === "Tab" && !evt.shiftKey) {
+    evt.preventDefault();
+    const zone = evt.target;
+    const debut = zone.selectionStart;
+    zone.setRangeText("    ", debut, zone.selectionEnd, "end");
+  } else if (evt.key === "Enter" && (evt.ctrlKey || evt.metaKey)) {
+    evt.preventDefault();
+    executer();
+  }
+}
+
+// ----------------------------------------------------------------------
+// Démarrage
+// ----------------------------------------------------------------------
+function brancherEvenements() {
+  document.querySelectorAll(".skin-card").forEach((carte) => {
+    carte.addEventListener("click", () => {
+      etat.skin = carte.dataset.skin === "f" ? "f" : "m";
+      sauvegarder();
+      rendreSelectionLutin();
+    });
+  });
+  $("btn-reprendre").addEventListener("click", () => {
+    const dernier = Object.keys(etat.brouillons).map((c) => Number(c.split(":")[1]))
+      .filter(Boolean).sort((a, b) => b - a)[0];
+    ouvrirNiveau(dernier && niveauDebloque(etat, dernier) ? dernier : 1);
+  });
+  $("btn-accueil").addEventListener("click", afficherAccueil);
+  $("btn-executer").addEventListener("click", executer);
+  $("btn-arreter").addEventListener("click", () => {
+    runner.arreter();
+    consoleJeu.ajouter("info", "Programme arrêté.");
+    scene.setNiveau({ grille: grilleDepart, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    verrouiller(false);
+  });
+  $("btn-reinitialiser").addEventListener("click", reinitialiserCode);
+  $("btn-nouvelle-carte").addEventListener("click", nouvelleCarte);
+  $("btn-indice").addEventListener("click", revelerIndice);
+  $("btn-reessayer").addEventListener("click", preparerNiveau);
+  $("btn-exporter").addEventListener("click", () => exporterProgression(etat));
+  $("case-grille").addEventListener("change", (evt) => {
+    if (scene) scene.afficherGrille = evt.target.checked;
+  });
+
+  const editeur = $("editeur");
+  editeur.addEventListener("input", () => {
+    if (niveau) etat.brouillons[`python:${niveau.id}`] = editeur.value;
+    mettreAJourCompteLignes();
+    sauvegarderDifferee();
+  });
+  editeur.addEventListener("keydown", gererClavierEditeur);
+
+  window.addEventListener("resize", () => editeurBlocs?.redimensionner());
+}
+
+async function demarrer() {
+  $("lien-mode-python").classList.toggle("is-active", MODE === "python");
+  $("lien-mode-blocs").classList.toggle("is-active", MODE === "blocs");
+  document.title = `LutinCode — ${MODE === "blocs" ? "Blocs" : "Python"}`;
+  brancherEvenements();
+
+  sprites = await chargerSprites();
+  scene = new Scene($("canvas-jeu"), sprites);
+  demarrerBoucleDessin();
+
+  if (NIVEAU_DEMANDE && NIVEAU_DEMANDE >= 1 && NIVEAU_DEMANDE <= NB_NIVEAUX) {
+    // Lien direct : on ouvre le niveau demandé, même si la progression n'y est pas encore.
+    ouvrirNiveau(NIVEAU_DEMANDE, { forcer: true });
+  } else {
+    afficherAccueil();
+  }
+}
+
+demarrer();

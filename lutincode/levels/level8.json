@@ -1,0 +1,74 @@
+{
+  "id": 8,
+  "titre": "Le chemin du sapin géant",
+  "notion": "combinaison",
+  "notion_detail": "pile_panneau_guirlandes",
+  "situation": "tous_les_elements",
+  "description": "Le dernier parcours réunit tout : une pile de paquets, un mur avec panneau et des guirlandes. Le sapin géant t'attend au bout !",
+  "decor": "village_neige",
+  "objectif": "atteindre le coffre à cadeaux",
+  "map": [
+    "................",
+    "................",
+    "................",
+    ".....!..........",
+    "...#..?.........",
+    "...#..?.........",
+    "...#..M.........",
+    "...#..M.........",
+    "...#..M.........",
+    ".TSM..M.%%%%...."
+  ],
+  "max_lignes": null,
+  "aleatoire": {
+    "n": {
+      "min": 2,
+      "max": 5,
+      "symbole": "#",
+      "forme": "pile"
+    },
+    "sens": {
+      "choix": [
+        "haut",
+        "bas"
+      ],
+      "symbole": "?",
+      "table": {
+        "haut": {
+          "?": "M",
+          "!": "."
+        },
+        "bas": {
+          "?": ".",
+          "!": "M"
+        }
+      }
+    },
+    "k": {
+      "min": 1,
+      "max": 3,
+      "symbole": "%",
+      "forme": "ligne"
+    }
+  },
+  "fonctions_disponibles": [
+    "avancer",
+    "reculer",
+    "sauter",
+    "descendre",
+    "ouvrir",
+    "imprimer",
+    "attendre",
+    "lire_carte",
+    "lire_panneau",
+    "detruire",
+    "devant_est_guirlande"
+  ],
+  "solution_exemple": "n = lire_carte()\nsauter(n + 1)\navancer()\navancer()\navancer()\nif lire_panneau() == \"haut\":\n    sauter(6)\nelse:\n    sauter(4)\navancer()\navancer()\nwhile devant_est_guirlande():\n    detruire()\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "Découpe le parcours en étapes : la pile (variable), le mur (if/else), les guirlandes (while).",
+    "Commence par `n = lire_carte()` puis `sauter(n + 1)` et trois `avancer()`.",
+    "Ensuite, `if lire_panneau() == \"haut\":` choisit le saut ; enfin, `while` détruit les guirlandes."
+  ]
+}

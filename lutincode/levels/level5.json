@@ -1,0 +1,40 @@
+{
+  "id": 5,
+  "titre": "L'escalier de glace",
+  "notion": "boucle_for_avec_compteur",
+  "notion_detail": "range_a_b",
+  "situation": "parcours_structure",
+  "description": "Des blocs de glace forment un escalier : chaque marche est plus haute que la précédente.",
+  "decor": "atelier",
+  "objectif": "atteindre le coffre à cadeaux",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    ".........|......",
+    ".......|.|......",
+    ".....|.|.|......",
+    "..S|.|.|.|.P...."
+  ],
+  "max_lignes": 10,
+  "aleatoire": {},
+  "fonctions_disponibles": [
+    "avancer",
+    "reculer",
+    "sauter",
+    "descendre",
+    "ouvrir",
+    "imprimer",
+    "attendre"
+  ],
+  "solution_exemple": "for i in range(1, 5):\n    sauter(i)\n    avancer()\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "Chaque marche est plus haute : le saut doit changer à chaque tour.",
+    "Utilise `for i in range(1, 5):` : `i` vaut 1, puis 2, puis 3, puis 4.",
+    "Dans la boucle, écris `sauter(i)` puis deux `avancer()`."
+  ]
+}

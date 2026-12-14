@@ -1,0 +1,49 @@
+{
+  "id": 7,
+  "titre": "Les guirlandes à détruire",
+  "notion": "boucle_while",
+  "notion_detail": "while_avec_devant_est_guirlande",
+  "situation": "repetitif_et_aleatoire",
+  "description": "Des guirlandes bloquent le chemin, mais tu ne sais pas combien il y en a. Répète l'action tant qu'il en reste.",
+  "decor": "village_neige",
+  "objectif": "atteindre le coffre à cadeaux",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "S.%%%%.........."
+  ],
+  "max_lignes": null,
+  "aleatoire": {
+    "k": {
+      "min": 1,
+      "max": 3,
+      "symbole": "%",
+      "forme": "ligne"
+    }
+  },
+  "fonctions_disponibles": [
+    "avancer",
+    "reculer",
+    "sauter",
+    "descendre",
+    "ouvrir",
+    "imprimer",
+    "attendre",
+    "detruire",
+    "devant_est_guirlande"
+  ],
+  "solution_exemple": "avancer()\nwhile devant_est_guirlande():\n    detruire()\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "Tu ne sais pas combien de guirlandes il y a : ne compte pas, laisse la boucle compter pour toi.",
+    "`while devant_est_guirlande():` répète tant qu'une guirlande est juste devant.",
+    "Dans la boucle : `detruire()` enlève la guirlande, puis `avancer()`."
+  ]
+}

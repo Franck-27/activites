@@ -1,0 +1,40 @@
+{
+  "id": 2,
+  "titre": "Le pont de flocons",
+  "notion": "boucle_for_sans_compteur",
+  "notion_detail": "repeter_n_variante",
+  "situation": "parcours_repetitif",
+  "description": "Un pont de flocons flotte au-dessus de la neige. Chaque flocon demande un saut plus haut.",
+  "decor": "foret_sapins",
+  "objectif": "atteindre le coffre à cadeaux",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "...F.F.F.F......",
+    "................",
+    "..S........P...."
+  ],
+  "max_lignes": 5,
+  "aleatoire": {},
+  "fonctions_disponibles": [
+    "avancer",
+    "reculer",
+    "sauter",
+    "descendre",
+    "ouvrir",
+    "imprimer",
+    "attendre"
+  ],
+  "solution_exemple": "for _ in range(4):\n    sauter(3)\n    avancer()\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "Pour atteindre un flocon, il faut sauter de 3 cases d'un coup.",
+    "Un flocon est assez large : après le saut, avance deux fois.",
+    "Répète le motif `sauter(3)`, `avancer()`, `avancer()` quatre fois."
+  ]
+}

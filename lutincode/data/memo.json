@@ -1,0 +1,8 @@
+[
+  { "notion": "Boucle qui répète un nombre de fois", "scratch": "répéter 3 fois", "python": "for _ in range(3):", "niveau": 1 },
+  { "notion": "Boucle avec un compteur", "scratch": "répéter avec i de 1 à 5", "python": "for i in range(1, 5):", "niveau": 5 },
+  { "notion": "Variable", "scratch": "mettre n à lire la carte", "python": "n = lire_carte()", "niveau": 3 },
+  { "notion": "Condition", "scratch": "si … alors … sinon", "python": "if … :  /  else:", "niveau": 4 },
+  { "notion": "Boucle tant que", "scratch": "répéter tant que", "python": "while devant_est_guirlande():", "niveau": 7 },
+  { "notion": "Afficher un message", "scratch": "dire …", "python": "imprimer(\"bonjour\")", "niveau": 1 }
+]
