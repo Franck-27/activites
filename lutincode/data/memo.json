@@ -3,6 +3,7 @@
     "notion": "Boucle qui répète un nombre de fois",
     "scratch": "répéter 3 fois",
     "bloc": "répéter 3 fois",
+    "couleur_bloc": "#f4a261",
     "python": "for _ in range(3):",
     "niveau": 1
   },
@@ -10,6 +11,7 @@
     "notion": "Boucle avec un compteur",
     "scratch": "répéter avec i de 1 à 5",
     "bloc": "répéter avec i de 1 à 5 (exclu)",
+    "couleur_bloc": "#f4a261",
     "python": "for i in range(1, 5):",
     "niveau": 5
   },
@@ -17,6 +19,7 @@
     "notion": "Variable",
     "scratch": "mettre n à lire la carte",
     "bloc": "mettre n à lire la carte",
+    "couleur_bloc": "#7b61ff",
     "python": "n = lire_carte()",
     "niveau": 3
   },
@@ -24,6 +27,7 @@
     "notion": "Condition",
     "scratch": "si … alors … sinon",
     "bloc": "si … alors … sinon …",
+    "couleur_bloc": "#f4a261",
     "python": "if … :  /  else:",
     "niveau": 4
   },
@@ -31,6 +35,7 @@
     "notion": "Condition à trois cas",
     "scratch": "si … / sinon si … / sinon",
     "bloc": "si … alors … sinon (si … alors … sinon …)",
+    "couleur_bloc": "#f4a261",
     "python": "if h == 0: … elif h == 1: … else: …",
     "niveau": 6
   },
@@ -38,6 +43,7 @@
     "notion": "Boucle sans compteur",
     "scratch": "répéter 3 fois (détruire, avancer)",
     "bloc": "répéter 3 fois (détruire la guirlande, avancer)",
+    "couleur_bloc": "#f4a261",
     "python": "for _ in range(3):",
     "niveau": 7
   },
@@ -45,6 +51,7 @@
     "notion": "Boucle tant que",
     "scratch": "répéter tant que",
     "bloc": "tant que …",
+    "couleur_bloc": "#f4a261",
     "python": "while devant_est_guirlande():",
     "niveau": 8
   },
@@ -52,6 +59,7 @@
     "notion": "Afficher un message",
     "scratch": "dire …",
     "bloc": "afficher …",
+    "couleur_bloc": "#4cc9f0",
     "python": "imprimer(\"bonjour\")",
     "niveau": 1
   }

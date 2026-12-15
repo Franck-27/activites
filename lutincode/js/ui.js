@@ -52,13 +52,27 @@ export function rendreIndices(liste, indices, nbRevele) {
 }
 
 /** Aide-mémoire des fonctions disponibles dans ce niveau. */
+/**
+ * Bloc à la manière de Blockly : couleur du bloc, encoche dessous, et un emplacement blanc
+ * pour chaque « … » (un nombre ou une condition à remplir).
+ */
+export function blocVisuel(libelle, couleur) {
+  const bloc = el("span", { class: "bloc-visuel" });
+  bloc.style.backgroundColor = couleur;
+  const morceaux = libelle.split("…");
+  morceaux.forEach((morceau, i) => {
+    if (morceau) bloc.append(document.createTextNode(morceau));
+    if (i < morceaux.length - 1) bloc.append(el("span", { class: "bloc-trou", "aria-hidden": "true" }));
+  });
+  return bloc;
+}
+
 export function rendreAideApi(liste, apiComplete, fonctionsDisponibles) {
   liste.replaceChildren();
   const disponibles = apiComplete.filter((f) => fonctionsDisponibles.includes(f.nom));
   for (const f of disponibles) {
-    const signature = el("code", { text: f.signature, class: f.couleur ? "bloc-couleur" : null });
-    // Mode Blocs : la signature a la couleur du bloc, comme dans la boîte à outils.
-    if (f.couleur) signature.style.background = f.couleur;
+    // Mode Blocs : le bloc est dessiné comme dans la boîte à outils ; mode Python : le nom de la fonction.
+    const signature = f.couleur ? blocVisuel(f.signature, f.couleur) : el("code", { text: f.signature });
     liste.append(
       el("li", {}, [
         signature,
@@ -75,7 +89,9 @@ export function rendreMemo(tbody, memo, niveauCourant, champ = "scratch") {
     tbody.append(
       el("tr", {}, [
         el("td", { text: ligne.notion }),
-        el("td", { text: ligne[champ] }),
+        champ === "bloc" && ligne.couleur_bloc
+          ? el("td", {}, [blocVisuel(ligne.bloc, ligne.couleur_bloc)])
+          : el("td", { text: ligne[champ] }),
         el("td", {}, [el("code", { text: ligne.python })]),
       ])
     );

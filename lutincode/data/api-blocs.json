@@ -57,7 +57,7 @@
     "nom": "lire_panneau",
     "signature": "lire le panneau",
     "description": "renvoie « haut » ou « bas », écrit sur le panneau.",
-    "couleur": "#e76f51"
+    "couleur": "#7b61ff"
   },
   {
     "nom": "devant_est_guirlande",
