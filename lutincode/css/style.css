@@ -269,3 +269,6 @@ details.bloc-outil[open] > summary { margin-bottom: 8px; }
   .colonne-jeu .editeur { min-height: 220px; max-height: none; }
   .colonne-jeu .numeros-lignes { min-height: 100%; }
 }
+
+/* Mode Blocs : signatures en couleur de bloc, texte blanc, comme dans la boîte à outils */
+.aide-api code.bloc-couleur { color: #fff; padding: 1px 7px; border-radius: 6px; font-weight: 600; font-family: inherit; }

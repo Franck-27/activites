@@ -183,6 +183,7 @@ async function ouvrirNiveau(id, { forcer = false } = {}) {
   mettreAJourBoutonIndice();
   rendreAideApi($("liste-api"), await chargerJson(MODE === "blocs" ? "./data/api-blocs.json" : "./data/api.json"), donnees.fonctions_disponibles);
   $("memo-colonne-2").textContent = MODE === "blocs" ? "Bloc" : "Scratch";
+  $("titre-fonctions").textContent = MODE === "blocs" ? "Blocs disponibles" : "Fonctions de contrôle";
   $("memo-titre").textContent = MODE === "blocs" ? "Mémo : Blocs → Python" : "Mémo : Scratch → Python";
   rendreMemo($("corps-memo"), await chargerJson("./data/memo.json"), id, MODE === "blocs" ? "bloc" : "scratch");
 

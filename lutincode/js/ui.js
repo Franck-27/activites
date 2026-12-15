@@ -56,9 +56,12 @@ export function rendreAideApi(liste, apiComplete, fonctionsDisponibles) {
   liste.replaceChildren();
   const disponibles = apiComplete.filter((f) => fonctionsDisponibles.includes(f.nom));
   for (const f of disponibles) {
+    const signature = el("code", { text: f.signature, class: f.couleur ? "bloc-couleur" : null });
+    // Mode Blocs : la signature a la couleur du bloc, comme dans la boîte à outils.
+    if (f.couleur) signature.style.background = f.couleur;
     liste.append(
       el("li", {}, [
-        el("code", { text: f.signature }),
+        signature,
         el("span", { text: ` — ${f.description}` }),
       ])
     );

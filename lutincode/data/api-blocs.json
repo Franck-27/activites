@@ -2,61 +2,73 @@
   {
     "nom": "avancer",
     "signature": "avancer",
-    "description": "avancer d'une case vers la droite."
+    "description": "avancer d'une case vers la droite.",
+    "couleur": "#2a9d8f"
   },
   {
     "nom": "reculer",
     "signature": "reculer",
-    "description": "reculer d'une case vers la gauche."
+    "description": "reculer d'une case vers la gauche.",
+    "couleur": "#2a9d8f"
   },
   {
     "nom": "sauter",
     "signature": "sauter de … cases",
-    "description": "saut vertical, sans avancer. Sans nombre, une case."
+    "description": "saut vertical, sans avancer. Sans nombre, une case.",
+    "couleur": "#2a9d8f"
   },
   {
     "nom": "descendre",
     "signature": "descendre de … cases",
-    "description": "descend verticalement. Sans nombre, une case."
+    "description": "descend verticalement. Sans nombre, une case.",
+    "couleur": "#2a9d8f"
   },
   {
     "nom": "detruire",
     "signature": "détruire la guirlande",
-    "description": "détruit la guirlande juste devant toi."
+    "description": "détruit la guirlande juste devant toi.",
+    "couleur": "#2a9d8f"
   },
   {
     "nom": "ouvrir",
     "signature": "ouvrir le coffre",
-    "description": "ouvre le coffre s'il est à côté de toi."
+    "description": "ouvre le coffre s'il est à côté de toi.",
+    "couleur": "#2a9d8f"
   },
   {
     "nom": "attendre",
     "signature": "attendre",
-    "description": "reste sur place pendant un tour."
+    "description": "reste sur place pendant un tour.",
+    "couleur": "#2a9d8f"
   },
   {
     "nom": "imprimer",
     "signature": "afficher …",
-    "description": "affiche un message dans la console."
+    "description": "affiche un message dans la console.",
+    "couleur": "#4cc9f0"
   },
   {
     "nom": "lire_carte",
     "signature": "lire la carte",
-    "description": "renvoie la hauteur n de la pile de paquets."
+    "description": "renvoie la hauteur n de la pile de paquets.",
+    "couleur": "#7b61ff"
   },
   {
     "nom": "lire_panneau",
     "signature": "lire le panneau",
-    "description": "renvoie « haut » ou « bas », écrit sur le panneau."
+    "description": "renvoie « haut » ou « bas », écrit sur le panneau.",
+    "couleur": "#e76f51"
   },
   {
     "nom": "devant_est_guirlande",
     "signature": "guirlande devant ?",
-    "description": "vrai si une guirlande bloque la case devant."
+    "description": "vrai si une guirlande bloque la case devant.",
+    "couleur": "#e76f51"
   },
   {
     "nom": "mesurer_hauteur",
     "signature": "hauteur devant",
-    "description": "renvoie le nombre de blocs empilés devant toi (0, 1 ou 2)."
+    "description": "renvoie le nombre de blocs empilés devant toi (0, 1 ou 2).",
+    "couleur": "#7b61ff"
   }
 ]
