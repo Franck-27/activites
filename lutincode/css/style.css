@@ -144,15 +144,10 @@ body {
 .case-a-cocher { display: inline-flex; gap: 6px; align-items: center; padding: 4px 6px; }
 
 .zone-outils { display: grid; gap: 12px; min-width: 0; }
-/* Écrans de laptop (≈ 1000 px et plus) : scène à gauche, code à droite, le tout visible sans défilement. */
+/* Écrans de laptop (≈ 1000 px et plus) : infos à gauche ; scène puis éditeur à droite, empilés. */
 @media (min-width: 1000px) {
-  .disposition-jeu { grid-template-columns: minmax(0, 1fr) minmax(340px, 380px); align-items: start; gap: 12px; }
-  .zone-outils { position: sticky; top: 8px; grid-template-columns: minmax(0, 1fr); }
   .disposition-jeu > * { min-width: 0; }
-  /* La scène s'adapte aussi à la hauteur de l'écran (rapport 3:2) pour rester visible avec ses boutons. */
-  #canvas-jeu { width: min(100%, calc((100svh - 370px) * 1.5)); margin: 0; }
   #zone-python, #zone-blocs { min-width: 0; }
-  #zone-python .editeur { min-height: max(110px, calc(100svh - 585px)); max-height: none; }
   .console { min-height: 72px; max-height: 120px; }
   .espace-blocs { height: 380px; }
   .aide-api, .memo { font-size: .85rem; }
@@ -262,15 +257,15 @@ details.bloc-outil[open] > summary { margin-bottom: 8px; }
 }
 .colonne-info details.bloc-outil > summary::-webkit-details-marker { display: none; }
 @media (min-width: 1000px) {
-  .disposition-jeu { grid-template-columns: 330px minmax(0, 1fr); gap: 16px; }
+  .disposition-jeu { grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
   .colonne-info { position: sticky; top: 8px; align-self: start; }
   .bloc-fonctions .aide-api { grid-template-columns: 1fr; font-size: .88rem; line-height: 1.35; gap: 3px; }
   .bloc-fonctions { padding: 10px 12px; }
   .colonne-info .objectif { font-size: .88rem; }
-  .colonne-jeu { grid-template-columns: auto minmax(300px, 1fr); align-items: start; column-gap: 14px; }
-  .colonne-jeu > .zone-scene { grid-column: 1; grid-row: 1; }
-  .colonne-jeu > .zone-outils { grid-column: 2; grid-row: 1 / span 2; }
-  #canvas-jeu { width: min(100%, calc((100svh - 330px) * 1.5)); }
-  .colonne-jeu .editeur { min-height: max(180px, calc(100svh - 420px)); max-height: none; }
+  /* Colonne de droite : la scène, puis l'éditeur juste en dessous (pas de troisième colonne). */
+  .colonne-jeu { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  /* La scène garde son rapport 3:2 et reste visible avec ses boutons sur l'écran. */
+  #canvas-jeu { width: min(100%, calc((100svh - 260px) * 1.5)); }
+  .colonne-jeu .editeur { min-height: 220px; max-height: none; }
   .colonne-jeu .numeros-lignes { min-height: 100%; }
 }
