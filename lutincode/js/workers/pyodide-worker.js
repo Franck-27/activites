@@ -8,14 +8,23 @@
  */
 
 const PYODIDE_VERSION = "0.26.4";
-const PYODIDE_INDEX = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+// Pyodide est fourni dans le dépôt (lutincode/vendor/pyodide/) : le jeu n'a pas besoin de site externe.
+// Le CDN ne sert qu'en secours si ce dossier est absent.
+const PYODIDE_LOCAL = new URL("../../vendor/pyodide/", self.location).href;
+const PYODIDE_CDN = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 const FICHIERS_MOTEUR = ["__init__.py", "engine.py", "errors.py", "levels.py", "runner.py"];
 
 let pretPromesse = null;
 
 async function charger() {
-  importScripts(PYODIDE_INDEX + "pyodide.js");
-  const py = await loadPyodide({ indexURL: PYODIDE_INDEX });
+  let indexURL = PYODIDE_LOCAL;
+  try {
+    importScripts(indexURL + "pyodide.js");
+  } catch (errLocal) {
+    indexURL = PYODIDE_CDN;
+    importScripts(indexURL + "pyodide.js");
+  }
+  const py = await loadPyodide({ indexURL });
   py.FS.mkdirTree("/home/pyodide/lutin");
   for (const fichier of FICHIERS_MOTEUR) {
     const url = new URL(`../../py/lutin/${fichier}`, self.location);
