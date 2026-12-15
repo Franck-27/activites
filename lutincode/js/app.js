@@ -182,7 +182,8 @@ async function ouvrirNiveau(id, { forcer = false } = {}) {
   rendreIndices($("liste-indices"), donnees.indices, Math.max(0, etat.indices_utilises[id] || 0));
   mettreAJourBoutonIndice();
   rendreAideApi($("liste-api"), await chargerJson(MODE === "blocs" ? "./data/api-blocs.json" : "./data/api.json"), donnees.fonctions_disponibles);
-  rendreMemo($("corps-memo"), await chargerJson("./data/memo.json"), id);
+  $("memo-colonne-2").textContent = MODE === "blocs" ? "Bloc" : "Scratch";
+  rendreMemo($("corps-memo"), await chargerJson("./data/memo.json"), id, MODE === "blocs" ? "bloc" : "scratch");
 
   $("zone-python").hidden = MODE !== "python";
   $("zone-blocs").hidden = MODE !== "blocs";

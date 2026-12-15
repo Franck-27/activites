@@ -66,13 +66,13 @@ export function rendreAideApi(liste, apiComplete, fonctionsDisponibles) {
 }
 
 /** Mémo Scratch -> Python, limité aux notions déjà vues (niveau courant ou précédents). */
-export function rendreMemo(tbody, memo, niveauCourant) {
+export function rendreMemo(tbody, memo, niveauCourant, champ = "scratch") {
   tbody.replaceChildren();
   for (const ligne of memo.filter((m) => m.niveau <= niveauCourant)) {
     tbody.append(
       el("tr", {}, [
         el("td", { text: ligne.notion }),
-        el("td", { text: ligne.scratch }),
+        el("td", { text: ligne[champ] }),
         el("td", {}, [el("code", { text: ligne.python })]),
       ])
     );

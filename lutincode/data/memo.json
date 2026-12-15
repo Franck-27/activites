@@ -2,48 +2,56 @@
   {
     "notion": "Boucle qui répète un nombre de fois",
     "scratch": "répéter 3 fois",
+    "bloc": "répéter 3 fois",
     "python": "for _ in range(3):",
     "niveau": 1
   },
   {
     "notion": "Boucle avec un compteur",
     "scratch": "répéter avec i de 1 à 5",
+    "bloc": "répéter avec i de 1 à 5 (exclu)",
     "python": "for i in range(1, 5):",
     "niveau": 5
   },
   {
     "notion": "Variable",
     "scratch": "mettre n à lire la carte",
+    "bloc": "mettre n à lire la carte",
     "python": "n = lire_carte()",
     "niveau": 3
   },
   {
     "notion": "Condition",
     "scratch": "si … alors … sinon",
+    "bloc": "si … alors … sinon …",
     "python": "if … :  /  else:",
     "niveau": 4
   },
   {
     "notion": "Condition à trois cas",
     "scratch": "si … / sinon si … / sinon",
+    "bloc": "si … alors … sinon (si … alors … sinon …)",
     "python": "if h == 0: … elif h == 1: … else: …",
     "niveau": 6
   },
   {
     "notion": "Boucle sans compteur",
     "scratch": "répéter 3 fois (détruire, avancer)",
+    "bloc": "répéter 3 fois (détruire la guirlande, avancer)",
     "python": "for _ in range(3):",
     "niveau": 7
   },
   {
     "notion": "Boucle tant que",
     "scratch": "répéter tant que",
+    "bloc": "tant que …",
     "python": "while devant_est_guirlande():",
     "niveau": 8
   },
   {
     "notion": "Afficher un message",
     "scratch": "dire …",
+    "bloc": "afficher …",
     "python": "imprimer(\"bonjour\")",
     "niveau": 1
   }
