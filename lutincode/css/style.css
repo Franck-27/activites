@@ -144,11 +144,18 @@ body {
 .case-a-cocher { display: inline-flex; gap: 6px; align-items: center; padding: 4px 6px; }
 
 .zone-outils { display: grid; gap: 12px; min-width: 0; }
+/* Écrans de laptop (≈ 1000 px et plus) : scène à gauche, code à droite, le tout visible sans défilement. */
 @media (min-width: 1000px) {
-  .zone-outils { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); align-items: start; }
-  #zone-python, #zone-blocs { grid-column: 1; grid-row: 1 / span 9; }
-  #zone-python .editeur { min-height: 460px; }
-  .espace-blocs { height: 520px; }
+  .disposition-jeu { grid-template-columns: minmax(0, 1fr) minmax(340px, 380px); align-items: start; gap: 12px; }
+  .zone-outils { position: sticky; top: 8px; grid-template-columns: minmax(0, 1fr); }
+  .disposition-jeu > * { min-width: 0; }
+  /* La scène s'adapte aussi à la hauteur de l'écran (rapport 3:2) pour rester visible avec ses boutons. */
+  #canvas-jeu { width: min(100%, calc((100svh - 230px) * 1.5)); margin: 0; }
+  #zone-python, #zone-blocs { min-width: 0; }
+  #zone-python .editeur { min-height: 300px; max-height: calc(100vh - 220px); }
+  .console { min-height: 72px; max-height: 120px; }
+  .espace-blocs { height: 380px; }
+  .aide-api, .memo { font-size: .85rem; }
 }
 .bloc-outil {
   background: var(--fond-carte); border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 12px;
