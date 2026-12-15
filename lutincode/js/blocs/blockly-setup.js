@@ -1,5 +1,5 @@
 /**
- * Mode Blocs : espace Blockly (chargé depuis le CDN) et définition des blocs du jeu.
+ * Mode Blocs : espace Blockly (fourni dans le dépôt, CDN en secours) et définition des blocs du jeu.
  *
  * Les blocs produisent du Python via js/blocs/generator.js : c'est ce Python
  * qui est exécuté par Pyodide, exactement comme en mode Python.
@@ -8,7 +8,10 @@
 import { blocsVersPython } from "./generator.js";
 
 const BLOCKLY_VERSION = "11.2.2";
-const BLOCKLY_URL = `https://cdn.jsdelivr.net/npm/blockly@${BLOCKLY_VERSION}/blockly.min.js`;
+// Blockly est fourni dans le dépôt (lutincode/vendor/blockly/) : le jeu n'a pas besoin de site externe.
+// Le CDN ne sert qu'en secours si ce fichier est absent.
+const BLOCKLY_LOCAL = new URL("../../vendor/blockly/blockly.min.js", import.meta.url).href;
+const BLOCKLY_CDN = `https://cdn.jsdelivr.net/npm/blockly@${BLOCKLY_VERSION}/blockly.min.js`;
 
 const COULEUR = {
   lutin: "#2a9d8f",
@@ -192,7 +195,13 @@ function chargerScript(url) {
 export function chargerBlockly() {
   if (!blocklyPromesse) {
     blocklyPromesse = (async () => {
-      if (!window.Blockly) await chargerScript(BLOCKLY_URL);
+      if (!window.Blockly) {
+        try {
+          await chargerScript(BLOCKLY_LOCAL);
+        } catch (errLocal) {
+          await chargerScript(BLOCKLY_CDN);
+        }
+      }
       if (!window.Blockly || !window.Blockly.defineBlocksWithJsonArray) {
         throw new Error("Blockly n'a pas pu être initialisé.");
       }
