@@ -50,7 +50,7 @@
   {
     "nom": "lire_pancarte",
     "signature": "lire la pancarte",
-    "description": "renvoie la hauteur n de la pile de paquets.",
+    "description": "renvoie la hauteur n de la pile de blocs.",
     "couleur": "#7b61ff"
   },
   {

@@ -86,7 +86,7 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | `detruire()` | coupe la guirlande juste devant, toute la colonne (du sol vers le haut) |
 | `ouvrir()` | ouvre le coffre (victoire) |
 | `attendre()` / `print(msg)` | pause d'une image / message dans la console |
-| `lire_pancarte()` | renvoie la hauteur `n` de la pile de paquets |
+| `lire_pancarte()` | renvoie la hauteur `n` de la pile de blocs |
 | `lire_panneau()` | renvoie `"haut"` ou `"bas"` (fonction disponible, aucun niveau ne l'utilise) |
 | `devant_est_guirlande()` | `True` si une guirlande bloque le passage |
 
@@ -96,7 +96,7 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 |---|---|---|---|
 | 1 | Les bûches du village | `for` sans compteur | répéter `sauter`, `avancer`, `avancer` |
 | 2 | Les caisses de glace | argument de `sauter` | `sauter(2)` puis `sauter(3)`, avec des avancées entre les deux |
-| 3 | La pile de paquets | variable (`lire_pancarte`) | `n = lire_pancarte()` puis `sauter(n)` |
+| 3 | La pile de blocs de neige | variable (`lire_pancarte`) | `n = lire_pancarte()` puis `sauter(n)` |
 | 4 | Le mur de caisses | `if` / `else` avec `mesurer_hauteur()` | `h = mesurer_hauteur()` puis saut de 2 ou de 4 |
 | 5 | L'escalier de glace | `for` avec compteur | `for i in range(1, 5):` avec `sauter(i)` |
 | 6 | Les marches de glace | `if` / `elif` / `else` | `h = mesurer_hauteur()` puis 0, 1 ou 2 blocs |

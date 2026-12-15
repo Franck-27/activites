@@ -15,12 +15,13 @@ Symboles de la grille :
   .  vide            S  départ (devient vide)     P  coffre
   G  sol solide      F  flocon (plateforme)       M  mur
   B  bûche           |  colonne de glace          D  guirlande (destructible)
-  K  pile de paquets C  pancarte (lue par lire_pancarte)  T  panneau (décor, lu par lire_panneau)
+  N  bloc de neige (extérieur)  X  caisse en bois (intérieur)
+  C  pancarte (lue par lire_pancarte)  T  panneau (décor, lu par lire_panneau)
 """
 
 COLONNES = 16
 LIGNES = 10
-SOLIDES = frozenset("GFMB|DK")
+SOLIDES = frozenset("GFMB|DNX")
 # Les guirlandes (D) sont solides, mais détruire() peut les enlever.
 SOLIDES_DESTRUCTIBLES = frozenset("D")
 

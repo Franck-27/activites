@@ -42,7 +42,7 @@
   {
     "nom": "lire_pancarte",
     "signature": "lire_pancarte()",
-    "description": "renvoyer la hauteur n de la pile de paquets."
+    "description": "renvoyer la hauteur n de la pile de blocs."
   },
   {
     "nom": "lire_panneau",

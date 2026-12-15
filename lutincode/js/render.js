@@ -33,7 +33,8 @@ const TUILES = {
   "|": "sprites/obstacles/glace_mur_01.png",
   B: "sprites/obstacles/buche_01.png",
   D: "sprites/obstacles/guirlande_01.png",
-  K: "sprites/obstacles/pile_paquets_01.png",
+  N: "sprites/obstacles/bloc_neige_01.png",
+  X: "sprites/obstacles/caisse_bois_01.png",
   C: "sprites/obstacles/carte_01.png",
 };
 
@@ -75,7 +76,7 @@ export async function chargerSprites() {
 /** Dessin de secours d'une case quand l'image manque. */
 const COULEURS_SECOURS = {
   G: "#e8f4ff", F: "#cfe8ff", M: "#9ad0f0", "|": "#9ad0f0", B: "#8b5a2b",
-  D: "#d62828", K: "#c9a66b", C: "#f4e3a1", T: "#b07d3a", P: "#ffd166",
+  D: "#d62828", N: "#cfe8ff", X: "#c9a66b", C: "#f4e3a1", T: "#b07d3a", P: "#ffd166",
 };
 
 export class Scene {

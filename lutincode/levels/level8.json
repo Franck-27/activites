@@ -4,7 +4,7 @@
   "notion": "boucle_tant_que",
   "notion_detail": "while_devant_est_guirlande",
   "situation": "tous_les_elements",
-  "description": "Une pile de paquets bloque la route, sa hauteur est écrite sur la pancarte. Après elle, une rangée de guirlandes : le sapin géant t'attend au bout.",
+  "description": "Une pile de blocs de neige bloque la route, sa hauteur est écrite sur la pancarte. Après elle, une rangée de guirlandes : le sapin géant t'attend au bout.",
   "decor": "village_neige",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [

@@ -6,7 +6,7 @@ section "aleatoire" qui dit quoi faire de ces marqueurs selon la valeur tirée.
 Le tirage utilise `random.Random(seed)` : la même seed donne toujours la même partie.
 
 Trois formes de tirage :
-- "pile"  : les marqueurs d'une colonne deviennent des paquets K, du bas vers le haut ;
+- "pile"  : les marqueurs d'une colonne deviennent des blocs (N par défaut, ou "bloc"), du bas vers le haut ;
 - "ligne" : les k premiers marqueurs d'une rangée deviennent des guirlandes D,
             le suivant devient le coffre P (il apparaît juste après les guirlandes) ;
 - "table" : chaque marqueur est remplacé selon la valeur tirée (ex. "haut" / "bas") ;
@@ -37,7 +37,7 @@ def _cases_du_symbole(grille, symbole):
     return cases
 
 
-def _appliquer_pile(grille, symbole, n):
+def _appliquer_pile(grille, symbole, n, bloc="N"):
     cases = _cases_du_symbole(grille, symbole)
     colonnes = {}
     for x, y in cases:
@@ -45,7 +45,7 @@ def _appliquer_pile(grille, symbole, n):
     for x, ys in colonnes.items():
         ys.sort(reverse=True)  # du bas vers le haut
         for i, y in enumerate(ys):
-            grille[y][x] = "K" if i < n else "."
+            grille[y][x] = bloc if i < n else "."
 
 
 def _appliquer_ligne(grille, symbole, k):
@@ -103,7 +103,7 @@ def resoudre(niveau, seed):
             continue
         symbole = spec["symbole"]
         if spec.get("forme") == "pile":
-            _appliquer_pile(grille, symbole, valeur)
+            _appliquer_pile(grille, symbole, valeur, spec.get("bloc", "N"))
         elif spec.get("forme") == "ligne":
             _appliquer_ligne(grille, symbole, valeur)
         elif spec.get("forme") == "colonnes":
@@ -111,7 +111,7 @@ def resoudre(niveau, seed):
         else:
             raise NiveauInvalide(f"Forme de tirage inconnue pour {nom!r}")
 
-    restants = {c for ligne in grille for c in ligne} - set(".SPGFMB|DKCT")
+    restants = {c for ligne in grille for c in ligne} - set(".SPGFMB|DNXCT")
     if restants:
         raise NiveauInvalide(f"Marqueurs non résolus dans le niveau {niveau.get('id')} : {sorted(restants)}")
 

@@ -1,10 +1,10 @@
 {
   "id": 3,
-  "titre": "La pile de paquets",
+  "titre": "La pile de blocs de neige",
   "notion": "variable",
   "notion_detail": "variable_avec_lire_pancarte",
   "situation": "retention_information",
-  "description": "Une pile de paquets bloque le passage. Sa hauteur change à chaque partie : la pancarte devant toi l'indique. Lis-la avec lire_pancarte(), range le nombre dans une variable, puis saute exactement assez haut.",
+  "description": "Une pile de blocs de neige bloque le passage. Sa hauteur change à chaque partie : la pancarte devant toi l'indique. Lis-la avec lire_pancarte(), range le nombre dans une variable, puis saute exactement assez haut.",
   "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
@@ -43,7 +43,7 @@
     "hauteur = lire_pancarte()\navancer()\navancer()\nsauter(hauteur)\navancer()\navancer()\navancer()\nouvrir()"
   ],
   "indices": [
-    "La pile fait entre 2 et 5 paquets : sa hauteur change à chaque partie.",
+    "La pile fait entre 2 et 5 blocs : sa hauteur change à chaque partie.",
     "Lis la hauteur avec `n = lire_pancarte()`, puis avance jusqu'à la pile.",
     "Saute de `n` cases : la pile est franchie. Ensuite avance trois fois et ouvre le coffre."
   ],
