@@ -58,6 +58,9 @@
     <!-- JEU : scène, éditeur, console et aides -->
     <section id="ecran-jeu" class="ecran ecran-jeu" hidden aria-labelledby="titre-niveau">
       <nav id="onglets-niveaux" class="onglets-niveaux" aria-label="Choisir un niveau"></nav>
+
+      <div class="disposition-jeu">
+        <aside class="colonne-info" aria-label="Consignes du niveau">
       <header class="entete-niveau">
         <h2 id="titre-niveau" class="titre-section">Niveau</h2>
         <p id="objectif-niveau" class="objectif"></p>
@@ -69,7 +72,21 @@
         </div>
       </header>
 
-      <div class="disposition-jeu">
+
+                    <section class="bloc-outil bloc-fonctions" aria-labelledby="titre-fonctions">
+            <h3 id="titre-fonctions" class="titre-outil">Fonctions de contrôle</h3>
+            <ul id="liste-api" class="aide-api"></ul>
+          </section>
+          <details class="bloc-outil">
+            <summary class="titre-outil">Mémo : Scratch → Python</summary>
+            <table class="memo">
+              <thead><tr><th scope="col">Notion</th><th scope="col">Scratch</th><th scope="col">Python</th></tr></thead>
+              <tbody id="corps-memo"></tbody>
+            </table>
+          </details>
+        </aside>
+
+        <div class="colonne-jeu">
         <div class="zone-scene">
           <canvas id="canvas-jeu" width="960" height="640" aria-label="Grille de jeu : 16 cases sur 10, avec le lutin et le coffre à cadeaux"></canvas>
           <div class="barre-actions" role="toolbar" aria-label="Actions du jeu">
@@ -77,6 +94,11 @@
             <button type="button" id="btn-arreter" class="bouton" disabled>■ Arrêter</button>
             <button type="button" id="btn-reinitialiser" class="bouton">Effacer le code</button>
             <button type="button" id="btn-nouvelle-carte" class="bouton">Nouvelle carte</button>
+            <label class="vitesse">
+              <span aria-hidden="true">🐢</span>
+              <input type="range" id="vitesse" min="0.5" max="3" step="0.5" value="1" aria-label="Vitesse d'animation" />
+              <span aria-hidden="true">🐇</span>
+            </label>
             <label class="case-a-cocher">
               <input type="checkbox" id="case-grille" checked />
               Quadrillage
@@ -84,19 +106,19 @@
           </div>
         </div>
 
+
         <div class="zone-outils">
-          <section class="bloc-outil bloc-fonctions" aria-labelledby="titre-fonctions">
-            <h3 id="titre-fonctions" class="titre-outil">Fonctions de contrôle</h3>
-            <ul id="liste-api" class="aide-api"></ul>
-          </section>
 
           <p id="statut-python" class="statut" role="status"></p>
 
           <section id="zone-python" class="bloc-outil" aria-labelledby="titre-code" hidden>
             <h3 id="titre-code" class="titre-outil">Ton programme (Python)</h3>
-            <textarea id="editeur" class="editeur" spellcheck="false" autocapitalize="off" autocomplete="off"
-              aria-describedby="compte-lignes"
-              placeholder="# Écris ton programme ici, par exemple :&#10;avancer()&#10;sauter()"></textarea>
+            <div class="editeur-cadre">
+              <div id="numeros-lignes" class="numeros-lignes" aria-hidden="true">1</div>
+              <textarea id="editeur" class="editeur" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"
+                aria-describedby="compte-lignes"
+                placeholder="# Écris ton programme ici, par exemple :&#10;avancer()&#10;sauter()"></textarea>
+            </div>
           </section>
 
           <section id="zone-blocs" class="bloc-outil" aria-labelledby="titre-blocs" hidden>
@@ -122,13 +144,7 @@
             <ol id="liste-indices" class="indices"></ol>
           </section>
 
-          <details class="bloc-outil">
-            <summary class="titre-outil">Mémo : Scratch → Python</summary>
-            <table class="memo">
-              <thead><tr><th scope="col">Notion</th><th scope="col">Scratch</th><th scope="col">Python</th></tr></thead>
-              <tbody id="corps-memo"></tbody>
-            </table>
-          </details>
+        </div>
         </div>
       </div>
     </section>

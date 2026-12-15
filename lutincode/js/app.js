@@ -22,7 +22,6 @@ const SEED_IMPOSEE = Number.isInteger(Number(params.get("seed"))) && params.get(
   ? Number(params.get("seed"))
   : null;
 const NIVEAU_DEMANDE = Number(params.get("niveau")) || null;
-const RALENTI = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.4 : 1;
 
 const $ = (id) => document.getElementById(id);
 
@@ -189,6 +188,7 @@ async function ouvrirNiveau(id, { forcer = false } = {}) {
   $("zone-blocs").hidden = MODE !== "blocs";
   if (MODE === "python") {
     $("editeur").value = etat.brouillons[`python:${id}`] ?? "";
+    majNumerosLignes();
     mettreAJourCompteLignes();
   } else {
     await initialiserBlocs(id);
@@ -300,7 +300,7 @@ async function executer() {
   try {
     const res = await runner.executer(code, niveauJson, graine);
     scene.setNiveau({ grille: grilleDepart, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
-    await jouerEvenements(scene, res.evenements, { ralenti: RALENTI });
+    await jouerEvenements(scene, res.evenements, { ralenti: RALENTI / vitesseChoisie() });
 
     for (const texte of res.impressions) consoleJeu.ajouter("info", texte);
     for (const lecture of res.lectures) {
@@ -370,6 +370,7 @@ function revelerIndice() {
 function reinitialiserCode() {
   if (MODE === "blocs" && editeurBlocs) editeurBlocs.vider();
   else $("editeur").value = "";
+  majNumerosLignes();
   if (niveau) delete etat.brouillons[`${MODE}:${niveau.id}`];
   sauvegarder();
   mettreAJourCompteLignes();
@@ -382,6 +383,24 @@ function nouvelleCarte() {
   sauvegarder();
   $("badge-graine").textContent = `Carte n° ${graine}`;
   preparerNiveau();
+}
+
+const RALENTI = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.4 : 1;
+
+/** Vitesse d'animation choisie avec le curseur (0,5× à 3×). */
+function vitesseChoisie() {
+  const v = Number($("vitesse")?.value ?? 1);
+  return Number.isFinite(v) && v > 0 ? v : 1;
+}
+
+/** Numéros de ligne de l'éditeur Python, synchronisés avec le défilement. */
+function majNumerosLignes() {
+  const zone = $("editeur");
+  const n = zone.value.split("\n").length;
+  let texte = "";
+  for (let i = 1; i <= n; i++) texte += i + "\n";
+  $("numeros-lignes").textContent = texte;
+  $("numeros-lignes").scrollTop = zone.scrollTop;
 }
 
 /** Texte de la ligne où se trouve le curseur, jusqu'au curseur. */
@@ -478,6 +497,8 @@ function brancherEvenements() {
     sauvegarderDifferee();
   });
   editeur.addEventListener("keydown", gererClavierEditeur);
+  editeur.addEventListener("input", majNumerosLignes);
+  editeur.addEventListener("scroll", majNumerosLignes);
 
   window.addEventListener("resize", () => editeurBlocs?.redimensionner());
 }

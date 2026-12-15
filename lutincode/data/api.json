@@ -2,61 +2,61 @@
   {
     "nom": "avancer",
     "signature": "avancer()",
-    "description": "avance d'une case"
+    "description": "avancer d'une case."
   },
   {
     "nom": "reculer",
     "signature": "reculer()",
-    "description": "recule d'une case"
+    "description": "reculer d'une case."
   },
   {
     "nom": "sauter",
     "signature": "sauter(hauteur)",
-    "description": "monte de n cases"
+    "description": "sauter de hauteur cases, sans avancer."
   },
   {
     "nom": "descendre",
     "signature": "descendre(hauteur)",
-    "description": "descend de n cases"
+    "description": "descendre de hauteur cases."
   },
   {
     "nom": "detruire",
     "signature": "detruire()",
-    "description": "détruit devant"
+    "description": "détruire la guirlande juste devant toi."
   },
   {
     "nom": "ouvrir",
     "signature": "ouvrir()",
-    "description": "ouvre le coffre"
+    "description": "ouvrir le coffre s'il est à côté de toi."
   },
   {
     "nom": "attendre",
     "signature": "attendre()",
-    "description": "reste sur place"
+    "description": "rester sur place pendant un tour."
   },
   {
     "nom": "imprimer",
     "signature": "imprimer(message)",
-    "description": "écrit dans la console"
+    "description": "afficher un message dans la console."
   },
   {
     "nom": "lire_carte",
     "signature": "lire_carte()",
-    "description": "hauteur de la pile"
+    "description": "renvoyer la hauteur n de la pile de paquets."
   },
   {
     "nom": "lire_panneau",
     "signature": "lire_panneau()",
-    "description": "« haut » ou « bas »"
+    "description": "renvoyer « haut » ou « bas », écrit sur le panneau."
   },
   {
     "nom": "devant_est_guirlande",
     "signature": "devant_est_guirlande()",
-    "description": "guirlande devant ?"
+    "description": "renvoyer True si une guirlande bloque la case devant."
   },
   {
     "nom": "mesurer_hauteur",
     "signature": "mesurer_hauteur()",
-    "description": "blocs devant : 0, 1, 2"
+    "description": "renvoyer le nombre de blocs empilés devant toi (0, 1 ou 2)."
   }
 ]

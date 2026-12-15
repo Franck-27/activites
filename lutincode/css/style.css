@@ -243,3 +243,34 @@ details.bloc-outil[open] > summary { margin-bottom: 8px; }
   .bloc-fonctions { padding: 8px 12px; }
   .bloc-fonctions .aide-api { font-size: .85rem; gap: 2px; }
 }
+
+/* ===== Mise en page façon Pyrates : infos à gauche, jeu et éditeur à droite ===== */
+.colonne-info { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.colonne-info .entete-niveau { margin: 0; }
+.colonne-jeu { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.vitesse { display: inline-flex; gap: 6px; align-items: center; color: var(--texte-doux); }
+.vitesse input { width: 110px; accent-color: var(--principal); }
+.editeur-cadre { display: flex; border-radius: var(--rayon); border: 1px solid var(--bordure); background: var(--fond); overflow: hidden; }
+.numeros-lignes {
+  flex: none; width: 42px; padding: 12px 8px 12px 0; text-align: right; overflow: hidden; white-space: pre;
+  color: var(--texte-doux); background: var(--fond-carte); border-right: 1px solid var(--bordure);
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; line-height: 1.6; user-select: none;
+}
+.editeur-cadre .editeur { border: 0; border-radius: 0; min-width: 0; flex: 1; white-space: pre; overflow: auto; }
+.colonne-info details.bloc-outil > summary {
+  background: var(--principal); color: #fff; padding: 10px 12px; border-radius: var(--rayon); list-style: none;
+}
+.colonne-info details.bloc-outil > summary::-webkit-details-marker { display: none; }
+@media (min-width: 1000px) {
+  .disposition-jeu { grid-template-columns: 330px minmax(0, 1fr); gap: 16px; }
+  .colonne-info { position: sticky; top: 8px; align-self: start; }
+  .bloc-fonctions .aide-api { grid-template-columns: 1fr; font-size: .88rem; line-height: 1.35; gap: 3px; }
+  .bloc-fonctions { padding: 10px 12px; }
+  .colonne-info .objectif { font-size: .88rem; }
+  .colonne-jeu { grid-template-columns: auto minmax(300px, 1fr); align-items: start; column-gap: 14px; }
+  .colonne-jeu > .zone-scene { grid-column: 1; grid-row: 1; }
+  .colonne-jeu > .zone-outils { grid-column: 2; grid-row: 1 / span 2; }
+  #canvas-jeu { width: min(100%, calc((100svh - 330px) * 1.5)); }
+  .colonne-jeu .editeur { min-height: max(180px, calc(100svh - 420px)); max-height: none; }
+  .colonne-jeu .numeros-lignes { min-height: 100%; }
+}
