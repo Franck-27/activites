@@ -225,6 +225,8 @@ export function chargerBlockly() {
 export async function creerEditeurBlocs(conteneur, { surChangement = () => {} } = {}) {
   const Blockly = await chargerBlockly();
   const espace = Blockly.inject(conteneur, {
+    // Images et sons de Blockly (zoom, corbeille) : pris dans le dépôt, pas sur un site externe.
+    media: new URL("../../vendor/blockly/media/", import.meta.url).href,
     toolbox: BOITE_A_OUTILS,
     trashcan: true,
     grid: { spacing: 20, length: 3, snap: true },
