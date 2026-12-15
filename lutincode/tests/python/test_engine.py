@@ -50,9 +50,19 @@ class TestMauvaisesSolutions(unittest.TestCase):
         self.assertFalse(lancer(6, "for _ in range(9):\n    avancer()\nouvrir()")["gagne"])
 
     def test_mesurer_hauteur_compte_les_blocs(self):
-        # Niveau 6 : le premier bloc est juste devant la case 2 (une seule hauteur).
-        res = lancer(6, "h = mesurer_hauteur()\nprint(h)\navancer()\nh = mesurer_hauteur()\nprint(h)\nouvrir()")
-        self.assertEqual(res["impressions"], ["0", "1"])
+        # Niveau 6 : les hauteurs sont tirées au hasard. mesurer_hauteur() doit compter
+        # les blocs réels empilés devant le lutin (case x+1, depuis la rangée du sol).
+        from lutin.engine import SOLIDES
+        from lutin.levels import resoudre
+        niv = json.loads((RACINE / "levels" / "level6.json").read_text(encoding="utf-8"))
+        for seed in (1, 2, 3):
+            grille, _ = resoudre(niv, seed)
+            attendu, y = 0, 9
+            while y >= 0 and grille[y][1 + 1] in SOLIDES:
+                attendu += 1
+                y -= 1
+            res = lancer(6, "h = mesurer_hauteur()\nprint(h)", seed)
+            self.assertEqual(res["impressions"], [str(attendu)], f"graine {seed}")
 
     def test_sans_ouvrir(self):
         res = lancer(1, "reculer()")

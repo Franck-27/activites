@@ -4,7 +4,7 @@
   "notion": "conditionnelle_if_else",
   "notion_detail": "if_else_avec_mesure",
   "situation": "parcours_aleatoire",
-  "description": "Un mur bloque la route. Il est bas (deux cases) ou haut (quatre cases). Mesure-le avec mesurer_hauteur(), puis choisis le bon saut avec if.",
+  "description": "Un mur, caché sous un voile, bloque la route. Il fait deux cases (bas) ou quatre (haut). Mesure-le avec mesurer_hauteur(), puis choisis le saut avec if.",
   "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
@@ -14,10 +14,10 @@
     "................",
     "................",
     "................",
+    "......!.........",
+    "......!.........",
     "......?.........",
-    "......?.........",
-    "......M.........",
-    ".S....M..P......"
+    ".S....?..P......"
   ],
   "max_lignes": 12,
   "aleatoire": {
@@ -26,13 +26,14 @@
         "haut",
         "bas"
       ],
-      "symbole": "?",
       "table": {
         "haut": {
-          "?": "M"
+          "?": "M",
+          "!": "M"
         },
         "bas": {
-          "?": "."
+          "?": "M",
+          "!": "."
         }
       }
     }

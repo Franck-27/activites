@@ -31,6 +31,7 @@ const cacheNiveaux = new Map();
 let niveau = null;       // données JSON du niveau courant
 let niveauJson = null;   // même chose, sous forme de texte (pour le worker)
 let grilleDepart = null; // grille résolue (renvoyée par Python, sans valeur secrète)
+let cachees = []; // cases voilées : leur valeur se lit avec une fonction, pas à l'écran
 let graine = null;
 let scene = null;
 let editeurBlocs = null;
@@ -217,7 +218,8 @@ async function preparerNiveau() {
   try {
     const resultat = await runner.preparer(niveauJson, graine);
     grilleDepart = resultat.grille;
-    scene.setNiveau({ grille: grilleDepart, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    cachees = resultat.cachees || [];
+    scene.setNiveau({ grille: grilleDepart, cachees, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     $("btn-reessayer").hidden = true;
   } catch (err) {
     consoleJeu.ajouter("erreur", err.message);
@@ -303,7 +305,7 @@ async function executer() {
   consoleJeu.ajouter("info", "Ton lutin se met en route…");
   try {
     const res = await runner.executer(code, niveauJson, graine);
-    scene.setNiveau({ grille: grilleDepart, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    scene.setNiveau({ grille: grilleDepart, cachees, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     await jouerEvenements(scene, res.evenements, { ralenti: RALENTI / vitesseChoisie() });
 
     for (const texte of res.impressions) consoleJeu.ajouter("info", texte);
@@ -323,7 +325,7 @@ async function executer() {
       // Arrêt demandé par l'élève : le message est déjà affiché par le bouton.
     } else if (err.code === "timeout") {
       consoleJeu.ajouter("erreur", "Ton programme a dépassé le temps imparti (10 s). Vérifie qu'aucune boucle ne tourne indéfiniment.");
-      scene.setNiveau({ grille: grilleDepart, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+      scene.setNiveau({ grille: grilleDepart, cachees, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     } else {
       consoleJeu.ajouter("erreur", err.message);
     }
@@ -482,7 +484,7 @@ function brancherEvenements() {
   $("btn-arreter").addEventListener("click", () => {
     runner.arreter();
     consoleJeu.ajouter("info", "Programme arrêté.");
-    scene.setNiveau({ grille: grilleDepart, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    scene.setNiveau({ grille: grilleDepart, cachees, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     verrouiller(false);
   });
   $("btn-reinitialiser").addEventListener("click", reinitialiserCode);

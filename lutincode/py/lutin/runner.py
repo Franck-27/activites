@@ -14,7 +14,7 @@ import json
 
 from .engine import LutinError, Victoire, World
 from .errors import ligne_du_programme, traduire
-from .levels import resoudre
+from .levels import cases_cachees, resoudre
 
 
 def _nb_lignes_utiles(code):
@@ -38,7 +38,11 @@ def _etoiles(niveau, code, gagne):
 def prepare(niveau_json, seed):
     niveau = json.loads(niveau_json)
     grille, _valeurs = resoudre(niveau, int(seed))
-    return json.dumps({"grille": grille, "titre": niveau.get("titre", "")})
+    return json.dumps({
+        "grille": grille,
+        "titre": niveau.get("titre", ""),
+        "cachees": cases_cachees(niveau),
+    })
 
 
 def run(code, niveau_json, seed):

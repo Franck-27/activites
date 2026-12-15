@@ -4,7 +4,7 @@
   "notion": "variable",
   "notion_detail": "variable_avec_lire_carte",
   "situation": "retention_information",
-  "description": "Une pile de paquets bloque le passage. Sa hauteur change à chaque partie : lis-la avec lire_carte(), range-la dans une variable, puis saute exactement assez haut.",
+  "description": "Une pile de paquets, cachée sous un voile, bloque le passage. Sa hauteur change à chaque partie : la carte du pirate la donne. Lis-la avec lire_carte(), range-la dans une variable, puis saute exactement assez haut.",
   "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [

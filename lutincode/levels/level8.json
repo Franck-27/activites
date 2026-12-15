@@ -4,7 +4,7 @@
   "notion": "boucle_tant_que",
   "notion_detail": "while_devant_est_guirlande",
   "situation": "tous_les_elements",
-  "description": "Une pile de paquets (hauteur inconnue) puis une rangée de guirlandes (nombre inconnu) : le sapin géant t'attend au bout.",
+  "description": "Une pile cachée (hauteur inconnue), puis des guirlandes cachées (nombre inconnu) : le sapin géant t'attend au bout.",
   "decor": "village_neige",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
