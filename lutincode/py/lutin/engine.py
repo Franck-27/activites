@@ -32,7 +32,7 @@ FONCTIONS = (
     "detruire",
     "ouvrir",
     "attendre",
-    "imprimer",
+    "print",
     "lire_carte",
     "lire_panneau",
     "devant_est_guirlande",
@@ -256,7 +256,7 @@ class World:
         self.lectures.append(("mesurer_hauteur", hauteur))
         return hauteur
 
-    def imprimer(self, message):
+    def print(self, message):
         """Affiche un message dans la console du jeu."""
         self._compter()
         self.impressions.append(str(message))

@@ -42,7 +42,7 @@
     "couleur": "#2a9d8f"
   },
   {
-    "nom": "imprimer",
+    "nom": "print",
     "signature": "afficher …",
     "description": "affiche un message dans la console.",
     "couleur": "#4cc9f0"

@@ -101,7 +101,7 @@ function instruction(bloc, indent, lignes) {
       return;
     case "lutin_afficher": {
       const msg = bloc.getInputTargetBlock("MESSAGE");
-      lignes.push(p + `imprimer(${msg ? valeur(msg) : '""'})`);
+      lignes.push(p + `print(${msg ? valeur(msg) : '""'})`);
       return;
     }
     case "controle_repeter": {

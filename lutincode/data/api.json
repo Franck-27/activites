@@ -35,8 +35,8 @@
     "description": "rester sur place pendant un tour."
   },
   {
-    "nom": "imprimer",
-    "signature": "imprimer(message)",
+    "nom": "print",
+    "signature": "print(message)",
     "description": "afficher un message dans la console."
   },
   {

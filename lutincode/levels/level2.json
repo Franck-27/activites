@@ -27,7 +27,7 @@
     "sauter",
     "descendre",
     "ouvrir",
-    "imprimer",
+    "print",
     "attendre"
   ],
   "solution_exemple": "for _ in range(4):\n    sauter(3)\n    avancer()\n    avancer()\nouvrir()",

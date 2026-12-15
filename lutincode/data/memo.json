@@ -60,7 +60,7 @@
     "scratch": "dire …",
     "bloc": "afficher …",
     "couleur_bloc": "#4cc9f0",
-    "python": "imprimer(\"bonjour\")",
+    "python": "print(\"bonjour\")",
     "niveau": 1
   }
 ]

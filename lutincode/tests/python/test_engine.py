@@ -52,7 +52,7 @@ class TestMauvaisesSolutions(unittest.TestCase):
 
     def test_mesurer_hauteur_compte_les_blocs(self):
         # Niveau 6 : le premier bloc est juste devant la case 2 (une seule hauteur).
-        res = lancer(6, "h = mesurer_hauteur()\nimprimer(h)\navancer()\nh = mesurer_hauteur()\nimprimer(h)\nouvrir()")
+        res = lancer(6, "h = mesurer_hauteur()\nprint(h)\navancer()\nh = mesurer_hauteur()\nprint(h)\nouvrir()")
         self.assertEqual(res["impressions"], ["0", "1"])
 
     def test_sans_ouvrir(self):

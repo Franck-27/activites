@@ -85,7 +85,7 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | `sauter(n)` / `descendre(n)` | déplacement vertical de `n` cases (1 par défaut) |
 | `detruire()` | détruit la guirlande juste devant |
 | `ouvrir()` | ouvre le coffre (victoire) |
-| `attendre()` / `imprimer(msg)` | pause d'une image / message dans la console |
+| `attendre()` / `print(msg)` | pause d'une image / message dans la console |
 | `lire_carte()` | renvoie la hauteur `n` de la pile de paquets |
 | `lire_panneau()` | renvoie `"haut"` ou `"bas"` |
 | `devant_est_guirlande()` | `True` si une guirlande bloque le passage |
