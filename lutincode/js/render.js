@@ -205,7 +205,7 @@ export class Scene {
 
   _dessinerQuadrillage() {
     const { ctx } = this;
-    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
     ctx.lineWidth = 1;
     for (let x = 0; x <= COLONNES; x++) {
       ctx.beginPath();
