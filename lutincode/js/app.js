@@ -208,7 +208,8 @@ async function ouvrirNiveau(id, { forcer = false } = {}) {
 }
 
 async function chargerJson(url) {
-  const reponse = await fetch(url);
+  // « no-cache » : le navigateur vérifie auprès du serveur, pour ne jamais garder une ancienne version des données.
+  const reponse = await fetch(url, { cache: "no-cache" });
   return reponse.json();
 }
 
