@@ -1,5 +1,5 @@
 /**
- * Rendu Canvas (960 x 640) : HUD de 40 px + grille 16 x 10 de cases de 60 px.
+ * Rendu Canvas (960 x 640) : HUD de 28 px + grille 16 x 10 de cases de 60 px + bande de terre de 12 px.
  *
  * Ce module ne calcule aucune règle : il affiche la grille et rejoue le journal
  * d'actions renvoyé par le moteur Python (évenements).
@@ -8,7 +8,12 @@
 export const CASE = 60;
 export const COLONNES = 16;
 export const LIGNES = 10;
-export const HUD = 40;
+export const HUD = 28;
+/** Bande de terre sous la rangée 9 (dessinée avec le décor, hors grille). */
+export const BANDE_SOL = 12;
+/** Hauteur (en pixels de l'image 960 x 600) de la surface où le lutin marche, par décor. */
+export const LIGNE_MARCHE = { foret_sapins: 530, chemin_glace: 530, atelier: 540, village_neige: 525 };
+export const LIGNE_MARCHE_DEFAUT = 530;
 export const LARGEUR = 960;
 export const HAUTEUR = 640;
 
@@ -114,7 +119,7 @@ export class Scene {
     ctx.clearRect(0, 0, LARGEUR, HAUTEUR);
 
     const fond = this.sprites[`fond_${this.decor}`];
-    if (fond) ctx.drawImage(fond, 0, HUD, LARGEUR, LIGNES * CASE);
+    if (fond) this._dessinerDecor(fond);
     else {
       ctx.fillStyle = "#1d3557";
       ctx.fillRect(0, HUD, LARGEUR, LIGNES * CASE);
@@ -126,12 +131,25 @@ export class Scene {
     for (let y = 0; y < LIGNES; y++) {
       for (let x = 0; x < COLONNES; x++) {
         // La rangée du bas est le sol (solide pour le moteur) : on la dessine même si la case est vide.
-        if (y === LIGNES - 1 && this.grille[y][x] === ".") this._sol(x, y);
+        // Avec un décor, le sol est déjà dans l'image : on ne dessine pas de tuile par-dessus.
+        if (!fond && y === LIGNES - 1 && this.grille[y][x] === ".") this._sol(x, y);
         this._dessinerCase(this.grille[y][x], x, y);
       }
     }
     if (this.afficherGrille) this._dessinerQuadrillage();
     this._dessinerLutin(maintenant);
+  }
+
+  /**
+   * Le décor est étiré pour que sa ligne de marche (hauteur dans l'image, voir LIGNE_MARCHE)
+   * tombe exactement sur le bas de la rangée 9. La bande du bas de l'image sert de terre.
+   */
+  _dessinerDecor(fond) {
+    const { ctx } = this;
+    const ligne = LIGNE_MARCHE[this.decor] ?? LIGNE_MARCHE_DEFAUT;
+    const bas = HUD + LIGNES * CASE;
+    ctx.drawImage(fond, 0, 0, LARGEUR, ligne, 0, HUD, LARGEUR, LIGNES * CASE);
+    ctx.drawImage(fond, 0, fond.height - BANDE_SOL, LARGEUR, BANDE_SOL, 0, bas, LARGEUR, BANDE_SOL);
   }
 
   _dessinerHud() {
