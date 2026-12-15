@@ -1,0 +1,62 @@
+[
+  {
+    "nom": "avancer",
+    "signature": "avancer",
+    "description": "avancer d'une case vers la droite."
+  },
+  {
+    "nom": "reculer",
+    "signature": "reculer",
+    "description": "reculer d'une case vers la gauche."
+  },
+  {
+    "nom": "sauter",
+    "signature": "sauter de … cases",
+    "description": "saut vertical, sans avancer. Sans nombre, une case."
+  },
+  {
+    "nom": "descendre",
+    "signature": "descendre de … cases",
+    "description": "descend verticalement. Sans nombre, une case."
+  },
+  {
+    "nom": "detruire",
+    "signature": "détruire la guirlande",
+    "description": "détruit la guirlande juste devant toi."
+  },
+  {
+    "nom": "ouvrir",
+    "signature": "ouvrir le coffre",
+    "description": "ouvre le coffre s'il est à côté de toi."
+  },
+  {
+    "nom": "attendre",
+    "signature": "attendre",
+    "description": "reste sur place pendant un tour."
+  },
+  {
+    "nom": "imprimer",
+    "signature": "afficher …",
+    "description": "affiche un message dans la console."
+  },
+  {
+    "nom": "lire_carte",
+    "signature": "lire la carte",
+    "description": "renvoie la hauteur n de la pile de paquets."
+  },
+  {
+    "nom": "lire_panneau",
+    "signature": "lire le panneau",
+    "description": "renvoie « haut » ou « bas », écrit sur le panneau."
+  },
+  {
+    "nom": "devant_est_guirlande",
+    "signature": "guirlande devant ?",
+    "description": "vrai si une guirlande bloque la case devant."
+  },
+  {
+    "nom": "mesurer_hauteur",
+    "signature": "hauteur devant",
+    "description": "renvoie le nombre de blocs empilés devant toi (0, 1 ou 2)."
+  }
+]

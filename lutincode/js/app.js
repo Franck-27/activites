@@ -181,7 +181,7 @@ async function ouvrirNiveau(id, { forcer = false } = {}) {
   consoleJeu.vider();
   rendreIndices($("liste-indices"), donnees.indices, Math.max(0, etat.indices_utilises[id] || 0));
   mettreAJourBoutonIndice();
-  rendreAideApi($("liste-api"), await chargerJson("./data/api.json"), donnees.fonctions_disponibles);
+  rendreAideApi($("liste-api"), await chargerJson(MODE === "blocs" ? "./data/api-blocs.json" : "./data/api.json"), donnees.fonctions_disponibles);
   rendreMemo($("corps-memo"), await chargerJson("./data/memo.json"), id);
 
   $("zone-python").hidden = MODE !== "python";
