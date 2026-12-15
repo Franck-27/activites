@@ -91,15 +91,29 @@ test("niveau 4 : si lire_panneau() == \"haut\" alors sauter(6) sinon sauter(4)",
   assert.equal(code, lignesSolution(4));
 });
 
-test("niveau 7 : tant que devant_est_guirlande() : détruire, avancer", () => {
+test("niveau 7 : avancer, répéter 3 fois (détruire, avancer), ouvrir", () => {
+  const boucle = bloc("controle_repeter", {
+    champs: { N: 3 },
+    entrees: { DO: suite(bloc("lutin_detruire"), avancer()) },
+  });
+  const code = blocsVersPython([suite(avancer(), boucle, ouvrir())]);
+  assert.equal(code, lignesSolution(7));
+});
+
+test("niveau 8 : tant que devant_est_guirlande() : détruire, avancer", () => {
   const boucle = bloc("controle_tant_que", {
     entrees: {
       CONDITION: bloc("valeur_devant_guirlande"),
       DO: suite(bloc("lutin_detruire"), avancer()),
     },
   });
-  const code = blocsVersPython([suite(avancer(), boucle, ouvrir())]);
-  assert.equal(code, lignesSolution(7));
+  const code = blocsVersPython([bloc("lutin_avancer"), boucle, bloc("lutin_ouvrir")]);
+  assert.match(code, /while devant_est_guirlande\(\):\n    detruire\(\)\n    avancer\(\)/);
+});
+
+test("valeur « hauteur devant » : mesurer_hauteur()", () => {
+  const code = blocsVersPython([bloc("variable_mettre", { champs: { VAR: "h" }, entrees: { VALEUR: bloc("valeur_mesurer_hauteur") } })]);
+  assert.equal(code, "h = mesurer_hauteur()");
 });
 
 test("corps vide : pass, et entrée manquante : valeur par défaut", () => {

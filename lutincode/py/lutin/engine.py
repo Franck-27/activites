@@ -36,6 +36,7 @@ FONCTIONS = (
     "lire_carte",
     "lire_panneau",
     "devant_est_guirlande",
+    "mesurer_hauteur",
 )
 
 ACTIONS_MAX = 1000
@@ -240,6 +241,20 @@ class World:
             "Il n'y a pas de coffre à côté de ton lutin. Avance vers le coffre à cadeaux !",
             "absence",
         )
+
+    def mesurer_hauteur(self):
+        """Renvoie le nombre de blocs empilés juste devant le lutin, à partir de sa hauteur.
+
+        0 : la case devant est libre. 1 : un bloc. 2 : deux blocs empilés, etc.
+        """
+        self._compter()
+        hauteur = 0
+        y = self.y
+        while y >= 0 and self._solide(self.x + 1, y):
+            hauteur += 1
+            y -= 1
+        self.lectures.append(("mesurer_hauteur", hauteur))
+        return hauteur
 
     def imprimer(self, message):
         """Affiche un message dans la console du jeu."""

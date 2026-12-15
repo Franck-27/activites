@@ -137,6 +137,7 @@ const DEFINITIONS = [
     output: null, colour: COULEUR.valeur, tooltip: "Compare deux valeurs.",
   },
   { type: "valeur_devant_guirlande", message0: "guirlande devant ?", output: null, colour: COULEUR.valeur, tooltip: "Vrai si une guirlande bloque le passage." },
+  { type: "valeur_mesurer_hauteur", message0: "hauteur devant", output: null, colour: COULEUR.variable, tooltip: "0 si la case devant est libre, 1 pour un bloc, 2 pour deux blocs empilés." },
 
   // --- Affichage ---
   {
@@ -161,7 +162,7 @@ const BOITE_A_OUTILS = {
     },
     {
       kind: "category", name: "Variables", colour: COULEUR.variable,
-      contents: ["variable_mettre", "valeur_variable", "valeur_lire_carte", "valeur_lire_panneau"].map((type) => ({ kind: "block", type })),
+      contents: ["variable_mettre", "valeur_variable", "valeur_lire_carte", "valeur_lire_panneau", "valeur_mesurer_hauteur"].map((type) => ({ kind: "block", type })),
     },
     {
       kind: "category", name: "Valeurs", colour: COULEUR.valeur,

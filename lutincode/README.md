@@ -99,9 +99,9 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | 3 | La pile de paquets | variable (`lire_carte`) | `n = lire_carte()` puis `sauter(n + 1)` |
 | 4 | Le mur et le panneau | `if` / `else` | `if lire_panneau() == "haut":` saut de 6 ou de 4 |
 | 5 | L'escalier de glace | `for` avec compteur | `for i in range(1, 5):` avec `sauter(i)` |
-| 6 | Les replats de guirlandes | `for` avec compteur (variante) | même motif, replats séparés par des trous |
-| 7 | Les guirlandes à détruire | `while` | `while devant_est_guirlande():` `detruire()` `avancer()` |
-| 8 | Le chemin du sapin géant | combinaison | pile, panneau et guirlandes enchaînés |
+| 6 | Les marches de glace | `if` / `elif` / `else` | `h = mesurer_hauteur()` puis 0, 1 ou 2 blocs |
+| 7 | Les guirlandes à détruire | `for` sans compteur | `for _ in range(3):` `detruire()` `avancer()` |
+| 8 | Le chemin du sapin géant | `while` et combinaison | `while devant_est_guirlande():` avec pile et panneau |
 
 **Aléatoire** : chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil. Hauteur de la pile (niveaux 3 et 8),
 sens du panneau (4 et 8), nombre de guirlandes (7 et 8). La hauteur `n` se voit sur la pile (on peut compter les paquets) ;
@@ -110,7 +110,7 @@ Le navigateur ne reçoit jamais la valeur tirée elle-même : seulement la grill
 
 **Étoiles** : ⭐ niveau réussi ; ⭐⭐ réussi avec au plus 2 lignes de plus que la solution de référence ; ⭐⭐⭐ réussi avec une solution aussi courte que la référence.
 
-**Limite de lignes** : niveaux 1-2 : 5 lignes ; 3-4 : 8 ; 5-6 : 10 ; 7-8 : pas de limite (comptées hors lignes vides et commentaires).
+**Limite de lignes** : niveaux 1-2 : 5 lignes ; 3-4 : 8 ; 5 : 10 ; 6 : 12 ; 7 : 6 ; 8 : pas de limite (comptées hors lignes vides et commentaires).
 
 ---
 
@@ -127,8 +127,7 @@ Le rendu, l'éditeur et la sauvegarde restent en JavaScript.
 **Tests** : `unittest` (Python) et `node --test` (JavaScript) au lieu de Vitest et Playwright, pour ne rien installer.
 Le banc d'essai du rendu (`tests/e2e/harness.html`) rejoue des journaux produits par le vrai moteur.
 
-**Niveau 6** : l'idée de la fiche (décalage et zigzag) est réalisée sous forme de replats séparés par des trous.
-Sa solution reprend le motif de sauts du niveau 5, mais la carte impose un autre enchaînement de sauts.
+**Niveau 6** : une marche libre, un bloc ou deux blocs empilés. La fonction `mesurer_hauteur()` renvoie ce nombre, et le programme choisit le saut avec `if` / `elif` / `else`.
 
 ---
 
@@ -141,7 +140,7 @@ node --test tests/js/blocs.test.mjs               # générateur de blocs (et se
 
 Vérifié automatiquement : chaque niveau est résolu par sa solution d'exemple et par ses variantes sur 40 graines ;
 les mauvaises solutions échouent ; les messages d'erreur sont en français ; la boucle infinie est arrêtée ;
-le générateur de blocs produit exactement les solutions des niveaux 1, 3, 4, 5 et 7.
+le générateur de blocs produit exactement les solutions des niveaux 1, 3, 4, 5 et 7 (le niveau 8 est vérifié sur sa boucle `while`).
 
 **Non vérifié dans l'environnement de développement** (pas d'accès au CDN) : l'exécution réelle de Pyodide et
 de Blockly dans le navigateur. Il faut ouvrir le jeu avec une connexion internet pour le confirmer.

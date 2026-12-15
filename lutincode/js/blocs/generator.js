@@ -46,6 +46,8 @@ export function valeur(bloc) {
       return "lire_carte()";
     case "valeur_lire_panneau":
       return "lire_panneau()";
+    case "valeur_mesurer_hauteur":
+      return "mesurer_hauteur()";
     case "valeur_devant_guirlande":
       return "devant_est_guirlande()";
     case "valeur_plus":

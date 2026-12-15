@@ -1,13 +1,62 @@
 [
-  { "nom": "avancer", "signature": "avancer()", "description": "Avance d'une case vers la droite, puis le lutin tombe s'il n'a rien sous les pieds." },
-  { "nom": "reculer", "signature": "reculer()", "description": "Recule d'une case vers la gauche, puis applique la gravité." },
-  { "nom": "sauter", "signature": "sauter(hauteur)", "description": "Monte de `hauteur` cases (1 par défaut). Le saut est vertical." },
-  { "nom": "descendre", "signature": "descendre(hauteur)", "description": "Descend de `hauteur` cases (1 par défaut), puis applique la gravité." },
-  { "nom": "detruire", "signature": "detruire()", "description": "Détruit la guirlande juste devant le lutin." },
-  { "nom": "ouvrir", "signature": "ouvrir()", "description": "Ouvre le coffre s'il est sur la case du lutin ou juste à côté : c'est gagné !" },
-  { "nom": "attendre", "signature": "attendre()", "description": "Fait une pause d'une image (pratique pour l'animation)." },
-  { "nom": "imprimer", "signature": "imprimer(message)", "description": "Affiche un message dans la console du jeu." },
-  { "nom": "lire_carte", "signature": "lire_carte()", "description": "Renvoie la hauteur n de la pile de paquets. Elle change à chaque partie." },
-  { "nom": "lire_panneau", "signature": "lire_panneau()", "description": "Renvoie l'indication du panneau : \"haut\" ou \"bas\"." },
-  { "nom": "devant_est_guirlande", "signature": "devant_est_guirlande()", "description": "Renvoie True si une guirlande bloque le passage juste devant le lutin." }
+  {
+    "nom": "avancer",
+    "signature": "avancer()",
+    "description": "avance d'une case"
+  },
+  {
+    "nom": "reculer",
+    "signature": "reculer()",
+    "description": "recule d'une case"
+  },
+  {
+    "nom": "sauter",
+    "signature": "sauter(hauteur)",
+    "description": "monte de n cases"
+  },
+  {
+    "nom": "descendre",
+    "signature": "descendre(hauteur)",
+    "description": "descend de n cases"
+  },
+  {
+    "nom": "detruire",
+    "signature": "detruire()",
+    "description": "détruit devant"
+  },
+  {
+    "nom": "ouvrir",
+    "signature": "ouvrir()",
+    "description": "ouvre le coffre"
+  },
+  {
+    "nom": "attendre",
+    "signature": "attendre()",
+    "description": "reste sur place"
+  },
+  {
+    "nom": "imprimer",
+    "signature": "imprimer(message)",
+    "description": "écrit dans la console"
+  },
+  {
+    "nom": "lire_carte",
+    "signature": "lire_carte()",
+    "description": "hauteur de la pile"
+  },
+  {
+    "nom": "lire_panneau",
+    "signature": "lire_panneau()",
+    "description": "« haut » ou « bas »"
+  },
+  {
+    "nom": "devant_est_guirlande",
+    "signature": "devant_est_guirlande()",
+    "description": "guirlande devant ?"
+  },
+  {
+    "nom": "mesurer_hauteur",
+    "signature": "mesurer_hauteur()",
+    "description": "blocs devant : 0, 1, 2"
+  }
 ]

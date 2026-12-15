@@ -150,9 +150,9 @@ body {
   .zone-outils { position: sticky; top: 8px; grid-template-columns: minmax(0, 1fr); }
   .disposition-jeu > * { min-width: 0; }
   /* La scène s'adapte aussi à la hauteur de l'écran (rapport 3:2) pour rester visible avec ses boutons. */
-  #canvas-jeu { width: min(100%, calc((100svh - 230px) * 1.5)); margin: 0; }
+  #canvas-jeu { width: min(100%, calc((100svh - 370px) * 1.5)); margin: 0; }
   #zone-python, #zone-blocs { min-width: 0; }
-  #zone-python .editeur { min-height: 300px; max-height: calc(100vh - 220px); }
+  #zone-python .editeur { min-height: max(110px, calc(100svh - 585px)); max-height: none; }
   .console { min-height: 72px; max-height: 120px; }
   .espace-blocs { height: 380px; }
   .aide-api, .memo { font-size: .85rem; }
@@ -216,4 +216,30 @@ details.bloc-outil[open] > summary { margin-bottom: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* Onglets des niveaux (écran de jeu) */
+.onglets-niveaux { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.onglet-niveau {
+  min-width: 44px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--bordure);
+  background: var(--fond-carte); color: var(--texte); font: inherit; font-weight: 700; cursor: pointer;
+}
+.onglet-niveau[aria-current="true"] { background: var(--principal); color: #fff; border-color: var(--principal); }
+.onglet-niveau:disabled { opacity: .45; cursor: not-allowed; }
+.contraintes { margin-top: 0; }
+.bloc-fonctions .aide-api { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: .92rem; }
+@media (min-width: 1000px) {
+  .bloc-fonctions .aide-api { grid-template-columns: 1fr 1fr; }
+}
+
+/* En-tête compact du niveau (écran de laptop) */
+.entete-niveau .titre-section { font-size: 1.15rem; margin: 0 0 2px; }
+.entete-niveau .objectif { margin: 0; font-size: .92rem; line-height: 1.45; }
+.entete-niveau .contraintes { display: inline; margin-left: 10px; font-weight: 600; }
+.entete-niveau .badges { margin-top: 6px; }
+.onglets-niveaux { margin-bottom: 6px; }
+@media (min-width: 1000px) {
+  .entete-niveau .objectif { max-width: none; }
+  .bloc-fonctions { padding: 8px 12px; }
+  .bloc-fonctions .aide-api { font-size: .85rem; gap: 2px; }
 }

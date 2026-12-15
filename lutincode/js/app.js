@@ -102,6 +102,27 @@ function rendreSelectionLutin() {
   if (scene) scene.skin = etat.skin;
 }
 
+/** Onglets des niveaux en haut de l'écran de jeu (comme dans Pyrates). */
+function rendreOnglets(courant) {
+  const nav = $("onglets-niveaux");
+  nav.replaceChildren();
+  for (let id = 1; id <= NB_NIVEAUX; id++) {
+    const debloque = niveauDebloque(etat, id);
+    const termine = meilleuresEtoiles(etat, id) > 0;
+    nav.append(
+      el("button", {
+        type: "button",
+        class: "onglet-niveau",
+        disabled: !debloque,
+        "aria-current": id === courant ? "true" : "false",
+        title: debloque ? `Niveau ${id}${termine ? " (terminé)" : ""}` : `Niveau ${id} verrouillé`,
+        onclick: () => ouvrirNiveau(id),
+        text: `${id}${termine ? " ✓" : ""}`,
+      })
+    );
+  }
+}
+
 function rendreListeNiveaux() {
   const liste = $("liste-niveaux");
   liste.replaceChildren();
@@ -148,6 +169,10 @@ async function ouvrirNiveau(id, { forcer = false } = {}) {
   $("ecran-jeu").hidden = false;
   $("titre-niveau").textContent = `Niveau ${id} · ${donnees.titre}`;
   $("objectif-niveau").textContent = `${donnees.description} Objectif : ${donnees.objectif}.`;
+  $("contraintes-niveau").textContent = donnees.max_lignes
+    ? `Contraintes : le programme ne doit pas dépasser ${donnees.max_lignes} lignes.`
+    : "Contraintes : aucune limite de lignes.";
+  rendreOnglets(id);
   $("badge-graine").textContent = `Carte n° ${graine}`;
   $("badge-mode").textContent = MODE === "blocs" ? "Mode Blocs" : "Mode Python";
   $("lien-mode-autre").href = `?mode=${MODE === "blocs" ? "python" : "blocs"}&niveau=${id}`;

@@ -41,11 +41,19 @@ class TestMauvaisesSolutions(unittest.TestCase):
         code = "sauter(1)\navancer()\navancer()\navancer()\navancer()\nouvrir()"
         self.assertFalse(lancer(5, code)["gagne"])
 
-    def test_niveau7_sans_while_echoue_sur_certaines_graines(self):
-        # Avec une seule guirlande, un code fixe passe ; avec deux ou trois, il échoue.
+    def test_niveau7_une_seule_guirlande_ne_suffit_pas(self):
+        # Le niveau 7 a trois guirlandes : en détruire une seule fait échouer le programme.
         code = "avancer()\ndetruire()\navancer()\nouvrir()"
-        echecs = [s for s in range(1, 30) if not lancer(7, code, s)["gagne"]]
-        self.assertTrue(echecs, "le while doit être nécessaire pour certaines graines")
+        self.assertFalse(lancer(7, code)["gagne"])
+
+    def test_niveau6_elif_sans_mesure_echoue(self):
+        # Sans mesurer_hauteur, avancer partout heurte le premier bloc.
+        self.assertFalse(lancer(6, "for _ in range(9):\n    avancer()\nouvrir()")["gagne"])
+
+    def test_mesurer_hauteur_compte_les_blocs(self):
+        # Niveau 6 : le premier bloc est juste devant la case 2 (une seule hauteur).
+        res = lancer(6, "h = mesurer_hauteur()\nimprimer(h)\navancer()\nh = mesurer_hauteur()\nimprimer(h)\nouvrir()")
+        self.assertEqual(res["impressions"], ["0", "1"])
 
     def test_sans_ouvrir(self):
         res = lancer(1, "reculer()")
@@ -79,7 +87,7 @@ class TestMessagesFrancais(unittest.TestCase):
         self.assertEqual(res["evenements"], [], "le programme ne doit pas s'exécuter")
 
     def test_boucle_infinie_interrompue(self):
-        res = lancer(7, "while True:\n    attendre()\nouvrir()")
+        res = lancer(8, "while True:\n    attendre()\nouvrir()")
         self.assertIn("trop d'actions", res["erreur"]["message"])
 
     def test_saut_hauteur_invalide(self):
@@ -99,7 +107,7 @@ class TestRegles(unittest.TestCase):
         self.assertEqual(dernier["y"], 9)
 
     def test_print_redirige_vers_console(self):
-        res = lancer(7, "print('bonjour')\navancer()\nwhile devant_est_guirlande():\n    detruire()\n    avancer()\nouvrir()")
+        res = lancer(8, "print('bonjour')\navancer()\nwhile devant_est_guirlande():\n    detruire()\n    avancer()\nouvrir()")
         self.assertIn("bonjour", res["impressions"])
 
     def test_detruire_sans_guirlande(self):

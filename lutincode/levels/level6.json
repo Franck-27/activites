@@ -1,10 +1,10 @@
 {
   "id": 6,
-  "titre": "Les replats de guirlandes",
-  "notion": "boucle_for_avec_compteur",
-  "notion_detail": "range_decale",
+  "titre": "Les marches de glace",
+  "notion": "conditionnelle_if_elif_else",
+  "notion_detail": "mesurer_hauteur_trois_cas",
   "situation": "parcours_structure",
-  "description": "Des guirlandes forment des replats séparés par des trous. La hauteur augmente à chaque replat.",
+  "description": "Le chemin est fait de marches : certaines sont libres, d'autres ont un ou deux blocs. Mesure la hauteur devant toi avant chaque pas.",
   "decor": "atelier",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
@@ -14,12 +14,12 @@
     "................",
     "................",
     "................",
-    "........D.......",
-    "......D.D.......",
-    "....D.D.D.......",
-    ".SD.D.D.D.P....."
+    "................",
+    "................",
+    "....M...M.......",
+    "..M.M.M.M.P....."
   ],
-  "max_lignes": 10,
+  "max_lignes": 12,
   "aleatoire": {},
   "fonctions_disponibles": [
     "avancer",
@@ -28,13 +28,14 @@
     "descendre",
     "ouvrir",
     "imprimer",
-    "attendre"
+    "attendre",
+    "mesurer_hauteur"
   ],
-  "solution_exemple": "for i in range(1, 5):\n    sauter(i)\n    avancer()\n    avancer()\nouvrir()",
+  "solution_exemple": "for _ in range(9):\n    h = mesurer_hauteur()\n    if h == 0:\n        avancer()\n    elif h == 1:\n        sauter()\n        avancer()\n    else:\n        sauter(2)\n        avancer()\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "Entre deux replats, il y a un trou : saute, puis avance deux fois.",
-    "La hauteur du saut est `i` et change à chaque tour de boucle.",
-    "Essaie `for i in range(1, 5):` avec `sauter(i)`, `avancer()`, `avancer()`."
+    "`mesurer_hauteur()` renvoie 0 si la case devant est libre, 1 pour un bloc, 2 pour deux blocs empilés.",
+    "Range la mesure dans une variable `h`, puis compare-la à 0, 1 et 2 avec `if`, `elif` et `else`.",
+    "Répète le tout neuf fois : `for _ in range(9):` avec les trois cas indentés, puis `ouvrir()`."
   ]
 }

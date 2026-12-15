@@ -57,9 +57,11 @@
 
     <!-- JEU : scène, éditeur, console et aides -->
     <section id="ecran-jeu" class="ecran ecran-jeu" hidden aria-labelledby="titre-niveau">
+      <nav id="onglets-niveaux" class="onglets-niveaux" aria-label="Choisir un niveau"></nav>
       <header class="entete-niveau">
         <h2 id="titre-niveau" class="titre-section">Niveau</h2>
         <p id="objectif-niveau" class="objectif"></p>
+        <p id="contraintes-niveau" class="objectif contraintes"></p>
         <div class="badges">
           <span id="badge-mode" class="badge"></span>
           <span id="badge-graine" class="badge"></span>
@@ -83,6 +85,11 @@
         </div>
 
         <div class="zone-outils">
+          <section class="bloc-outil bloc-fonctions" aria-labelledby="titre-fonctions">
+            <h3 id="titre-fonctions" class="titre-outil">Fonctions de contrôle</h3>
+            <ul id="liste-api" class="aide-api"></ul>
+          </section>
+
           <p id="statut-python" class="statut" role="status"></p>
 
           <section id="zone-python" class="bloc-outil" aria-labelledby="titre-code" hidden>
@@ -114,11 +121,6 @@
             <button type="button" id="btn-indice" class="bouton">Indice</button>
             <ol id="liste-indices" class="indices"></ol>
           </section>
-
-          <details class="bloc-outil">
-            <summary class="titre-outil">Aide-mémoire des fonctions</summary>
-            <ul id="liste-api" class="aide-api"></ul>
-          </details>
 
           <details class="bloc-outil">
             <summary class="titre-outil">Mémo : Scratch → Python</summary>
