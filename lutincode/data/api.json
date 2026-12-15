@@ -40,8 +40,8 @@
     "description": "afficher un message dans la console."
   },
   {
-    "nom": "lire_carte",
-    "signature": "lire_carte()",
+    "nom": "lire_pancarte",
+    "signature": "lire_pancarte()",
     "description": "renvoyer la hauteur n de la pile de paquets."
   },
   {

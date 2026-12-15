@@ -118,28 +118,14 @@ def resoudre(niveau, seed):
     return ["".join(l) for l in grille], valeurs
 
 
-def cases_cachees(niveau):
-    """Positions [x, y] des marqueurs aléatoires : elles sont voilées à l'écran.
+def pancartes(niveau, valeurs):
+    """Pancartes du niveau : [(x, y, valeur)], la valeur étant celle tirée pour ce niveau.
 
-    Comme dans Pyrates, une information tirée au hasard ne se voit pas : l'élève doit la
-    lire avec une fonction (lire_carte, mesurer_hauteur...). Le moteur, lui, connaît la vraie grille.
+    Une pancarte est décor (on la traverse) : le lutin la lit avec lire_pancarte(),
+    lorsqu'il se tient juste devant elle.
     """
-    symboles = set()
-    colonnes = set()  # forme "colonnes" : chaque guirlande occupe aussi la case du dessus
-    for spec in niveau.get("aleatoire", {}).values():
-        if "table" in spec:
-            for remplacements in spec["table"].values():
-                symboles.update(remplacements.keys())
-        else:
-            symboles.add(spec["symbole"])
-            if spec.get("forme") == "colonnes":
-                colonnes.add(spec["symbole"])
-    cases = set()
-    for y, ligne in enumerate(niveau["map"]):
-        for x, c in enumerate(ligne):
-            if c in symboles:
-                cases.add((x, y))
-                if c in colonnes and y > 0:
-                    cases.add((x, y - 1))
-    return [[x, y] for x, y in sorted(cases, key=lambda p: (p[1], p[0]))]
+    return [
+        (p["x"], p["y"], valeurs[p["valeur"]])
+        for p in niveau.get("pancartes", [])
+    ]
 

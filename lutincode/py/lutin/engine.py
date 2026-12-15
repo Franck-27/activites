@@ -15,7 +15,7 @@ Symboles de la grille :
   .  vide            S  départ (devient vide)     P  coffre
   G  sol solide      F  flocon (plateforme)       M  mur
   B  bûche           |  colonne de glace          D  guirlande (destructible)
-  K  pile de paquets C  carte (décor)             T  panneau (décor, lu par lire_panneau)
+  K  pile de paquets C  pancarte (lue par lire_pancarte)  T  panneau (décor, lu par lire_panneau)
 """
 
 COLONNES = 16
@@ -33,7 +33,7 @@ FONCTIONS = (
     "ouvrir",
     "attendre",
     "print",
-    "lire_carte",
+    "lire_pancarte",
     "lire_panneau",
     "devant_est_guirlande",
     "mesurer_hauteur",
@@ -58,10 +58,11 @@ class Victoire(Exception):
 class World:
     """État du jeu pour une partie : position du lutin, grille, journal des actions."""
 
-    def __init__(self, grille, valeurs, max_actions=ACTIONS_MAX):
+    def __init__(self, grille, valeurs, max_actions=ACTIONS_MAX, pancartes=None):
         # grille : liste de 10 chaînes de 16 caractères, déjà résolue (plus de '?').
         self.grille = [list(ligne) for ligne in grille]
         self.valeurs = dict(valeurs)
+        self.pancartes = dict(pancartes or {})  # (x, y) -> valeur écrite sur la pancarte
         self.max_actions = max_actions
         self.nb_actions = 0
         self.gagne = False
@@ -268,13 +269,14 @@ class World:
         self._compter()
         self.impressions.append(str(message))
 
-    def lire_carte(self):
-        """Renvoie la valeur n de la pile de paquets (seule source de n)."""
+    def lire_pancarte(self):
+        """Renvoie le nombre écrit sur la pancarte juste devant le lutin."""
         self._compter()
-        if "n" not in self.valeurs:
-            raise LutinError("Il n'y a pas de carte à lire dans ce niveau.", "absence")
-        valeur = self.valeurs["n"]
-        self.lectures.append(("lire_carte", valeur))
+        cle = (self.x + 1, self.y)
+        if cle not in self.pancartes:
+            raise LutinError("Il n'y a pas de pancarte juste devant ton lutin.", "absence")
+        valeur = self.pancartes[cle]
+        self.lectures.append(("lire_pancarte", valeur))
         return valeur
 
     def lire_panneau(self):

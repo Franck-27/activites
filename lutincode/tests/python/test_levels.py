@@ -53,12 +53,12 @@ class TestNiveaux(unittest.TestCase):
         niv = charger(RACINE / "levels" / "level3.json")
         for seed in GRAINES:
             prep = json.loads(runner.prepare(json.dumps(niv), seed))
-            self.assertEqual(set(prep.keys()), {"grille", "titre", "cachees"})
+            self.assertEqual(set(prep.keys()), {"grille", "titre", "pancartes"})
             res = json.loads(runner.run(niv["solution_exemple"], json.dumps(niv), seed))
             # La grille préparée ne contient que les tuiles, jamais la valeur tirée.
             self.assertNotIn("n", prep)
             self.assertNotIn("sens", prep)
-            self.assertEqual(len(res["lectures"]), 1)  # lire_carte() appelée une fois
+            self.assertEqual(len(res["lectures"]), 1)  # lire_pancarte() appelée une fois
 
     def test_etoiles(self):
         niv = charger(RACINE / "levels" / "level1.json")

@@ -4,7 +4,7 @@
   "notion": "conditionnelle_if_else",
   "notion_detail": "if_else_avec_mesure",
   "situation": "parcours_aleatoire",
-  "description": "Un mur, caché sous un voile, bloque la route. Il fait deux cases (bas) ou quatre (haut). Mesure-le avec mesurer_hauteur(), puis choisis le saut avec if.",
+  "description": "Un mur bloque la route. Sa hauteur change à chaque partie : deux cases (bas) ou quatre (haut). Mesure-le avec mesurer_hauteur(), puis choisis le saut avec if.",
   "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [

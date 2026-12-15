@@ -24,7 +24,7 @@ class TestMauvaisesSolutions(unittest.TestCase):
 
     def test_niveau3_mauvaise_hauteur(self):
         # Sauter de n cases sans le +1 : le lutin heurte la pile.
-        code = "n = lire_carte()\nsauter(n)\navancer()\navancer()\navancer()\nouvrir()"
+        code = "n = lire_pancarte()\nsauter(n)\navancer()\navancer()\navancer()\nouvrir()"
         for seed in range(1, 15):
             res = lancer(3, code, seed)
             self.assertFalse(res["gagne"], f"seed {seed}")
@@ -103,9 +103,9 @@ class TestMessagesFrancais(unittest.TestCase):
         res = lancer(1, "sauter(0)\nouvrir()")
         self.assertIn("entier au moins égal à 1", res["erreur"]["message"])
 
-    def test_lire_carte_absente(self):
-        res = lancer(1, "n = lire_carte()\nouvrir()")
-        self.assertIn("pas de carte", res["erreur"]["message"])
+    def test_lire_pancarte_absente(self):
+        res = lancer(1, "n = lire_pancarte()\nouvrir()")
+        self.assertIn("pas de pancarte", res["erreur"]["message"])
 
 
 class TestRegles(unittest.TestCase):

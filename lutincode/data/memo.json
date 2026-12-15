@@ -25,10 +25,10 @@
   },
   {
     "notion": "Variable",
-    "scratch": "mettre n à lire la carte",
-    "bloc": "mettre n à lire la carte",
+    "scratch": "mettre n à lire la pancarte",
+    "bloc": "mettre n à lire la pancarte",
     "couleur_bloc": "#7b61ff",
-    "python": "n = lire_carte()",
+    "python": "n = lire_pancarte()",
     "niveau": 3
   },
   {

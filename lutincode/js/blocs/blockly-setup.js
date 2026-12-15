@@ -110,7 +110,7 @@ const DEFINITIONS = [
     tooltip: "Range une valeur dans une variable.",
   },
   { type: "valeur_variable", message0: "%1", args0: [{ type: "field_input", name: "VAR", text: "n" }], output: null, colour: COULEUR.variable, tooltip: "Lit le contenu d'une variable." },
-  { type: "valeur_lire_carte", message0: "lire la carte", output: null, colour: COULEUR.variable, tooltip: "Renvoie la hauteur n de la pile de paquets." },
+  { type: "valeur_lire_carte", message0: "lire la pancarte", output: null, colour: COULEUR.variable, tooltip: "Renvoie la hauteur n de la pile de paquets." },
   { type: "valeur_lire_panneau", message0: "lire le panneau", output: null, colour: COULEUR.variable, tooltip: "Renvoie \"haut\" ou \"bas\"." },
 
   // --- Valeurs et conditions ---

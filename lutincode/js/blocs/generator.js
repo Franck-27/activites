@@ -43,7 +43,7 @@ export function valeur(bloc) {
     case "valeur_variable":
       return nomVariable(bloc.getFieldValue("VAR"));
     case "valeur_lire_carte":
-      return "lire_carte()";
+      return "lire_pancarte()";
     case "valeur_lire_panneau":
       return "lire_panneau()";
     case "valeur_mesurer_hauteur":

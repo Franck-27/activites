@@ -4,7 +4,7 @@
   "notion": "conditionnelle_if_elif_else",
   "notion_detail": "mesurer_hauteur_trois_cas",
   "situation": "parcours_structure",
-  "description": "Les marches sont cachées sous un voile : chacune peut être libre, avoir un bloc ou deux blocs empilés. Mesure la hauteur devant toi avant chaque pas.",
+  "description": "Le chemin est fait de marches : chacune peut être libre, avoir un bloc ou deux blocs empilés, et cela change à chaque partie. Mesure la hauteur devant toi avant chaque pas.",
   "decor": "atelier",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [

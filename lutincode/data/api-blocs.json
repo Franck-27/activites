@@ -48,8 +48,8 @@
     "couleur": "#4cc9f0"
   },
   {
-    "nom": "lire_carte",
-    "signature": "lire la carte",
+    "nom": "lire_pancarte",
+    "signature": "lire la pancarte",
     "description": "renvoie la hauteur n de la pile de paquets.",
     "couleur": "#7b61ff"
   },

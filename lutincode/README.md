@@ -86,7 +86,7 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | `detruire()` | coupe la guirlande juste devant, toute la colonne (du sol vers le haut) |
 | `ouvrir()` | ouvre le coffre (victoire) |
 | `attendre()` / `print(msg)` | pause d'une image / message dans la console |
-| `lire_carte()` | renvoie la hauteur `n` de la pile de paquets |
+| `lire_pancarte()` | renvoie la hauteur `n` de la pile de paquets |
 | `lire_panneau()` | renvoie `"haut"` ou `"bas"` (fonction disponible, aucun niveau ne l'utilise) |
 | `devant_est_guirlande()` | `True` si une guirlande bloque le passage |
 
@@ -96,16 +96,16 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 |---|---|---|---|
 | 1 | Les bûches du village | `for` sans compteur | répéter `sauter`, `avancer`, `avancer` |
 | 2 | Les caisses de glace | argument de `sauter` | `sauter(2)` puis `sauter(3)`, avec des avancées entre les deux |
-| 3 | La pile de paquets | variable (`lire_carte`) | `n = lire_carte()` puis `sauter(n)` |
+| 3 | La pile de paquets | variable (`lire_pancarte`) | `n = lire_pancarte()` puis `sauter(n)` |
 | 4 | Le mur de caisses | `if` / `else` avec `mesurer_hauteur()` | `h = mesurer_hauteur()` puis saut de 2 ou de 4 |
 | 5 | L'escalier de glace | `for` avec compteur | `for i in range(1, 5):` avec `sauter(i)` |
 | 6 | Les marches de glace | `if` / `elif` / `else` | `h = mesurer_hauteur()` puis 0, 1 ou 2 blocs |
 | 7 | Les guirlandes à couper | `for` sans compteur | `for _ in range(3):` `detruire()` `avancer()` |
-| 8 | Le chemin du sapin géant | `while` et combinaison | `n = lire_carte()`, `sauter(n)`, puis `while devant_est_guirlande():` |
+| 8 | Le chemin du sapin géant | `while` et combinaison | `n = lire_pancarte()`, `sauter(n)`, puis `while devant_est_guirlande():` |
 
 **Aléatoire** : chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil. Hauteur de la pile (niveaux 3 et 8),
-sens du panneau (4 et 8), nombre de guirlandes (7 et 8). La hauteur `n` se voit sur la pile (on peut compter les paquets) ;
-elle ne s'écrit nulle part en texte, et `lire_carte()` ou `lire_panneau()` sont les seules façons de la lire dans le programme.
+sens du panneau (4 et 8), nombre de guirlandes (7 et 8). La hauteur `n` est écrite sur la pancarte (case `C`, à droite du lutin) :
+l'élève la lit avec `lire_pancarte()` dans son programme. Elle se voit aussi sur la pile, mais la solution doit marcher pour toute valeur.
 Le navigateur ne reçoit jamais la valeur tirée elle-même : seulement la grille déjà dessinée.
 
 **Étoiles** : ⭐ niveau réussi ; ⭐⭐ réussi avec au plus 2 lignes de plus que la solution de référence ; ⭐⭐⭐ réussi avec une solution aussi courte que la référence.

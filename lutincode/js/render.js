@@ -95,9 +95,9 @@ export class Scene {
   }
 
   /** Initialise la scène à partir de la grille résolue par Python. */
-  setNiveau({ grille, cachees = [], titre, decor, skin }) {
+  setNiveau({ grille, pancartes = [], titre, decor, skin }) {
     this.grille = grille.map((l) => l.split(""));
-    this.cachees = cachees.map(([x, y]) => `${x},${y}`);
+    this.pancartes = new Map(pancartes.map(([x, y, texte]) => [`${x},${y}`, texte]));
     this.titre = titre || "";
     this.decor = decor || "foret_sapins";
     this.skin = skin || "m";
@@ -135,8 +135,6 @@ export class Scene {
         // Avec un décor, le sol est déjà dans l'image : on ne dessine pas de tuile par-dessus.
         if (!fond && y === LIGNES - 1 && this.grille[y][x] === ".") this._sol(x, y);
         this._dessinerCase(this.grille[y][x], x, y);
-        // Case voilée (valeur tirée au hasard) : vide ou pleine, on ne la voit pas. Le voile tombe à la victoire.
-        if (!this.gagne && this.cachees.includes(`${x},${y}`)) this._voile(x, y);
       }
     }
     if (this.afficherGrille) this._dessinerQuadrillage();
@@ -177,6 +175,10 @@ export class Scene {
       this._image(img, px, py, CASE, () => this._rectangle(px, py, "P", "🎁"));
       return;
     }
+    if (c === "C") {
+      this._pancarte(px, py, this.pancartes.get(`${x},${y}`) ?? "");
+      return;
+    }
     if (c === "T") {
       this._image(this.sprites.panneau, px, py, CASE, () => this._panneau(px, py));
       return;
@@ -189,6 +191,19 @@ export class Scene {
     if (!cle) return;
     const img = this.sprites[cle];
     this._image(img, px, py, CASE, () => this._rectangle(px, py, c));
+  }
+
+  /** Pancarte : le panneau du décor, avec le nombre écrit dessus. */
+  _pancarte(px, py, texte) {
+    this._image(this.sprites.panneau, px, py, CASE, () => this._panneau(px, py));
+    const { ctx } = this;
+    ctx.fillStyle = "#2b1b0e";
+    ctx.font = "bold 26px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(texte, px + CASE / 2, py + CASE * 0.42);
+    ctx.textAlign = "start";
+    ctx.textBaseline = "alphabetic";
   }
 
   /** Guirlande tendue (deux cases de haut) : corde verte, boules colorées. */
@@ -208,21 +223,6 @@ export class Scene {
     }
     ctx.fillStyle = "#2a9d8f";
     ctx.fillRect(px + 6, py + CASE - 8, CASE - 12, 4);
-  }
-
-  /** Voile sombre avec un point d'interrogation : la case existe, mais il faut la lire. */
-  _voile(x, y) {
-    const { ctx } = this;
-    const { px, py } = this._quadrillage(x, y);
-    ctx.fillStyle = "rgba(15, 25, 45, 0.88)";
-    ctx.fillRect(px, py, CASE, CASE);
-    ctx.fillStyle = "#ffd166";
-    ctx.font = "bold 30px system-ui, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("?", px + CASE / 2, py + CASE / 2 + 2);
-    ctx.textAlign = "start";
-    ctx.textBaseline = "alphabetic";
   }
 
   _sol(x, y) {
@@ -337,15 +337,11 @@ export async function jouerEvenements(scene, evenements, { ralenti = 1, apresCha
     const duree = anim.duree * ralenti;
 
     if (evt.type === "detruire") {
-      // Une guirlande est coupée du sol vers le haut : toute la colonne disparaît (et son voile).
+      // Une guirlande est coupée du sol vers le haut : toute la colonne disparaît.
       const cx = evt.cible_x;
       for (let cy = evt.cible_y; cy >= 0 && scene.grille[cy][cx] === "D"; cy--) {
         scene.grille[cy][cx] = ".";
       }
-      scene.cachees = scene.cachees.filter((k) => {
-        const [x, y] = k.split(",").map(Number);
-        return !(x === cx && y <= evt.cible_y);
-      });
     } else if (evt.type === "ouvrir") {
       scene.coffreOuvert = true;
       scene.gagne = true;

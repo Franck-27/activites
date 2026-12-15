@@ -2,9 +2,9 @@
   "id": 3,
   "titre": "La pile de paquets",
   "notion": "variable",
-  "notion_detail": "variable_avec_lire_carte",
+  "notion_detail": "variable_avec_lire_pancarte",
   "situation": "retention_information",
-  "description": "Une pile de paquets, cachée sous un voile, bloque le passage. Sa hauteur change à chaque partie : la carte du pirate la donne. Lis-la avec lire_carte(), range-la dans une variable, puis saute exactement assez haut.",
+  "description": "Une pile de paquets bloque le passage. Sa hauteur change à chaque partie : la pancarte devant toi l'indique. Lis-la avec lire_pancarte(), range le nombre dans une variable, puis saute exactement assez haut.",
   "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
@@ -17,7 +17,7 @@
     "....?...........",
     "....?...........",
     "....?...........",
-    ".S..?..P........"
+    ".SC.?..P........"
   ],
   "max_lignes": 8,
   "aleatoire": {
@@ -36,15 +36,22 @@
     "ouvrir",
     "print",
     "attendre",
-    "lire_carte"
+    "lire_pancarte"
   ],
-  "solution_exemple": "n = lire_carte()\navancer()\navancer()\nsauter(n)\navancer()\navancer()\navancer()\nouvrir()",
+  "solution_exemple": "n = lire_pancarte()\navancer()\navancer()\nsauter(n)\navancer()\navancer()\navancer()\nouvrir()",
   "solutions_alternatives": [
-    "hauteur = lire_carte()\navancer()\navancer()\nsauter(hauteur)\navancer()\navancer()\navancer()\nouvrir()"
+    "hauteur = lire_pancarte()\navancer()\navancer()\nsauter(hauteur)\navancer()\navancer()\navancer()\nouvrir()"
   ],
   "indices": [
     "La pile fait entre 2 et 5 paquets : sa hauteur change à chaque partie.",
-    "Lis la hauteur avec `n = lire_carte()`, puis avance jusqu'à la pile.",
+    "Lis la hauteur avec `n = lire_pancarte()`, puis avance jusqu'à la pile.",
     "Saute de `n` cases : la pile est franchie. Ensuite avance trois fois et ouvre le coffre."
+  ],
+  "pancartes": [
+    {
+      "x": 2,
+      "y": 9,
+      "valeur": "n"
+    }
   ]
 }

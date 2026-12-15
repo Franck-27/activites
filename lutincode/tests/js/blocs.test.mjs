@@ -52,7 +52,7 @@ test("niveau 1 : répéter 3 fois (sauter, avancer, avancer) puis ouvrir", () =>
   assert.equal(code, lignesSolution(1));
 });
 
-test("niveau 3 : variable n = lire_carte(), puis sauter(n)", () => {
+test("niveau 3 : variable n = lire_pancarte(), puis sauter(n)", () => {
   const code = blocsVersPython([
     suite(
       bloc("variable_mettre", { champs: { VAR: "n" }, entrees: { VALEUR: bloc("valeur_lire_carte") } }),
