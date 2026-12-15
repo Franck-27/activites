@@ -95,11 +95,11 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | # | Titre | Notion | Solution en bref |
 |---|---|---|---|
 | 1 | Les bûches du village | `for` sans compteur | répéter `sauter`, `avancer`, `avancer` |
-| 2 | Les caisses de glace | argument de `sauter` | `sauter(2)` puis `sauter(3)`, avec des avancées entre les deux |
+| 2 | Les blocs de neige | argument de `sauter` | `sauter(2)` puis `sauter(3)`, avec des avancées entre les deux |
 | 3 | La pile de blocs de neige | variable (`lire_pancarte`) | `n = lire_pancarte()` puis `sauter(n)` |
-| 4 | Le mur de caisses | `if` / `else` avec `mesurer_hauteur()` | `h = mesurer_hauteur()` puis saut de 2 ou de 4 |
-| 5 | L'escalier de glace | `for` avec compteur | `for i in range(1, 5):` avec `sauter(i)` |
-| 6 | Les marches de glace | `if` / `elif` / `else` | `h = mesurer_hauteur()` puis 0, 1 ou 2 blocs |
+| 4 | Le mur de neige | `if` / `else` avec `mesurer_hauteur()` | `h = mesurer_hauteur()` puis saut de 2 ou de 4 |
+| 5 | L'escalier de caisses | `for` avec compteur qui part de 0 | `for i in range(0, 4):` avec `sauter(i + 1)` |
+| 6 | Les marches de caisses | `if` / `elif` / `else` | `h = mesurer_hauteur()` puis 0, 1 ou 2 blocs |
 | 7 | Les guirlandes à couper | `for` sans compteur | `for _ in range(3):` `detruire()` `avancer()` |
 | 8 | Le chemin du sapin géant | `while` et combinaison | `n = lire_pancarte()`, `sauter(n)`, puis `while devant_est_guirlande():` |
 

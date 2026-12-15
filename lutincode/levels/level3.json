@@ -4,7 +4,7 @@
   "notion": "variable",
   "notion_detail": "variable_avec_lire_pancarte",
   "situation": "retention_information",
-  "description": "Une pile de blocs de neige bloque le passage. Sa hauteur change à chaque partie : la pancarte devant toi l'indique. Lis-la avec lire_pancarte(), range le nombre dans une variable, puis saute exactement assez haut.",
+  "description": "Une pile de blocs de neige bloque le passage. Sa hauteur change à chaque partie : la pancarte devant toi l'indique.",
   "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [

@@ -1,10 +1,10 @@
 {
   "id": 4,
-  "titre": "Le mur de caisses",
+  "titre": "Le mur de neige",
   "notion": "conditionnelle_if_else",
   "notion_detail": "if_else_avec_mesure",
   "situation": "parcours_aleatoire",
-  "description": "Un mur bloque la route. Sa hauteur change à chaque partie : deux cases (bas) ou quatre (haut). Mesure-le avec mesurer_hauteur(), puis choisis le saut avec if.",
+  "description": "Un mur de blocs de neige bloque la route. Sa hauteur change à chaque partie : fais en sorte que ton saut la franchisse, quelle que soit sa hauteur.",
   "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
@@ -28,11 +28,11 @@
       ],
       "table": {
         "haut": {
-          "?": "M",
-          "!": "M"
+          "?": "N",
+          "!": "N"
         },
         "bas": {
-          "?": "M",
+          "?": "N",
           "!": "."
         }
       }

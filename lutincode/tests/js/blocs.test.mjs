@@ -134,10 +134,13 @@ test("opérateur de comparaison refusé s'il n'est pas dans la liste", () => {
   assert.throws(() => blocsVersPython([bloc("controle_si", { entrees: { CONDITION: cond } })]));
 });
 
-test("boucle avec compteur : for i in range(a, b)", () => {
+test("boucle avec compteur : for i in range(a, b) et sauter(i + 1)", () => {
+  const plusUn = bloc("valeur_plus", {
+    entrees: { A: bloc("valeur_variable", { champs: { VAR: "i" } }), B: nombre(1) },
+  });
   const boucle = bloc("controle_repeter_avec", {
-    champs: { VAR: "i", DEBUT: 1, FIN: 5 },
-    entrees: { DO: suite(sauter(bloc("valeur_variable", { champs: { VAR: "i" } })), avancer(), avancer()) },
+    champs: { VAR: "i", DEBUT: 0, FIN: 4 },
+    entrees: { DO: suite(sauter(plusUn), avancer(), avancer()) },
   });
   const code = blocsVersPython([suite(boucle, ouvrir())]);
   assert.equal(code, lignesSolution(5));

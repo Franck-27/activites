@@ -1,10 +1,10 @@
 {
   "id": 6,
-  "titre": "Les marches de glace",
+  "titre": "Les marches de caisses",
   "notion": "conditionnelle_if_elif_else",
   "notion_detail": "mesurer_hauteur_trois_cas",
   "situation": "parcours_structure",
-  "description": "Le chemin est fait de marches : chacune peut être libre, avoir un bloc ou deux blocs empilés, et cela change à chaque partie. Mesure la hauteur devant toi avant chaque pas.",
+  "description": "Le chemin est fait de marches : chacune peut être libre, avoir une caisse ou deux caisses empilées, et cela change à chaque partie.",
   "decor": "atelier",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
@@ -33,12 +33,12 @@
           "e": "."
         },
         "1": {
-          "a": "M",
+          "a": "X",
           "e": "."
         },
         "2": {
-          "a": "M",
-          "e": "M"
+          "a": "X",
+          "e": "X"
         }
       }
     },
@@ -54,12 +54,12 @@
           "f": "."
         },
         "1": {
-          "b": "M",
+          "b": "X",
           "f": "."
         },
         "2": {
-          "b": "M",
-          "f": "M"
+          "b": "X",
+          "f": "X"
         }
       }
     },
@@ -75,12 +75,12 @@
           "g": "."
         },
         "1": {
-          "c": "M",
+          "c": "X",
           "g": "."
         },
         "2": {
-          "c": "M",
-          "g": "M"
+          "c": "X",
+          "g": "X"
         }
       }
     },
@@ -96,12 +96,12 @@
           "h": "."
         },
         "1": {
-          "d": "M",
+          "d": "X",
           "h": "."
         },
         "2": {
-          "d": "M",
-          "h": "M"
+          "d": "X",
+          "h": "X"
         }
       }
     }
