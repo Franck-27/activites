@@ -384,15 +384,57 @@ function nouvelleCarte() {
   preparerNiveau();
 }
 
+/** Texte de la ligne où se trouve le curseur, jusqu'au curseur. */
+function ligneAvantCurseur(zone) {
+  const avant = zone.value.slice(0, zone.selectionStart);
+  return avant.slice(avant.lastIndexOf("\n") + 1);
+}
+
+/** Notifie le reste de la page (compteur de lignes) après une modification directe du texte. */
+function signalerModification(zone) {
+  zone.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+/**
+ * Éditeur Python : retour à la ligne intelligent.
+ * - Entrée : la ligne suivante reprend l'indentation de la ligne courante ;
+ *   après une ligne qui finit par « : » (if, for, while, else…), elle est indentée d'un niveau de plus.
+ * - Tab / Maj+Tab : indenter / désindenter de 4 espaces.
+ * - Ctrl+Entrée : exécuter le programme.
+ */
 function gererClavierEditeur(evt) {
-  if (evt.key === "Tab" && !evt.shiftKey) {
+  const zone = evt.target;
+  if (evt.key === "Tab") {
     evt.preventDefault();
-    const zone = evt.target;
-    const debut = zone.selectionStart;
-    zone.setRangeText("    ", debut, zone.selectionEnd, "end");
+    const debutLigne = zone.value.lastIndexOf("\n", zone.selectionStart - 1) + 1;
+    if (evt.shiftKey) {
+      const retrait = /^ {1,4}/.exec(zone.value.slice(debutLigne, debutLigne + 4));
+      if (retrait) {
+        zone.setRangeText("", debutLigne, debutLigne + retrait[0].length, "preserve");
+        signalerModification(zone);
+      }
+    } else {
+      zone.setRangeText("    ", zone.selectionStart, zone.selectionEnd, "end");
+      signalerModification(zone);
+    }
   } else if (evt.key === "Enter" && (evt.ctrlKey || evt.metaKey)) {
     evt.preventDefault();
     executer();
+  } else if (evt.key === "Enter" && !evt.shiftKey && zone.selectionStart === zone.selectionEnd) {
+    evt.preventDefault();
+    const ligne = ligneAvantCurseur(zone);
+    const indentation = /^ */.exec(ligne)[0];
+    const suite = ligne.trimEnd().endsWith(":") ? indentation + "    " : indentation;
+    zone.setRangeText("\n" + suite, zone.selectionStart, zone.selectionEnd, "end");
+    signalerModification(zone);
+  } else if (evt.key === "Backspace" && zone.selectionStart === zone.selectionEnd) {
+    const ligne = ligneAvantCurseur(zone);
+    // Dans l'indentation (uniquement des espaces avant le curseur) : supprimer un niveau complet.
+    if (ligne.length > 0 && /^ +$/.test(ligne) && ligne.length % 4 === 0) {
+      evt.preventDefault();
+      zone.setRangeText("", zone.selectionStart - 4, zone.selectionStart, "end");
+      signalerModification(zone);
+    }
   }
 }
 
