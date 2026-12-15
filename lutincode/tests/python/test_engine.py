@@ -30,12 +30,11 @@ class TestMauvaisesSolutions(unittest.TestCase):
             self.assertFalse(res["gagne"], f"seed {seed}")
             self.assertIn("heurté", res["erreur"]["message"])
 
-    def test_niveau4_il_faut_lire_le_panneau(self):
-        # Un saut fixe ne peut pas réussir sur toutes les parties : le panneau compte.
-        for hauteur in (4, 6):
-            code = f"sauter({hauteur})\navancer()\navancer()\navancer()\nouvrir()"
-            gagnes = [s for s in range(1, 30) if lancer(4, code, s)["gagne"]]
-            self.assertTrue(0 < len(gagnes) < 29, f"sauter({hauteur}) fixe ne doit pas toujours réussir")
+    def test_niveau4_saut_fixe_ne_suffit_pas(self):
+        # Un mur haut (4 cases) n'est pas franchi par sauter(2) : il faut mesurer le mur.
+        code = "for _ in range(4):\n    avancer()\nsauter(2)\navancer()\navancer()\navancer()\nouvrir()"
+        gagnes = [s for s in range(1, 30) if lancer(4, code, s)["gagne"]]
+        self.assertTrue(0 < len(gagnes) < 29, "sauter(2) fixe ne doit pas toujours réussir")
 
     def test_niveau5_sans_compteur_echoue(self):
         code = "sauter(1)\navancer()\navancer()\navancer()\navancer()\nouvrir()"
@@ -111,8 +110,21 @@ class TestRegles(unittest.TestCase):
         self.assertIn("bonjour", res["impressions"])
 
     def test_detruire_sans_guirlande(self):
-        res = lancer(7, "detruire()\nouvrir()")
+        res = lancer(1, "detruire()\nouvrir()")
         self.assertIn("aucune guirlande", res["erreur"]["message"])
+
+    def test_detruire_coupe_toute_la_colonne(self):
+        # Une guirlande fait deux cases : detruire() enlève aussi la case du dessus,
+        # pour qu'il ne reste pas de guirlande flottante au-dessus du chemin.
+        from lutin.engine import World
+        from lutin.levels import resoudre
+        niveau = json.loads((RACINE / "levels" / "level7.json").read_text(encoding="utf-8"))
+        grille, valeurs = resoudre(niveau, 1)
+        monde = World(grille, valeurs)
+        monde.x, monde.y = 1, 9
+        monde.detruire()
+        self.assertEqual(monde.grille[9][2], ".")
+        self.assertEqual(monde.grille[8][2], ".")
 
 
 if __name__ == "__main__":

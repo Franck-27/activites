@@ -9,7 +9,8 @@ Trois formes de tirage :
 - "pile"  : les marqueurs d'une colonne deviennent des paquets K, du bas vers le haut ;
 - "ligne" : les k premiers marqueurs d'une rangée deviennent des guirlandes D,
             le suivant devient le coffre P (il apparaît juste après les guirlandes) ;
-- "table" : chaque marqueur est remplacé selon la valeur tirée (ex. "haut" / "bas").
+- "table" : chaque marqueur est remplacé selon la valeur tirée (ex. "haut" / "bas") ;
+- "colonnes" : les marqueurs de la rangée du sol deviennent k guirlandes de deux cases.
 """
 
 import random
@@ -58,6 +59,21 @@ def _appliquer_ligne(grille, symbole, k):
             grille[y][x] = "."
 
 
+def _appliquer_colonnes(grille, symbole, k):
+    """Marqueurs posés sur la rangée du sol : les k premières colonnes deviennent
+    des guirlandes D de deux cases de haut, la suivante reçoit le coffre P."""
+    sol = LIGNES - 1
+    marques = sorted(x for x, y in _cases_du_symbole(grille, symbole) if y == sol)
+    for x, y in _cases_du_symbole(grille, symbole):
+        grille[y][x] = "."
+    for i, x in enumerate(marques):
+        if i < k:
+            grille[sol][x] = "D"
+            grille[sol - 1][x] = "D"
+        elif i == k:
+            grille[sol][x] = "P"
+
+
 def _appliquer_table(grille, valeur, table):
     """Remplace chaque symbole de la table selon la valeur tirée."""
     for symbole, remplacement in table[str(valeur)].items():
@@ -90,6 +106,8 @@ def resoudre(niveau, seed):
             _appliquer_pile(grille, symbole, valeur)
         elif spec.get("forme") == "ligne":
             _appliquer_ligne(grille, symbole, valeur)
+        elif spec.get("forme") == "colonnes":
+            _appliquer_colonnes(grille, symbole, valeur)
         else:
             raise NiveauInvalide(f"Forme de tirage inconnue pour {nom!r}")
 

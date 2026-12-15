@@ -52,17 +52,13 @@ test("niveau 1 : répéter 3 fois (sauter, avancer, avancer) puis ouvrir", () =>
   assert.equal(code, lignesSolution(1));
 });
 
-test("niveau 3 : variable n = lire_carte(), puis sauter(n + 1)", () => {
-  const plus = bloc("valeur_plus", {
-    entrees: {
-      A: bloc("valeur_variable", { champs: { VAR: "n" } }),
-      B: nombre(1),
-    },
-  });
+test("niveau 3 : variable n = lire_carte(), puis sauter(n)", () => {
   const code = blocsVersPython([
     suite(
       bloc("variable_mettre", { champs: { VAR: "n" }, entrees: { VALEUR: bloc("valeur_lire_carte") } }),
-      sauter(plus),
+      avancer(),
+      avancer(),
+      sauter(bloc("valeur_variable", { champs: { VAR: "n" } })),
       avancer(),
       avancer(),
       avancer(),
@@ -72,31 +68,36 @@ test("niveau 3 : variable n = lire_carte(), puis sauter(n + 1)", () => {
   assert.equal(code, lignesSolution(3));
 });
 
-test("niveau 4 : si lire_panneau() == \"haut\" alors sauter(6) sinon sauter(4)", () => {
+test("niveau 4 : pour 4 fois avancer, h = hauteur devant, si h == 2 sauter(2) sinon sauter(4)", () => {
+  const boucle = bloc("controle_repeter", { champs: { N: 4 }, entrees: { DO: suite(avancer()) } });
+  const mesure = bloc("variable_mettre", {
+    champs: { VAR: "h" },
+    entrees: { VALEUR: bloc("valeur_mesurer_hauteur") },
+  });
   const cond = bloc("valeur_comparer", {
     champs: { OP: "==" },
     entrees: {
-      A: bloc("valeur_lire_panneau"),
-      B: bloc("valeur_texte", { champs: { T: "haut" } }),
+      A: bloc("valeur_variable", { champs: { VAR: "h" } }),
+      B: nombre(2),
     },
   });
   const si = bloc("controle_si_sinon", {
     entrees: {
       CONDITION: cond,
-      DO: suite(sauter(nombre(6))),
+      DO: suite(sauter(nombre(2))),
       ELSE: suite(sauter(nombre(4))),
     },
   });
-  const code = blocsVersPython([suite(si, avancer(), avancer(), avancer(), ouvrir())]);
+  const code = blocsVersPython([suite(boucle, mesure, si, avancer(), avancer(), avancer(), ouvrir())]);
   assert.equal(code, lignesSolution(4));
 });
 
-test("niveau 7 : avancer, répéter 3 fois (détruire, avancer), ouvrir", () => {
+test("niveau 7 : pour 3 fois détruire, avancer ; ouvrir", () => {
   const boucle = bloc("controle_repeter", {
     champs: { N: 3 },
     entrees: { DO: suite(bloc("lutin_detruire"), avancer()) },
   });
-  const code = blocsVersPython([suite(avancer(), boucle, ouvrir())]);
+  const code = blocsVersPython([suite(boucle, ouvrir())]);
   assert.equal(code, lignesSolution(7));
 });
 

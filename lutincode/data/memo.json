@@ -8,6 +8,14 @@
     "niveau": 1
   },
   {
+    "niveau": 2,
+    "notion": "Fonction avec argument",
+    "scratch": "un bloc avec une valeur dedans (« sauter de 2 cases »)",
+    "python": "sauter(2)",
+    "bloc": "sauter de … cases",
+    "couleur_bloc": "#2a9d8f"
+  },
+  {
     "notion": "Boucle avec un compteur",
     "scratch": "répéter avec i de 1 à 5",
     "bloc": "répéter avec i de 1 à 5 (exclu)",

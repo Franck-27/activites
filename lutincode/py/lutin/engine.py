@@ -216,7 +216,11 @@ class World:
         return self._guirlande_devant()
 
     def detruire(self):
-        """Détruit la guirlande juste devant le lutin."""
+        """Détruit la guirlande juste devant le lutin.
+
+        Une guirlande est tendue d'un bloc : on coupe toute la colonne de
+        guirlande, du sol vers le haut, pour qu'il ne reste rien au-dessus du chemin.
+        """
         self._compter()
         if not self._guirlande_devant():
             raise LutinError(
@@ -224,7 +228,10 @@ class World:
                 "absence",
             )
         cx = self.x + 1
-        self.grille[self.y][cx] = "."
+        cy = self.y
+        while cy >= 0 and self.grille[cy][cx] == "D":
+            self.grille[cy][cx] = "."
+            cy -= 1
         self._evenement("detruire", cible_x=cx, cible_y=self.y)
 
     def ouvrir(self):

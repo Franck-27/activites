@@ -1,10 +1,10 @@
 {
   "id": 7,
-  "titre": "Les guirlandes à détruire",
+  "titre": "Les guirlandes à couper",
   "notion": "boucle_for_sans_compteur",
-  "notion_detail": "detruire_repetitif",
+  "notion_detail": "repeter_detruire",
   "situation": "repetitif",
-  "description": "Trois guirlandes bloquent le chemin. Détruis-les une par une, puis avance vers le coffre.",
+  "description": "Trois guirlandes, hautes de deux cases, barrent le chemin. Coupe-les une par une avec detruire(), puis avance.",
   "decor": "village_neige",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
@@ -16,10 +16,10 @@
     "................",
     "................",
     "................",
-    "................",
-    "S.DDDP.........."
+    "..DDD...........",
+    ".SDDDP.........."
   ],
-  "max_lignes": 6,
+  "max_lignes": 4,
   "aleatoire": {},
   "fonctions_disponibles": [
     "avancer",
@@ -31,11 +31,11 @@
     "attendre",
     "detruire"
   ],
-  "solution_exemple": "avancer()\nfor _ in range(3):\n    detruire()\n    avancer()\nouvrir()",
+  "solution_exemple": "for _ in range(3):\n    detruire()\n    avancer()\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "`detruire()` enlève la guirlande juste devant toi ; ensuite, avance d'une case.",
-    "Il y a trois guirlandes : répète `detruire()` puis `avancer()` trois fois avec `for _ in range(3):`.",
-    "N'oublie pas le premier pas `avancer()` avant la boucle, puis `ouvrir()` à la fin."
+    "`detruire()` coupe la guirlande juste devant toi, du sol jusqu'en haut.",
+    "Après chaque coupe, avance d'une case : `detruire()` puis `avancer()`, répété trois fois.",
+    "Une fois les trois guirlandes coupées, `ouvrir()` : le coffre est juste à côté."
   ]
 }

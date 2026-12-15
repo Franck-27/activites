@@ -83,11 +83,11 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 |---|---|
 | `avancer()` / `reculer()` | déplacement d'une case, puis gravité |
 | `sauter(n)` / `descendre(n)` | déplacement vertical de `n` cases (1 par défaut) |
-| `detruire()` | détruit la guirlande juste devant |
+| `detruire()` | coupe la guirlande juste devant, toute la colonne (du sol vers le haut) |
 | `ouvrir()` | ouvre le coffre (victoire) |
 | `attendre()` / `print(msg)` | pause d'une image / message dans la console |
 | `lire_carte()` | renvoie la hauteur `n` de la pile de paquets |
-| `lire_panneau()` | renvoie `"haut"` ou `"bas"` |
+| `lire_panneau()` | renvoie `"haut"` ou `"bas"` (fonction disponible, aucun niveau ne l'utilise) |
 | `devant_est_guirlande()` | `True` si une guirlande bloque le passage |
 
 ### Les niveaux
@@ -95,13 +95,13 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | # | Titre | Notion | Solution en bref |
 |---|---|---|---|
 | 1 | Les bûches du village | `for` sans compteur | répéter `sauter`, `avancer`, `avancer` |
-| 2 | Le pont de flocons | `for` sans compteur (variante) | répéter `sauter(3)`, `avancer`, `avancer` |
-| 3 | La pile de paquets | variable (`lire_carte`) | `n = lire_carte()` puis `sauter(n + 1)` |
-| 4 | Le mur et le panneau | `if` / `else` | `if lire_panneau() == "haut":` saut de 6 ou de 4 |
+| 2 | Les caisses de glace | argument de `sauter` | `sauter(2)` puis `sauter(3)`, avec des avancées entre les deux |
+| 3 | La pile de paquets | variable (`lire_carte`) | `n = lire_carte()` puis `sauter(n)` |
+| 4 | Le mur de caisses | `if` / `else` avec `mesurer_hauteur()` | `h = mesurer_hauteur()` puis saut de 2 ou de 4 |
 | 5 | L'escalier de glace | `for` avec compteur | `for i in range(1, 5):` avec `sauter(i)` |
 | 6 | Les marches de glace | `if` / `elif` / `else` | `h = mesurer_hauteur()` puis 0, 1 ou 2 blocs |
-| 7 | Les guirlandes à détruire | `for` sans compteur | `for _ in range(3):` `detruire()` `avancer()` |
-| 8 | Le chemin du sapin géant | `while` et combinaison | `while devant_est_guirlande():` avec pile et panneau |
+| 7 | Les guirlandes à couper | `for` sans compteur | `for _ in range(3):` `detruire()` `avancer()` |
+| 8 | Le chemin du sapin géant | `while` et combinaison | `n = lire_carte()`, `sauter(n)`, puis `while devant_est_guirlande():` |
 
 **Aléatoire** : chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil. Hauteur de la pile (niveaux 3 et 8),
 sens du panneau (4 et 8), nombre de guirlandes (7 et 8). La hauteur `n` se voit sur la pile (on peut compter les paquets) ;
@@ -110,7 +110,7 @@ Le navigateur ne reçoit jamais la valeur tirée elle-même : seulement la grill
 
 **Étoiles** : ⭐ niveau réussi ; ⭐⭐ réussi avec au plus 2 lignes de plus que la solution de référence ; ⭐⭐⭐ réussi avec une solution aussi courte que la référence.
 
-**Limite de lignes** : niveaux 1-2 : 5 lignes ; 3-4 : 8 ; 5 : 10 ; 6 : 12 ; 7 : 6 ; 8 : pas de limite (comptées hors lignes vides et commentaires).
+**Limite de lignes** : niveau 1 : 5 lignes ; 2 : 13 ; 3 : 8 ; 4 : 12 ; 5 : 5 ; 6 : 12 ; 7 : 4 ; 8 : pas de limite (comptées hors lignes vides et commentaires).
 
 ---
 

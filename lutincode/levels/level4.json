@@ -1,25 +1,25 @@
 {
   "id": 4,
-  "titre": "Le mur et le panneau",
+  "titre": "Le mur de caisses",
   "notion": "conditionnelle_if_else",
-  "notion_detail": "if_else_panneau",
+  "notion_detail": "if_else_avec_mesure",
   "situation": "parcours_aleatoire",
-  "description": "Un mur bloque la route. Le panneau indique s'il est haut ou bas : lis-le et choisis le bon saut.",
+  "description": "Un mur bloque la route. Il est bas (deux cases) ou haut (quatre cases). Mesure-le avec mesurer_hauteur(), puis choisis le bon saut avec if.",
   "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
     "................",
     "................",
     "................",
-    "....!...........",
-    ".....?..........",
-    ".....?..........",
-    ".....M..........",
-    ".....M..........",
-    ".....M..........",
-    "..T.SM..P......."
+    "................",
+    "................",
+    "................",
+    "......?.........",
+    "......?.........",
+    "......M.........",
+    ".S....M..P......"
   ],
-  "max_lignes": 8,
+  "max_lignes": 12,
   "aleatoire": {
     "sens": {
       "choix": [
@@ -29,12 +29,10 @@
       "symbole": "?",
       "table": {
         "haut": {
-          "?": "M",
-          "!": "."
+          "?": "M"
         },
         "bas": {
-          "?": ".",
-          "!": "M"
+          "?": "."
         }
       }
     }
@@ -47,13 +45,13 @@
     "ouvrir",
     "print",
     "attendre",
-    "lire_panneau"
+    "mesurer_hauteur"
   ],
-  "solution_exemple": "if lire_panneau() == \"haut\":\n    sauter(6)\nelse:\n    sauter(4)\navancer()\navancer()\navancer()\nouvrir()",
+  "solution_exemple": "for _ in range(4):\n    avancer()\nh = mesurer_hauteur()\nif h == 2:\n    sauter(2)\nelse:\n    sauter(4)\navancer()\navancer()\navancer()\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "Le panneau dit `haut` ou `bas` : c'est la hauteur du mur.",
-    "Lis le panneau avec `lire_panneau()` et compare-le à `\"haut\"` avec `if`.",
-    "Si le mur est haut, il faut sauter de 6 cases ; s'il est bas, de 4 cases seulement."
+    "`mesurer_hauteur()` renvoie le nombre de cases du mur devant toi : 2 ou 4.",
+    "Range la mesure dans `h`, puis compare-la à 2 avec `if h == 2:`.",
+    "Si le mur fait 2 cases, saute de 2 ; sinon saute de 4. Ensuite avance jusqu'au coffre."
   ]
 }

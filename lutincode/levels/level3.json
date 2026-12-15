@@ -4,20 +4,20 @@
   "notion": "variable",
   "notion_detail": "variable_avec_lire_carte",
   "situation": "retention_information",
-  "description": "Une pile de paquets bloque le passage. Lis sa hauteur avec lire_carte() et mémorise-la dans une variable pour sauter au bon endroit.",
+  "description": "Une pile de paquets bloque le passage. Sa hauteur change à chaque partie : lis-la avec lire_carte(), range-la dans une variable, puis saute exactement assez haut.",
   "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
-    "................",
-    "................",
-    "................",
-    "................",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "..SM..P........."
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    ".S..?..P........"
   ],
   "max_lignes": 8,
   "aleatoire": {
@@ -38,13 +38,13 @@
     "attendre",
     "lire_carte"
   ],
-  "solution_exemple": "n = lire_carte()\nsauter(n + 1)\navancer()\navancer()\navancer()\nouvrir()",
+  "solution_exemple": "n = lire_carte()\navancer()\navancer()\nsauter(n)\navancer()\navancer()\navancer()\nouvrir()",
   "solutions_alternatives": [
-    "hauteur = lire_carte()\nsauter(hauteur + 1)\navancer()\navancer()\navancer()\nouvrir()"
+    "hauteur = lire_carte()\navancer()\navancer()\nsauter(hauteur)\navancer()\navancer()\navancer()\nouvrir()"
   ],
   "indices": [
     "La pile fait entre 2 et 5 paquets : sa hauteur change à chaque partie.",
-    "Lis la hauteur avec `n = lire_carte()` et range-la dans la variable `n`.",
-    "Pour passer par-dessus, saute de `n + 1` cases, puis avance trois fois et ouvre le coffre."
+    "Lis la hauteur avec `n = lire_carte()`, puis avance jusqu'à la pile.",
+    "Saute de `n` cases : la pile est franchie. Ensuite avance trois fois et ouvre le coffre."
   ]
 }
