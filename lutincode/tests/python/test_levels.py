@@ -25,7 +25,7 @@ def charger(chemin):
 
 class TestNiveaux(unittest.TestCase):
     def test_huit_niveaux(self):
-        self.assertEqual(len(NIVEAUX), 9)
+        self.assertEqual(len(NIVEAUX), 11)
 
     def test_structure_et_dimensions(self):
         for chemin in NIVEAUX:
@@ -50,7 +50,7 @@ class TestNiveaux(unittest.TestCase):
 
     def test_n_jamais_expose(self):
         """Anti-triche : la valeur n et le sens du panneau ne sortent jamais de Python."""
-        niv = charger(RACINE / "levels" / "level3.json")
+        niv = charger(RACINE / "levels" / "level4.json")
         for seed in GRAINES:
             prep = json.loads(runner.prepare(json.dumps(niv), seed))
             self.assertEqual(set(prep.keys()), {"grille", "titre", "pancartes"})
@@ -61,7 +61,7 @@ class TestNiveaux(unittest.TestCase):
             self.assertEqual(len(res["lectures"]), 1)  # lire_pancarte() appelée une fois
 
     def test_etoiles(self):
-        niv = charger(RACINE / "levels" / "level1.json")
+        niv = charger(RACINE / "levels" / "level2.json")
         res = json.loads(runner.run(niv["solution_exemple"], json.dumps(niv), 1))
         self.assertEqual(res["etoiles"], 3)
 

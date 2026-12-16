@@ -1,11 +1,11 @@
 {
   "id": 6,
-  "titre": "L'escalier de caisses",
-  "notion": "boucle_for_avec_compteur",
-  "notion_detail": "compteur_depuis_0",
-  "situation": "parcours_structure",
-  "description": "Quatre caisses, de plus en plus hautes, bloquent le chemin. Le saut change à chaque caisse : une boucle avec un compteur peut le faire varier.",
-  "decor": "atelier",
+  "titre": "Le mur de neige",
+  "notion": "conditionnelle_if_else",
+  "notion_detail": "if_else_avec_mesure",
+  "situation": "parcours_aleatoire",
+  "description": "Un mur de blocs de neige bloque la route. Sa hauteur change à chaque partie : fais en sorte que ton saut la franchisse, quelle que soit sa hauteur.",
+  "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
     "................",
@@ -14,13 +14,30 @@
     "................",
     "................",
     "................",
-    ".........X......",
-    ".......X.X......",
-    ".....X.X.X......",
-    "..SX.X.X.X.P...."
+    "......!.........",
+    "......!.........",
+    "......?.........",
+    ".S....?..P......"
   ],
-  "max_lignes": 5,
-  "aleatoire": {},
+  "max_lignes": 12,
+  "aleatoire": {
+    "sens": {
+      "choix": [
+        "haut",
+        "bas"
+      ],
+      "table": {
+        "haut": {
+          "?": "N",
+          "!": "N"
+        },
+        "bas": {
+          "?": "N",
+          "!": "."
+        }
+      }
+    }
+  },
   "fonctions_disponibles": [
     "avancer",
     "reculer",
@@ -28,13 +45,14 @@
     "descendre",
     "ouvrir",
     "print",
-    "attendre"
+    "attendre",
+    "mesurer_hauteur"
   ],
-  "solution_exemple": "for i in range(0, 4):\n    sauter(i + 1)\n    avancer()\n    avancer()\nouvrir()",
+  "solution_exemple": "for _ in range(4):\n    avancer()\nh = mesurer_hauteur()\nif h == 2:\n    sauter(2)\nelse:\n    sauter(4)\navancer()\navancer()\navancer()\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "Chaque caisse est plus haute que la précédente : le saut doit changer à chaque tour.",
-    "Utilise `for i in range(4):` : `i` vaut 0, puis 1, puis 2, puis 3.",
-    "Dans la boucle, écris `sauter(i + 1)` puis deux `avancer()`. Après la boucle, `ouvrir()`."
+    "`mesurer_hauteur()` renvoie le nombre de cases du mur devant toi : 2 ou 4.",
+    "Range la mesure dans `h`, puis compare-la à 2 avec `if h == 2:`.",
+    "Si le mur fait 2 cases, saute de 2 ; sinon saute de 4. Ensuite avance jusqu'au coffre."
   ]
 }

@@ -22,28 +22,28 @@ def lancer(n, code, seed=1):
 class TestMauvaisesSolutions(unittest.TestCase):
     """Une mauvaise réponse doit échouer : sinon le niveau ne demande pas de réfléchir."""
 
-    def test_niveau3_mauvaise_hauteur(self):
+    def test_niveau4_mauvaise_hauteur(self):
         # Sauter de n cases sans le +1 : le lutin heurte la pile.
         code = "n = lire_pancarte()\nsauter(n)\navancer()\navancer()\navancer()\nouvrir()"
         for seed in range(1, 15):
-            res = lancer(3, code, seed)
+            res = lancer(4, code, seed)
             self.assertFalse(res["gagne"], f"seed {seed}")
             self.assertIn("heurté", res["erreur"]["message"])
 
-    def test_niveau5_saut_fixe_ne_suffit_pas(self):
+    def test_niveau6_saut_fixe_ne_suffit_pas(self):
         # Un mur haut (4 cases) n'est pas franchi par sauter(2) : il faut mesurer le mur.
         code = "for _ in range(4):\n    avancer()\nsauter(2)\navancer()\navancer()\navancer()\nouvrir()"
-        gagnes = [s for s in range(1, 30) if lancer(5, code, s)["gagne"]]
+        gagnes = [s for s in range(1, 30) if lancer(6, code, s)["gagne"]]
         self.assertTrue(0 < len(gagnes) < 29, "sauter(2) fixe ne doit pas toujours réussir")
 
-    def test_niveau6_sans_compteur_echoue(self):
+    def test_niveau8_sans_compteur_echoue(self):
         code = "sauter(1)\navancer()\navancer()\navancer()\navancer()\nouvrir()"
-        self.assertFalse(lancer(6, code)["gagne"])
-
-    def test_niveau8_une_seule_buisson_ne_suffit_pas(self):
-        # Le niveau 8 a trois buissons : en couper une seule fait échouer le programme.
-        code = "avancer()\ncouper()\navancer()\nouvrir()"
         self.assertFalse(lancer(8, code)["gagne"])
+
+    def test_niveau10_une_seule_buisson_ne_suffit_pas(self):
+        # Le niveau 10 a trois buissons : en couper une seule fait échouer le programme.
+        code = "avancer()\ncouper()\navancer()\nouvrir()"
+        self.assertFalse(lancer(10, code)["gagne"])
 
     def test_niveau7_elif_sans_mesure_echoue(self):
         # Sans mesurer_hauteur, avancer partout heurte le premier bloc.
@@ -65,62 +65,62 @@ class TestMauvaisesSolutions(unittest.TestCase):
             self.assertEqual(res["impressions"], [str(attendu)], f"graine {seed}")
 
     def test_sans_ouvrir(self):
-        res = lancer(1, "reculer()")
+        res = lancer(2, "reculer()")
         self.assertFalse(res["gagne"])
         self.assertIn("ouvrir()", res["erreur"]["message"])
 
 
 class TestMessagesFrancais(unittest.TestCase):
     def test_fonction_inconnue(self):
-        res = lancer(1, "voler()\nouvrir()")
+        res = lancer(2, "voler()\nouvrir()")
         self.assertIn("La fonction `voler()` n'existe pas", res["erreur"]["message"])
         self.assertEqual(res["erreur"]["ligne"], 1)
 
     def test_variable_inconnue(self):
-        res = lancer(3, "sauter(n)\nouvrir()")
+        res = lancer(4, "sauter(n)\nouvrir()")
         self.assertIn("La variable `n` n'a pas encore été définie", res["erreur"]["message"])
 
     def test_deux_points_manquant(self):
-        res = lancer(1, "for _ in range(3)\n    sauter()\nouvrir()")
+        res = lancer(2, "for _ in range(3)\n    sauter()\nouvrir()")
         self.assertIn("deux-points", res["erreur"]["message"])
         self.assertEqual(res["erreur"]["ligne"], 1)
 
     def test_indentation(self):
-        res = lancer(1, "for _ in range(3):\nsauter()\nouvrir()")
+        res = lancer(2, "for _ in range(3):\nsauter()\nouvrir()")
         self.assertIn("indentées", res["erreur"]["message"])
 
     def test_limite_de_lignes(self):
         code = "\n".join(["avancer()"] * 6 + ["ouvrir()"])
-        res = lancer(1, code)
+        res = lancer(2, code)
         self.assertIn("limite de lignes", res["erreur"]["message"])
         self.assertEqual(res["evenements"], [], "le programme ne doit pas s'exécuter")
 
     def test_boucle_infinie_interrompue(self):
-        res = lancer(9, "while True:\n    attendre()\nouvrir()")
+        res = lancer(11, "while True:\n    attendre()\nouvrir()")
         self.assertIn("trop d'actions", res["erreur"]["message"])
 
     def test_saut_hauteur_invalide(self):
-        res = lancer(1, "sauter(0)\nouvrir()")
+        res = lancer(2, "sauter(0)\nouvrir()")
         self.assertIn("entier au moins égal à 1", res["erreur"]["message"])
 
     def test_lire_pancarte_absente(self):
-        res = lancer(1, "n = lire_pancarte()\nouvrir()")
+        res = lancer(2, "n = lire_pancarte()\nouvrir()")
         self.assertIn("pas de pancarte", res["erreur"]["message"])
 
 
 class TestRegles(unittest.TestCase):
     def test_gravite_apres_avancer(self):
         # Niveau 2 : après sauter(3) puis avancer, le lutin retombe sur le sol.
-        res = lancer(2, "sauter(3)\navancer()\navancer()\navancer()\nouvrir()")
+        res = lancer(3, "sauter(3)\navancer()\navancer()\navancer()\nouvrir()")
         dernier = [e for e in res["evenements"] if e["type"] == "avancer"][-1]
         self.assertEqual(dernier["y"], 9)
 
     def test_print_redirige_vers_console(self):
-        res = lancer(9, "print('bonjour')\navancer()\nwhile devant_est_buisson():\n    couper()\n    avancer()\nouvrir()")
+        res = lancer(11, "print('bonjour')\navancer()\nwhile devant_est_buisson():\n    couper()\n    avancer()\nouvrir()")
         self.assertIn("bonjour", res["impressions"])
 
     def test_couper_sans_buisson(self):
-        res = lancer(1, "couper()\nouvrir()")
+        res = lancer(2, "couper()\nouvrir()")
         self.assertIn("aucun buisson", res["erreur"]["message"])
 
     def test_couper_coupe_toute_la_colonne(self):
@@ -128,7 +128,7 @@ class TestRegles(unittest.TestCase):
         # pour qu'il ne reste pas de buisson flottant au-dessus du chemin.
         from lutin.engine import World
         from lutin.levels import resoudre
-        niveau = json.loads((RACINE / "levels" / "level8.json").read_text(encoding="utf-8"))
+        niveau = json.loads((RACINE / "levels" / "level10.json").read_text(encoding="utf-8"))
         grille, valeurs = resoudre(niveau, 1)
         monde = World(grille, valeurs)
         monde.x, monde.y = 1, 9

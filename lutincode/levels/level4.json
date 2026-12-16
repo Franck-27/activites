@@ -1,26 +1,33 @@
 {
   "id": 4,
-  "titre": "Les caisses qui montent",
-  "notion": "variable_modifiee_boucle",
-  "notion_detail": "h_augmente_a_chaque_tour",
-  "situation": "parcours_structure",
-  "description": "Trois piles de caisses, de plus en plus hautes, bloquent le chemin. Chaque saut doit être un peu plus haut que le précédent.",
-  "decor": "atelier",
+  "titre": "La pile de blocs de neige",
+  "notion": "variable",
+  "notion_detail": "variable_avec_lire_pancarte",
+  "situation": "retention_information",
+  "description": "Une pile de blocs de neige bloque le passage. Sa hauteur change à chaque partie : la pancarte devant toi l'indique.",
+  "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    ".......X........",
-    ".....X.X........",
-    ".S.X.X.X.P......"
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    "....?...........",
+    ".SC.?..P........"
   ],
   "max_lignes": 8,
-  "aleatoire": {},
+  "aleatoire": {
+    "n": {
+      "min": 2,
+      "max": 5,
+      "symbole": "?",
+      "forme": "pile"
+    }
+  },
   "fonctions_disponibles": [
     "avancer",
     "reculer",
@@ -28,13 +35,23 @@
     "descendre",
     "ouvrir",
     "print",
-    "attendre"
+    "attendre",
+    "lire_pancarte"
   ],
-  "solution_exemple": "avancer()\nh = 1\nfor _ in range(3):\n    sauter(h)\n    avancer()\n    avancer()\n    h = h + 1\nouvrir()",
-  "solutions_alternatives": [],
+  "solution_exemple": "n = lire_pancarte()\navancer()\navancer()\nsauter(n)\navancer()\navancer()\navancer()\nouvrir()",
+  "solutions_alternatives": [
+    "hauteur = lire_pancarte()\navancer()\navancer()\nsauter(hauteur)\navancer()\navancer()\navancer()\nouvrir()"
+  ],
   "indices": [
-    "Commence par une variable `h` qui vaut 1 : c'est la hauteur du premier saut.",
-    "Dans la boucle, saute de `h`, avance deux fois, puis augmente `h` d'un avec `h = h + 1`.",
-    "Répète trois fois avec `for _ in range(3):`, puis écris `ouvrir()`. Pense à avancer une fois avant la boucle."
+    "La pile fait entre 2 et 5 blocs : sa hauteur change à chaque partie.",
+    "Lis la hauteur avec `n = lire_pancarte()`, puis avance jusqu'à la pile.",
+    "Saute de `n` cases : la pile est franchie. Ensuite avance trois fois et ouvre le coffre."
+  ],
+  "pancartes": [
+    {
+      "x": 2,
+      "y": 9,
+      "valeur": "n"
+    }
   ]
 }

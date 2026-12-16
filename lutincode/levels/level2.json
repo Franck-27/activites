@@ -1,10 +1,10 @@
 {
   "id": 2,
-  "titre": "Les blocs de neige",
-  "notion": "fonction_avec_argument",
-  "notion_detail": "argument_sauter",
-  "situation": "parcours_structure",
-  "description": "Deux piles de blocs de neige bloquent le chemin, l'une de deux blocs, l'autre de trois. Passe au-dessus de chacune.",
+  "titre": "Les bûches du village",
+  "notion": "boucle_for_sans_compteur",
+  "notion_detail": "repeter_n",
+  "situation": "parcours_repetitif",
+  "description": "Des bûches bloquent le chemin. Sauter par-dessus chacune demande toujours les mêmes gestes : répète-les !",
   "decor": "foret_sapins",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
@@ -15,11 +15,11 @@
     "................",
     "................",
     "................",
-    "........N.......",
-    "....N...N.......",
-    ".S..N...N...P..."
+    "................",
+    "................",
+    ".SB.B.BP........"
   ],
-  "max_lignes": 13,
+  "max_lignes": 5,
   "aleatoire": {},
   "fonctions_disponibles": [
     "avancer",
@@ -30,11 +30,11 @@
     "print",
     "attendre"
   ],
-  "solution_exemple": "avancer()\navancer()\nsauter(2)\navancer()\navancer()\navancer()\navancer()\nsauter(3)\navancer()\navancer()\navancer()\navancer()\nouvrir()",
+  "solution_exemple": "for _ in range(3):\n    sauter()\n    avancer()\n    avancer()\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "La première pile fait deux blocs de haut : un saut de deux cases suffit pour passer au-dessus.",
-    "Après le saut, avance : tu redescends tout seul une fois la colonne dépassée.",
-    "La seconde pile fait trois blocs : il faut un saut plus haut. Ensuite, avance jusqu'au coffre et ouvre-le."
+    "Chaque bûche se passe de la même façon : sauter, avancer, avancer.",
+    "Une boucle `for _ in range(3):` répète ces trois actions trois fois.",
+    "Tu peux écrire : `for _ in range(3):`, puis les trois actions indentées, puis `ouvrir()`."
   ]
 }

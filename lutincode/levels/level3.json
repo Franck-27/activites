@@ -1,33 +1,26 @@
 {
   "id": 3,
-  "titre": "La pile de blocs de neige",
-  "notion": "variable",
-  "notion_detail": "variable_avec_lire_pancarte",
-  "situation": "retention_information",
-  "description": "Une pile de blocs de neige bloque le passage. Sa hauteur change à chaque partie : la pancarte devant toi l'indique.",
-  "decor": "chemin_glace",
+  "titre": "Les blocs de neige",
+  "notion": "fonction_avec_argument",
+  "notion_detail": "argument_sauter",
+  "situation": "parcours_structure",
+  "description": "Deux piles de blocs de neige bloquent le chemin, l'une de deux blocs, l'autre de trois. Passe au-dessus de chacune.",
+  "decor": "foret_sapins",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
-    "....?...........",
-    "....?...........",
-    "....?...........",
-    "....?...........",
-    "....?...........",
-    "....?...........",
-    "....?...........",
-    "....?...........",
-    "....?...........",
-    ".SC.?..P........"
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "........N.......",
+    "....N...N.......",
+    ".S..N...N...P..."
   ],
-  "max_lignes": 8,
-  "aleatoire": {
-    "n": {
-      "min": 2,
-      "max": 5,
-      "symbole": "?",
-      "forme": "pile"
-    }
-  },
+  "max_lignes": 13,
+  "aleatoire": {},
   "fonctions_disponibles": [
     "avancer",
     "reculer",
@@ -35,23 +28,13 @@
     "descendre",
     "ouvrir",
     "print",
-    "attendre",
-    "lire_pancarte"
+    "attendre"
   ],
-  "solution_exemple": "n = lire_pancarte()\navancer()\navancer()\nsauter(n)\navancer()\navancer()\navancer()\nouvrir()",
-  "solutions_alternatives": [
-    "hauteur = lire_pancarte()\navancer()\navancer()\nsauter(hauteur)\navancer()\navancer()\navancer()\nouvrir()"
-  ],
+  "solution_exemple": "avancer()\navancer()\nsauter(2)\navancer()\navancer()\navancer()\navancer()\nsauter(3)\navancer()\navancer()\navancer()\navancer()\nouvrir()",
+  "solutions_alternatives": [],
   "indices": [
-    "La pile fait entre 2 et 5 blocs : sa hauteur change à chaque partie.",
-    "Lis la hauteur avec `n = lire_pancarte()`, puis avance jusqu'à la pile.",
-    "Saute de `n` cases : la pile est franchie. Ensuite avance trois fois et ouvre le coffre."
-  ],
-  "pancartes": [
-    {
-      "x": 2,
-      "y": 9,
-      "valeur": "n"
-    }
+    "La première pile fait deux blocs de haut : un saut de deux cases suffit pour passer au-dessus.",
+    "Après le saut, avance : tu redescends tout seul une fois la colonne dépassée.",
+    "La seconde pile fait trois blocs : il faut un saut plus haut. Ensuite, avance jusqu'au coffre et ouvre-le."
   ]
 }

@@ -1,39 +1,26 @@
 {
   "id": 9,
-  "titre": "Le chemin du sapin géant",
-  "notion": "boucle_tant_que",
-  "notion_detail": "while_devant_est_buisson",
-  "situation": "tous_les_elements",
-  "description": "Une pile de blocs de neige bloque la route, sa hauteur est écrite sur la pancarte. Après elle, une rangée de buissons : le sapin géant t'attend au bout.",
-  "decor": "village_neige",
+  "titre": "Les marches de neige",
+  "notion": "boucle_for_compteur_depuis_2",
+  "notion_detail": "compteur_i_depuis_2",
+  "situation": "parcours_structure",
+  "description": "Quatre marches de neige, de plus en plus hautes, mènent au coffre. Le saut change à chaque marche : une boucle avec un compteur peut le faire varier.",
+  "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    ".SC?..%%%%......"
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "........N.......",
+    "......N.N.......",
+    "....N.N.N.......",
+    "..N.N.N.N.......",
+    ".SN.N.N.N.P....."
   ],
-  "max_lignes": 10,
-  "aleatoire": {
-    "n": {
-      "min": 2,
-      "max": 5,
-      "symbole": "?",
-      "forme": "pile"
-    },
-    "k": {
-      "min": 1,
-      "max": 3,
-      "symbole": "%",
-      "forme": "colonnes"
-    }
-  },
+  "max_lignes": 5,
+  "aleatoire": {},
   "fonctions_disponibles": [
     "avancer",
     "reculer",
@@ -41,23 +28,13 @@
     "descendre",
     "ouvrir",
     "print",
-    "attendre",
-    "lire_pancarte",
-    "couper",
-    "devant_est_buisson"
+    "attendre"
   ],
-  "solution_exemple": "n = lire_pancarte()\navancer()\nsauter(n)\navancer()\navancer()\navancer()\nwhile devant_est_buisson():\n    couper()\n    avancer()\nouvrir()",
+  "solution_exemple": "for i in range(2, 6):\n    sauter(i)\n    avancer()\n    avancer()\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "La pile a une hauteur inconnue : lis-la avec `n = lire_pancarte()`, puis saute de `n` cases.",
-    "Ensuite avance jusqu'aux buissons : leur nombre est inconnu.",
-    "`while devant_est_buisson():` répète `couper()` puis `avancer()` tant qu'un buisson bloque. Puis `ouvrir()`."
-  ],
-  "pancartes": [
-    {
-      "x": 2,
-      "y": 9,
-      "valeur": "n"
-    }
+    "Chaque marche est plus haute que la précédente : le saut doit changer à chaque tour.",
+    "Utilise `for i in range(2, 6):` : `i` vaut 2, puis 3, puis 4, puis 5.",
+    "Dans la boucle, écris `sauter(i)` puis deux `avancer()`. Après la boucle, `ouvrir()`."
   ]
 }

@@ -60,7 +60,7 @@ py/lutin/engine.py         règles du jeu : grille, gravité, actions, victoire
 py/lutin/levels.py         tirage aléatoire d'un niveau (graine reproductible)
 py/lutin/errors.py         traduction des erreurs Python en français
 py/lutin/runner.py         point d'entrée : préparer un niveau, exécuter un programme
-levels/level1.json ... level9.json   les 9 niveaux (données)
+levels/level1.json ... level11.json   les 11 niveaux (données)
 data/api.json, data/memo.json        aide-mémoire des fonctions et mémo Scratch -> Python
 assets/                    sprites et décors (pixel art, 60 x 60 px par case)
 docs/brief-assets.md       cahier des charges pour régénérer les graphismes
@@ -94,24 +94,26 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 
 | # | Titre | Notion | Solution en bref |
 |---|---|---|---|
-| 1 | Les bûches du village | `for` sans compteur | répéter `sauter`, `avancer`, `avancer` |
-| 2 | Les blocs de neige | argument de `sauter` | `sauter(2)` puis `sauter(3)`, avec des avancées entre les deux |
-| 3 | La pile de blocs de neige | variable (`lire_pancarte`) | `n = lire_pancarte()` puis `sauter(n)` |
-| 4 | Les caisses qui montent | variable modifiée dans la boucle | `h = 1`, puis `sauter(h)` et `h = h + 1` à chaque tour |
-| 5 | Le mur de neige | `if` / `else` avec `mesurer_hauteur()` | `h = mesurer_hauteur()` puis saut de 2 ou de 4 |
-| 6 | L'escalier de caisses | `for` avec compteur qui part de 0 | `for i in range(0, 4):` avec `sauter(i + 1)` |
+| 1 | Le long chemin | `for` sans variable, une seule instruction | `for _ in range(12):` `avancer()` puis `ouvrir()` |
+| 2 | Les bûches du village | `for` sans variable, plusieurs instructions | répéter `sauter`, `avancer`, `avancer` |
+| 3 | Les blocs de neige | argument de `sauter` | `sauter(2)` puis `sauter(3)`, avec des avancées entre les deux |
+| 4 | La pile de blocs de neige | variable issue d'un retour (`lire_pancarte`) | `n = lire_pancarte()` puis `sauter(n)` |
+| 5 | Les caisses qui montent | variable modifiée dans la boucle | `h = 1`, puis `sauter(h)` et `h = h + 1` à chaque tour |
+| 6 | Le mur de neige | `if` / `else` avec `mesurer_hauteur()` | `h = mesurer_hauteur()` puis saut de 2 ou de 4 |
 | 7 | Les marches de caisses | `if` / `elif` / `else` | `h = mesurer_hauteur()` puis 0, 1 ou 2 blocs |
-| 8 | Les buissons à couper | `for` sans compteur | `for _ in range(3):` `couper()` `avancer()` |
-| 9 | Le chemin du sapin géant | `while` et combinaison | `n = lire_pancarte()`, `sauter(n)`, puis `while devant_est_buisson():` |
+| 8 | L'escalier de caisses | `for` avec compteur qui part de 0 | `for i in range(0, 4):` avec `sauter(i + 1)` |
+| 9 | Les marches de neige | `for` avec compteur qui part de 2 | `for i in range(2, 6):` avec `sauter(i)` |
+| 10 | Les buissons à couper | `for` sans variable, avec une action | `for _ in range(3):` `couper()` `avancer()` |
+| 11 | Le chemin du sapin géant | `while` et combinaison | `n = lire_pancarte()`, `sauter(n)`, puis `while devant_est_buisson():` |
 
-**Aléatoire** : chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil. Hauteur de la pile (niveaux 3 et 9),
-sens du mur (niveau 5), nombre de buissons (niveaux 8 et 9). La hauteur `n` est écrite sur la pancarte (case `C`, à droite du lutin) :
+**Aléatoire** : chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil. Hauteur de la pile (niveaux 4 et 11),
+sens du mur (niveau 6), nombre de buissons (niveau 11). La hauteur `n` est écrite sur la pancarte (case `C`, à droite du lutin) :
 l'élève la lit avec `lire_pancarte()` dans son programme. Elle se voit aussi sur la pile, mais la solution doit marcher pour toute valeur.
 Le navigateur ne reçoit jamais la valeur tirée elle-même : seulement la grille déjà dessinée.
 
 **Étoiles** : ⭐ niveau réussi ; ⭐⭐ réussi avec au plus 2 lignes de plus que la solution de référence ; ⭐⭐⭐ réussi avec une solution aussi courte que la référence.
 
-**Limite de lignes** : niveau 1 : 5 lignes ; 2 : 13 ; 3 : 8 ; 4 : 8 ; 5 : 12 ; 6 : 5 ; 7 : 12 ; 8 : 4 ; 9 : pas de limite (comptées hors lignes vides et commentaires).
+**Limite de lignes** : niveau 1 : 3 lignes ; 2 : 5 ; 3 : 13 ; 4 : 8 ; 5 : 8 ; 6 : 12 ; 7 : 12 ; 8 : 5 ; 9 : 5 ; 10 : 4 ; 11 : 10 (comptées hors lignes vides et commentaires).
 
 ---
 
@@ -141,7 +143,7 @@ node --test tests/js/blocs.test.mjs               # générateur de blocs (et se
 
 Vérifié automatiquement : chaque niveau est résolu par sa solution d'exemple et par ses variantes sur 40 graines ;
 les mauvaises solutions échouent ; les messages d'erreur sont en français ; la boucle infinie est arrêtée ;
-le générateur de blocs produit exactement les solutions des niveaux 1, 3, 5, 6 et 8 (le niveau 9 est vérifié sur sa boucle `while`).
+le générateur de blocs produit exactement les solutions des niveaux 2, 4, 5, 6, 8, 10 et 11 (le niveau 11 est vérifié sur sa boucle `while`).
 
 **Non vérifié dans l'environnement de développement** (pas d'accès au CDN) : l'exécution réelle de Pyodide et
 de Blockly dans le navigateur. Il faut ouvrir le jeu avec une connexion internet pour le confirmer.

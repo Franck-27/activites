@@ -1,11 +1,11 @@
 {
   "id": 8,
-  "titre": "Les buissons à couper",
-  "notion": "boucle_for_sans_compteur",
-  "notion_detail": "repeter_couper",
-  "situation": "repetitif",
-  "description": "Trois buissons, hauts de deux cases, barrent le chemin. Coupe-les un par un avec couper(), puis avance.",
-  "decor": "village_neige",
+  "titre": "L'escalier de caisses",
+  "notion": "boucle_for_avec_compteur",
+  "notion_detail": "compteur_depuis_0",
+  "situation": "parcours_structure",
+  "description": "Quatre caisses, de plus en plus hautes, bloquent le chemin. Le saut change à chaque caisse : une boucle avec un compteur peut le faire varier.",
+  "decor": "atelier",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
     "................",
@@ -14,12 +14,12 @@
     "................",
     "................",
     "................",
-    "................",
-    "................",
-    "..DDD...........",
-    ".SDDDP.........."
+    ".........X......",
+    ".......X.X......",
+    ".....X.X.X......",
+    "..SX.X.X.X.P...."
   ],
-  "max_lignes": 4,
+  "max_lignes": 5,
   "aleatoire": {},
   "fonctions_disponibles": [
     "avancer",
@@ -28,14 +28,13 @@
     "descendre",
     "ouvrir",
     "print",
-    "attendre",
-    "couper"
+    "attendre"
   ],
-  "solution_exemple": "for _ in range(3):\n    couper()\n    avancer()\nouvrir()",
+  "solution_exemple": "for i in range(0, 4):\n    sauter(i + 1)\n    avancer()\n    avancer()\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "`couper()` coupe le buisson juste devant toi, du sol jusqu'en haut.",
-    "Après chaque buisson coupé, avance d'une case : `couper()` puis `avancer()`, répété trois fois.",
-    "Une fois les trois buissons coupés, `ouvrir()` : le coffre est juste à côté."
+    "Chaque caisse est plus haute que la précédente : le saut doit changer à chaque tour.",
+    "Utilise `for i in range(4):` : `i` vaut 0, puis 1, puis 2, puis 3.",
+    "Dans la boucle, écris `sauter(i + 1)` puis deux `avancer()`. Après la boucle, `ouvrir()`."
   ]
 }

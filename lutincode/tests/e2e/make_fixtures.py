@@ -13,7 +13,7 @@ from lutin import runner  # noqa: E402
 SORTIE = RACINE / "tests" / "e2e" / "fixtures"
 SORTIE.mkdir(parents=True, exist_ok=True)
 
-for n, seed in [(1, 7), (3, 7), (5, 7), (7, 2), (8, 4)]:
+for n, seed in [(2, 7), (4, 7), (6, 7), (7, 2), (10, 4)]:
     niv = json.loads((RACINE / "levels" / f"level{n}.json").read_text(encoding="utf-8"))
     res = json.loads(runner.run(niv["solution_exemple"], json.dumps(niv), seed))
     assert res["gagne"], (n, res["erreur"])

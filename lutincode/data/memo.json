@@ -8,7 +8,7 @@
     "niveau": 1
   },
   {
-    "niveau": 2,
+    "niveau": 3,
     "notion": "Fonction avec argument",
     "scratch": "un bloc avec une valeur dedans (« sauter de 2 cases »)",
     "python": "sauter(2)",
@@ -21,7 +21,7 @@
     "bloc": "répéter avec i de 0 à 4 (exclu)",
     "couleur_bloc": "#f4a261",
     "python": "for i in range(0, 4):",
-    "niveau": 6
+    "niveau": 8
   },
   {
     "notion": "Variable",
@@ -29,7 +29,7 @@
     "bloc": "mettre n à lire la pancarte",
     "couleur_bloc": "#7b61ff",
     "python": "n = lire_pancarte()",
-    "niveau": 3
+    "niveau": 4
   },
   {
     "notion": "Variable modifiée dans la boucle",
@@ -37,7 +37,7 @@
     "bloc": "mettre h à h + 1",
     "couleur_bloc": "#7b61ff",
     "python": "h = h + 1",
-    "niveau": 4
+    "niveau": 5
   },
   {
     "notion": "Condition",
@@ -45,7 +45,7 @@
     "bloc": "si … alors … sinon …",
     "couleur_bloc": "#f4a261",
     "python": "if … :  /  else:",
-    "niveau": 5
+    "niveau": 6
   },
   {
     "notion": "Condition à trois cas",
@@ -61,7 +61,7 @@
     "bloc": "répéter 3 fois (couper le buisson, avancer)",
     "couleur_bloc": "#f4a261",
     "python": "for _ in range(3):",
-    "niveau": 8
+    "niveau": 10
   },
   {
     "notion": "Boucle tant que",
@@ -69,7 +69,7 @@
     "bloc": "tant que …",
     "couleur_bloc": "#f4a261",
     "python": "while devant_est_buisson():",
-    "niveau": 9
+    "niveau": 11
   },
   {
     "notion": "Afficher un message",
@@ -77,6 +77,14 @@
     "bloc": "afficher …",
     "couleur_bloc": "#4cc9f0",
     "python": "print(\"bonjour\")",
-    "niveau": 1
+    "niveau": 2
+  },
+  {
+    "notion": "Boucle avec un compteur qui commence à 2",
+    "scratch": "répéter avec i de 2 à 5",
+    "bloc": "répéter avec i de 2 à 5 (exclu)",
+    "couleur_bloc": "#f4a261",
+    "python": "for i in range(2, 6):",
+    "niveau": 9
   }
 ]
