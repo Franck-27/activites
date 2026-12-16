@@ -83,12 +83,12 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 |---|---|
 | `avancer()` / `reculer()` | déplacement d'une case, puis gravité |
 | `sauter(n)` / `descendre(n)` | déplacement vertical de `n` cases (1 par défaut) |
-| `detruire()` | coupe la guirlande juste devant, toute la colonne (du sol vers le haut) |
+| `denouer()` | dénoue le ruban juste devant, toute la colonne (du sol vers le haut) |
 | `ouvrir()` | ouvre le coffre (victoire) |
 | `attendre()` / `print(msg)` | pause d'une image / message dans la console |
 | `lire_pancarte()` | renvoie la hauteur `n` de la pile de blocs |
 | `lire_panneau()` | renvoie `"haut"` ou `"bas"` (fonction disponible, aucun niveau ne l'utilise) |
-| `devant_est_guirlande()` | `True` si une guirlande bloque le passage |
+| `devant_est_ruban()` | `True` si un ruban bloque le passage |
 
 ### Les niveaux
 
@@ -101,11 +101,11 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | 5 | Le mur de neige | `if` / `else` avec `mesurer_hauteur()` | `h = mesurer_hauteur()` puis saut de 2 ou de 4 |
 | 6 | L'escalier de caisses | `for` avec compteur qui part de 0 | `for i in range(0, 4):` avec `sauter(i + 1)` |
 | 7 | Les marches de caisses | `if` / `elif` / `else` | `h = mesurer_hauteur()` puis 0, 1 ou 2 blocs |
-| 8 | Les guirlandes à couper | `for` sans compteur | `for _ in range(3):` `detruire()` `avancer()` |
-| 9 | Le chemin du sapin géant | `while` et combinaison | `n = lire_pancarte()`, `sauter(n)`, puis `while devant_est_guirlande():` |
+| 8 | Les rubans à couper | `for` sans compteur | `for _ in range(3):` `denouer()` `avancer()` |
+| 9 | Le chemin du sapin géant | `while` et combinaison | `n = lire_pancarte()`, `sauter(n)`, puis `while devant_est_ruban():` |
 
-**Aléatoire** : chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil. Hauteur de la pile (niveaux 3 et 8),
-sens du panneau (4 et 8), nombre de guirlandes (7 et 8). La hauteur `n` est écrite sur la pancarte (case `C`, à droite du lutin) :
+**Aléatoire** : chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil. Hauteur de la pile (niveaux 3 et 9),
+sens du mur (niveau 5), nombre de rubans (niveaux 8 et 9). La hauteur `n` est écrite sur la pancarte (case `C`, à droite du lutin) :
 l'élève la lit avec `lire_pancarte()` dans son programme. Elle se voit aussi sur la pile, mais la solution doit marcher pour toute valeur.
 Le navigateur ne reçoit jamais la valeur tirée elle-même : seulement la grille déjà dessinée.
 

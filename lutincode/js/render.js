@@ -185,7 +185,7 @@ export class Scene {
       return;
     }
     if (c === "D") {
-      this._guirlande(px, py);
+      this._ruban(px, py, this.grille[y - 1]?.[x] !== "D");
       return;
     }
     const cle = TUILES[c] ? `tuile_${c}` : null;
@@ -207,23 +207,37 @@ export class Scene {
     ctx.textBaseline = "alphabetic";
   }
 
-  /** Guirlande tendue (deux cases de haut) : corde verte, boules colorées. */
-  _guirlande(px, py) {
+  /** Ruban de Noël (deux cases de haut) : ruban rouge bordé d'or, nœud papillon au sommet. */
+  _ruban(px, py, auSommet) {
     const { ctx } = this;
     const cx = px + CASE / 2;
-    ctx.fillStyle = "#1f6f3a";
-    ctx.fillRect(cx - 4, py, 8, CASE);
-    const couleurs = ["#e63946", "#ffd166", "#4cc9f0", "#f4a261"];
-    for (let i = 0; i < 4; i++) {
-      const decalage = i % 2 === 0 ? -12 : 12;
-      const cy = py + 10 + i * 14;
-      ctx.fillStyle = couleurs[i];
+    const largeur = 14;
+    // Ruban rouge, reflet clair à gauche, liserés dorés en haut et en bas.
+    ctx.fillStyle = "#b5162b";
+    ctx.fillRect(cx - largeur / 2, py, largeur, CASE);
+    ctx.fillStyle = "#e63946";
+    ctx.fillRect(cx - largeur / 2, py, 4, CASE);
+    ctx.fillStyle = "#f4c95d";
+    ctx.fillRect(cx - largeur / 2, py + 2, largeur, 2);
+    ctx.fillRect(cx - largeur / 2, py + CASE - 4, largeur, 2);
+    if (auSommet) {
+      // Nœud papillon au sommet de la colonne.
+      ctx.fillStyle = "#e63946";
       ctx.beginPath();
-      ctx.arc(cx + decalage, cy, 5, 0, Math.PI * 2);
+      ctx.moveTo(cx, py + 16);
+      ctx.lineTo(cx - 17, py + 5);
+      ctx.lineTo(cx - 17, py + 27);
+      ctx.closePath();
+      ctx.moveTo(cx, py + 16);
+      ctx.lineTo(cx + 17, py + 5);
+      ctx.lineTo(cx + 17, py + 27);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#f4c95d";
+      ctx.beginPath();
+      ctx.arc(cx, py + 16, 4, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.fillStyle = "#2a9d8f";
-    ctx.fillRect(px + 6, py + CASE - 8, CASE - 12, 4);
   }
 
   _sol(x, y) {
@@ -309,7 +323,7 @@ const ANIMATIONS = {
   sauter: { duree: 240, sprite: "saut_montee" },
   descendre: { duree: 240, sprite: "saut_descente" },
   attendre: { duree: 200, sprite: "idle" },
-  detruire: { duree: 220, sprite: "idle" },
+  denouer: { duree: 220, sprite: "idle" },
   ouvrir: { duree: 700, sprite: "victoire_01" },
   collision: { duree: 420, sprite: "idle" },
 };
@@ -337,8 +351,8 @@ export async function jouerEvenements(scene, evenements, { ralenti = 1, apresCha
     const anim = ANIMATIONS[evt.type] || { duree: 150, sprite: "idle" };
     const duree = anim.duree * ralenti;
 
-    if (evt.type === "detruire") {
-      // Une guirlande est coupée du sol vers le haut : toute la colonne disparaît.
+    if (evt.type === "denouer") {
+      // Un ruban est dénoué du sol vers le haut : toute la colonne disparaît.
       const cx = evt.cible_x;
       for (let cy = evt.cible_y; cy >= 0 && scene.grille[cy][cx] === "D"; cy--) {
         scene.grille[cy][cx] = ".";

@@ -20,9 +20,9 @@
     "description": "descendre de hauteur cases."
   },
   {
-    "nom": "detruire",
-    "signature": "detruire()",
-    "description": "détruire la guirlande juste devant toi."
+    "nom": "denouer",
+    "signature": "denouer()",
+    "description": "dénouer le ruban juste devant toi."
   },
   {
     "nom": "ouvrir",
@@ -50,9 +50,9 @@
     "description": "renvoyer « haut » ou « bas », écrit sur le panneau."
   },
   {
-    "nom": "devant_est_guirlande",
-    "signature": "devant_est_guirlande()",
-    "description": "renvoyer True si une guirlande bloque la case devant."
+    "nom": "devant_est_ruban",
+    "signature": "devant_est_ruban()",
+    "description": "renvoyer True si un ruban bloque la case devant."
   },
   {
     "nom": "mesurer_hauteur",

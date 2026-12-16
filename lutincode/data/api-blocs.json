@@ -24,9 +24,9 @@
     "couleur": "#2a9d8f"
   },
   {
-    "nom": "detruire",
-    "signature": "détruire la guirlande",
-    "description": "détruit la guirlande juste devant toi.",
+    "nom": "denouer",
+    "signature": "dénouer le ruban",
+    "description": "dénoue le ruban juste devant toi.",
     "couleur": "#2a9d8f"
   },
   {
@@ -60,9 +60,9 @@
     "couleur": "#7b61ff"
   },
   {
-    "nom": "devant_est_guirlande",
-    "signature": "guirlande devant ?",
-    "description": "vrai si une guirlande bloque la case devant.",
+    "nom": "devant_est_ruban",
+    "signature": "ruban devant ?",
+    "description": "vrai si un ruban bloque la case devant.",
     "couleur": "#e76f51"
   },
   {

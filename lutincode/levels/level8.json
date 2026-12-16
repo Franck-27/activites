@@ -1,10 +1,10 @@
 {
   "id": 8,
-  "titre": "Les guirlandes à couper",
+  "titre": "Les rubans à dénouer",
   "notion": "boucle_for_sans_compteur",
-  "notion_detail": "repeter_detruire",
+  "notion_detail": "repeter_denouer",
   "situation": "repetitif",
-  "description": "Trois guirlandes, hautes de deux cases, barrent le chemin. Coupe-les une par une avec detruire(), puis avance.",
+  "description": "Trois rubans, hauts de deux cases, barrent le chemin. Dénoue-les un par un avec denouer(), puis avance.",
   "decor": "village_neige",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
@@ -29,13 +29,13 @@
     "ouvrir",
     "print",
     "attendre",
-    "detruire"
+    "denouer"
   ],
-  "solution_exemple": "for _ in range(3):\n    detruire()\n    avancer()\nouvrir()",
+  "solution_exemple": "for _ in range(3):\n    denouer()\n    avancer()\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "`detruire()` coupe la guirlande juste devant toi, du sol jusqu'en haut.",
-    "Après chaque coupe, avance d'une case : `detruire()` puis `avancer()`, répété trois fois.",
-    "Une fois les trois guirlandes coupées, `ouvrir()` : le coffre est juste à côté."
+    "`denouer()` dénoue le ruban juste devant toi, du sol jusqu'en haut.",
+    "Après chaque ruban dénoué, avance d'une case : `denouer()` puis `avancer()`, répété trois fois.",
+    "Une fois les trois rubans dénoués, `ouvrir()` : le coffre est juste à côté."
   ]
 }

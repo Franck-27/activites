@@ -29,20 +29,21 @@ Chemins relatifs à `assets/`. État : **OK** = garder, **REMPLACER** = à refai
 |---|---|---|---|
 | `sprites/lutin_m/*.png`, `sprites/lutin_f/*.png` | 60 × 60 | OK | Lutin, 2 variantes |
 | `sprites/coffre/coffre_ferme.png`, `coffre_ouvert.png` | 60 × 60 | OK | Coffre à cadeaux |
-| `sprites/obstacles/pile_paquets_01.png` | 60 × 60 | OK | Pile de paquets (niveaux 3 et 8) |
+| `sprites/obstacles/bloc_neige_01.png` | 60 × 60 | OK | Bloc de neige, extérieur (niveaux 2, 3, 5 et 9) |
+| `sprites/obstacles/caisse_bois_01.png` | 60 × 60 | OK | Caisse en bois, intérieur (niveaux 4, 6 et 7) |
 | `sprites/obstacles/buche_01.png` | 60 × 60 | OK | Bûche (niveau 1) |
-| `sprites/obstacles/flocon_01.png` | 60 × 60 | OK | Flocon (plateforme, niveau 2) |
-| `sprites/obstacles/guirlande_01.png` | 60 × 60 | OK | Guirlande (niveaux 6, 7, 8) |
+| `sprites/obstacles/flocon_01.png` | 60 × 60 | OK | Flocon (plateforme ; non utilisé dans les niveaux actuels) |
+| `sprites/obstacles/guirlande_01.png` | 60 × 60 | ANCIEN | Ancienne guirlande, plus utilisée : le ruban est dessiné dans le code |
 | `sprites/obstacles/carte_01.png` | 60 × 60 | OK | Panneau décoratif (non utilisé dans les niveaux actuels) |
-| `sprites/obstacles/glace_mur_01.png` | 60 × 60 | **REMPLACER** | Bloc de glace (niveaux 4, 5, 6, 8). Actuel : brillance lisse, pas du pixel art. |
+| `sprites/obstacles/glace_mur_01.png` | 60 × 60 | ANCIEN | Ancien bloc de glace, conservé mais plus utilisé par les niveaux |
 | `sprites/obstacles/sol_neige_01.png` | 60 × 60 | **REMPLACER** (ou garder si le style suit) | Sol du village. Doit se raccorder à gauche et à droite (tuile répétable). |
-| `sprites/obstacles/sol_atelier_01.png` | 60 × 60 | **CRÉER** | Sol de l'atelier (planches de bois), pour les niveaux 5 et 6. Répétable à gauche et à droite. |
-| `sprites/obstacles/panneau_01.png` | 60 × 60 | **CRÉER** | Panneau en bois (poteau + planche vierge) pour les niveaux 4 et 8. Le texte est ajouté par le jeu : la planche doit rester vide. |
+| `sprites/obstacles/sol_atelier_01.png` | 60 × 60 | **CRÉER** | Sol de l'atelier (planches de bois), pour les niveaux 4, 6 et 7. Répétable à gauche et à droite. |
+| `sprites/obstacles/panneau_01.png` | 60 × 60 | **CRÉER** | Panneau en bois (poteau + planche vierge) pour les niveaux 3 et 9. Le texte est ajouté par le jeu : la planche doit rester vide. |
 | `sprites/sapin/sapin_geant.png` | 240 × 240 | **REMPLACER** (facultatif) | Sapin géant de la fin. Actuel : trop fin et de style différent. |
 | `backgrounds/foret_sapins/foret_sapins.png` | 960 × 600 | **REMPLACER** | Niveaux 1 et 2 |
-| `backgrounds/chemin_glace/chemin_glace.png` | 960 × 600 | **REMPLACER** | Niveaux 3 et 4 |
-| `backgrounds/atelier/atelier.png` | 960 × 600 | **REMPLACER** | Niveaux 5 et 6 |
-| `backgrounds/village_neige/village_neige.png` | 960 × 600 | **REMPLACER** | Niveaux 7 et 8 |
+| `backgrounds/chemin_glace/chemin_glace.png` | 960 × 600 | **REMPLACER** | Niveaux 3 et 5 |
+| `backgrounds/atelier/atelier.png` | 960 × 600 | **REMPLACER** | Niveaux 4, 6 et 7 |
+| `backgrounds/village_neige/village_neige.png` | 960 × 600 | **REMPLACER** | Niveaux 8 et 9 |
 
 ## 4. Règles pour les décors (très importantes)
 

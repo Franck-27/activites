@@ -48,8 +48,8 @@ export function valeur(bloc) {
       return "lire_panneau()";
     case "valeur_mesurer_hauteur":
       return "mesurer_hauteur()";
-    case "valeur_devant_guirlande":
-      return "devant_est_guirlande()";
+    case "valeur_devant_ruban":
+      return "devant_est_ruban()";
     case "valeur_plus":
       return `${entree(bloc, "A", "0")} + ${entree(bloc, "B", "0")}`;
     case "valeur_comparer": {
@@ -90,8 +90,8 @@ function instruction(bloc, indent, lignes) {
       lignes.push(p + (h ? `descendre(${valeur(h)})` : "descendre()"));
       return;
     }
-    case "lutin_detruire":
-      lignes.push(p + "detruire()");
+    case "lutin_denouer":
+      lignes.push(p + "denouer()");
       return;
     case "lutin_ouvrir":
       lignes.push(p + "ouvrir()");

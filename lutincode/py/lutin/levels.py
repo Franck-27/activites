@@ -7,10 +7,10 @@ Le tirage utilise `random.Random(seed)` : la même seed donne toujours la même 
 
 Trois formes de tirage :
 - "pile"  : les marqueurs d'une colonne deviennent des blocs (N par défaut, ou "bloc"), du bas vers le haut ;
-- "ligne" : les k premiers marqueurs d'une rangée deviennent des guirlandes D,
-            le suivant devient le coffre P (il apparaît juste après les guirlandes) ;
+- "ligne" : les k premiers marqueurs d'une rangée deviennent des rubans D,
+            le suivant devient le coffre P (il apparaît juste après les rubans) ;
 - "table" : chaque marqueur est remplacé selon la valeur tirée (ex. "haut" / "bas") ;
-- "colonnes" : les marqueurs de la rangée du sol deviennent k guirlandes de deux cases.
+- "colonnes" : les marqueurs de la rangée du sol deviennent k rubans de deux cases.
 """
 
 import random
@@ -61,7 +61,7 @@ def _appliquer_ligne(grille, symbole, k):
 
 def _appliquer_colonnes(grille, symbole, k):
     """Marqueurs posés sur la rangée du sol : les k premières colonnes deviennent
-    des guirlandes D de deux cases de haut, la suivante reçoit le coffre P."""
+    des rubans D de deux cases de haut, la suivante reçoit le coffre P."""
     sol = LIGNES - 1
     marques = sorted(x for x, y in _cases_du_symbole(grille, symbole) if y == sol)
     for x, y in _cases_du_symbole(grille, symbole):

@@ -92,24 +92,24 @@ test("niveau 5 : pour 4 fois avancer, h = hauteur devant, si h == 2 sauter(2) si
   assert.equal(code, lignesSolution(5));
 });
 
-test("niveau 8 : pour 3 fois détruire, avancer ; ouvrir", () => {
+test("niveau 8 : pour 3 fois dénouer, avancer ; ouvrir", () => {
   const boucle = bloc("controle_repeter", {
     champs: { N: 3 },
-    entrees: { DO: suite(bloc("lutin_detruire"), avancer()) },
+    entrees: { DO: suite(bloc("lutin_denouer"), avancer()) },
   });
   const code = blocsVersPython([suite(boucle, ouvrir())]);
   assert.equal(code, lignesSolution(8));
 });
 
-test("niveau 9 : tant que devant_est_guirlande() : détruire, avancer", () => {
+test("niveau 9 : tant que devant_est_ruban() : dénouer, avancer", () => {
   const boucle = bloc("controle_tant_que", {
     entrees: {
-      CONDITION: bloc("valeur_devant_guirlande"),
-      DO: suite(bloc("lutin_detruire"), avancer()),
+      CONDITION: bloc("valeur_devant_ruban"),
+      DO: suite(bloc("lutin_denouer"), avancer()),
     },
   });
   const code = blocsVersPython([bloc("lutin_avancer"), boucle, bloc("lutin_ouvrir")]);
-  assert.match(code, /while devant_est_guirlande\(\):\n    detruire\(\)\n    avancer\(\)/);
+  assert.match(code, /while devant_est_ruban\(\):\n    denouer\(\)\n    avancer\(\)/);
 });
 
 test("valeur « hauteur devant » : mesurer_hauteur()", () => {
@@ -144,4 +144,23 @@ test("boucle avec compteur : for i in range(a, b) et sauter(i + 1)", () => {
   });
   const code = blocsVersPython([suite(boucle, ouvrir())]);
   assert.equal(code, lignesSolution(6));
+});
+
+test("niveau 4 : avancer, h = 1, pour 3 fois (sauter h, avancer, avancer, h = h + 1), ouvrir", () => {
+  const h = () => bloc("valeur_variable", { champs: { VAR: "h" } });
+  const boucle = bloc("controle_repeter", {
+    champs: { N: 3 },
+    entrees: {
+      DO: suite(
+        sauter(h()),
+        avancer(),
+        avancer(),
+        bloc("variable_mettre", { champs: { VAR: "h" }, entrees: { VALEUR: bloc("valeur_plus", { entrees: { A: h(), B: nombre(1) } }) } }),
+      ),
+    },
+  });
+  const code = blocsVersPython([
+    suite(avancer(), bloc("variable_mettre", { champs: { VAR: "h" }, entrees: { VALEUR: nombre(1) } }), boucle, ouvrir()),
+  ]);
+  assert.equal(code, lignesSolution(4));
 });

@@ -39,7 +39,7 @@ const DEFINITIONS = [
     previousStatement: null, nextStatement: null, colour: COULEUR.lutin,
     tooltip: "Descend verticalement. Sans nombre, une case.",
   },
-  { type: "lutin_detruire", message0: "détruire la guirlande", previousStatement: null, nextStatement: null, colour: COULEUR.lutin, tooltip: "Détruit la guirlande juste devant." },
+  { type: "lutin_denouer", message0: "dénouer le ruban", previousStatement: null, nextStatement: null, colour: COULEUR.lutin, tooltip: "Dénoue le ruban juste devant." },
   { type: "lutin_ouvrir", message0: "ouvrir le coffre", previousStatement: null, nextStatement: null, colour: COULEUR.lutin, tooltip: "Ouvre le coffre à côté du lutin." },
   { type: "lutin_attendre", message0: "attendre", previousStatement: null, nextStatement: null, colour: COULEUR.lutin, tooltip: "Une pause d'une image." },
 
@@ -139,7 +139,7 @@ const DEFINITIONS = [
     ],
     output: null, colour: COULEUR.valeur, tooltip: "Compare deux valeurs.",
   },
-  { type: "valeur_devant_guirlande", message0: "guirlande devant ?", output: null, colour: COULEUR.valeur, tooltip: "Vrai si une guirlande bloque le passage." },
+  { type: "valeur_devant_ruban", message0: "ruban devant ?", output: null, colour: COULEUR.valeur, tooltip: "Vrai si un ruban bloque le passage." },
   { type: "valeur_mesurer_hauteur", message0: "hauteur devant", output: null, colour: COULEUR.variable, tooltip: "0 si la case devant est libre, 1 pour un bloc, 2 pour deux blocs empilés." },
 
   // --- Affichage ---
@@ -157,7 +157,7 @@ const BOITE_A_OUTILS = {
   contents: [
     {
       kind: "category", name: "Lutin", colour: COULEUR.lutin,
-      contents: ["lutin_avancer", "lutin_reculer", "lutin_sauter", "lutin_descendre", "lutin_detruire", "lutin_ouvrir", "lutin_attendre"].map((type) => ({ kind: "block", type })),
+      contents: ["lutin_avancer", "lutin_reculer", "lutin_sauter", "lutin_descendre", "lutin_denouer", "lutin_ouvrir", "lutin_attendre"].map((type) => ({ kind: "block", type })),
     },
     {
       kind: "category", name: "Répéter et si", colour: COULEUR.controle,
@@ -169,7 +169,7 @@ const BOITE_A_OUTILS = {
     },
     {
       kind: "category", name: "Valeurs", colour: COULEUR.valeur,
-      contents: ["valeur_nombre", "valeur_texte", "valeur_plus", "valeur_comparer", "valeur_devant_guirlande"].map((type) => ({ kind: "block", type })),
+      contents: ["valeur_nombre", "valeur_texte", "valeur_plus", "valeur_comparer", "valeur_devant_ruban"].map((type) => ({ kind: "block", type })),
     },
     {
       kind: "category", name: "Afficher", colour: COULEUR.affichage,
