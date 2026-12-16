@@ -108,9 +108,18 @@ class World:
         return case in SOLIDES or case in SOLIDES_DESTRUCTIBLES
 
     def _tomber(self):
-        """Gravité : le lutin descend tant que la case en dessous est vide."""
+        """Gravité : le lutin descend tant que la case en dessous est vide.
+
+        Une case « V » (vide, abîme) sur la ligne de marche : le lutin y tombe et le niveau est perdu.
+        """
         while self.y + 1 < LIGNES and not self._solide(self.x, self.y + 1):
             self.y += 1
+        if self.y == LIGNES - 1 and self.grille[self.y][self.x] == "V":
+            self._collision(
+                self.x,
+                self.y,
+                "Ton lutin est tombé dans le vide ! Il faut un pont de blocs pour le traverser. Recommence.",
+            )
 
     def _evenement(self, type_, **infos):
         evt = {"type": type_, "x": self.x, "y": self.y}

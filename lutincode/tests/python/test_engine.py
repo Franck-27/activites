@@ -88,6 +88,39 @@ class TestRegleDeChute(unittest.TestCase):
         self.assertNotIn("trou", (res.get("erreur") or {}).get("message", ""))
 
 
+class TestVide(unittest.TestCase):
+    """Une case V sur la ligne de marche est un vide : on y tombe, on ne le traverse qu'avec un pont."""
+
+    def _niveau(self, rangees):
+        return {"id": 99, "titre": "test", "map": rangees, "fonctions_disponibles": ["avancer", "sauter", "ouvrir"], "max_lignes": 10, "solution_exemple": "avancer()"}
+
+    def _lancer(self, rangees, code):
+        return json.loads(runner.run(code, json.dumps(self._niveau(rangees)), 1))
+
+    def _carte(self, pont):
+        rangees = ["." * 16 for _ in range(10)]
+        def poser(r, c, s):
+            rangees[r] = rangees[r][:c] + s + rangees[r][c + 1:]
+        poser(9, 1, "S")
+        poser(9, 14, "P")
+        poser(9, 5, "V")
+        poser(9, 6, "V")
+        if pont:
+            poser(7, 5, "N")
+            poser(7, 6, "N")
+        return rangees
+
+    def test_marche_dans_le_vide_fait_perdre(self):
+        code = "for _ in range(4):\n    avancer()\nfor _ in range(9):\n    avancer()\nouvrir()"
+        res = self._lancer(self._carte(pont=False), code)
+        self.assertFalse(res["gagne"])
+        self.assertIn("vide", res["erreur"]["message"])
+
+    def test_pont_de_blocs_permet_de_traverser(self):
+        code = "for _ in range(3):\n    avancer()\nsauter(3)\nfor _ in range(9):\n    avancer()\nouvrir()"
+        self.assertTrue(self._lancer(self._carte(pont=True), code)["gagne"])
+
+
 class TestMessagesFrancais(unittest.TestCase):
     def test_fonction_inconnue(self):
         res = lancer(2, "voler()\nouvrir()")
