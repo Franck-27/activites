@@ -111,24 +111,19 @@ test("« ajouter 1 à h » donne h = h + 1", () => {
   assert.equal(code, "h = h + 1");
 });
 
-test("niveau 6 : pour 4 fois avancer, h = hauteur devant, si h == 2 sauter(2) sinon sauter(4)", () => {
+test("niveau 6 : pour 4 fois avancer, h = hauteur devant, si h == 2 sauter(2), sinon si h == 3 sauter(3), sinon sauter(4)", () => {
   const boucle = bloc("controle_repeter", { champs: { N: 4 }, entrees: { DO: suite(avancer()) } });
-  const mesure = bloc("variable_mettre", {
-    champs: { VAR: "h" },
-    entrees: { VALEUR: bloc("valeur_mesurer_hauteur") },
-  });
-  const cond = bloc("valeur_comparer", {
-    champs: { OP: "==" },
-    entrees: { A: variable("h"), B: nombre(2) },
+  const mesure = bloc("variable_mettre", { champs: { VAR: "h" }, entrees: { VALEUR: bloc("valeur_mesurer_hauteur") } });
+  const egal = (v) => bloc("valeur_comparer", { champs: { OP: "==" }, entrees: { A: variable("h"), B: nombre(v) } });
+  const sinonSi = bloc("controle_si_sinon", {
+    entrees: { CONDITION: egal(3), DO: suite(sauter(nombre(3))), ELSE: suite(sauter(nombre(4))) },
   });
   const si = bloc("controle_si_sinon", {
-    entrees: {
-      CONDITION: cond,
-      DO: suite(sauter(nombre(2))),
-      ELSE: suite(sauter(nombre(4))),
-    },
+    entrees: { CONDITION: egal(2), DO: suite(sauter(nombre(2))), ELSE: suite(sinonSi) },
   });
-  assert.equal(programme(boucle, mesure, si, avancer(), avancer(), avancer(), ouvrir()), solution(6));
+  const code = programme(boucle, mesure, si, avancer(), avancer(), avancer(), ouvrir());
+  assert.equal(code, niveau(6).solution_blocs);
+  assert.ok(nombreDeLignes(code) <= niveau(6).max_lignes_blocs);
 });
 
 test("niveau 7 en blocs : pas de « sinon si », on imbrique « si … sinon » (12 lignes, limite 12)", () => {

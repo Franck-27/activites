@@ -100,7 +100,7 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | 3 | Les blocs de neige | argument de `sauter` | `sauter(2)` puis `sauter(3)`, avec des avancées entre les deux |
 | 4 | La pile de blocs de neige | variable issue d'un retour (`lire_pancarte`) | `n = lire_pancarte()` puis `sauter(n)` |
 | 5 | Les caisses qui montent | variable modifiée dans la boucle | `h = 1`, puis `sauter(h)` et `h = h + 1` à chaque tour |
-| 6 | Le mur de neige | `if` / `else` avec `mesurer_hauteur()` | `h = mesurer_hauteur()` puis saut de 2 ou de 4 |
+| 6 | Le mur de neige | `if` / `elif` / `else` avec `mesurer_hauteur()` | `h = mesurer_hauteur()` puis saut de 2, 3 ou 4 |
 | 7 | Les marches de caisses | `if` / `elif` / `else` | `h = mesurer_hauteur()` puis 0, 1 ou 2 blocs |
 | 8 | L'escalier de caisses | `for` avec compteur qui part de 0 | `for i in range(0, 4):` avec `sauter(i + 1)` |
 | 9 | Les marches de neige | `for` avec compteur qui part de 2 | `for i in range(2, 6):` avec `sauter(i)` |
@@ -131,7 +131,7 @@ Le rendu, l'éditeur et la sauvegarde restent en JavaScript.
 **Tests** : `unittest` (Python) et `node --test` (JavaScript) au lieu de Vitest et Playwright, pour ne rien installer.
 Le banc d'essai du rendu (`tests/e2e/harness.html`) rejoue des journaux produits par le vrai moteur.
 
-**Niveau 6** : une marche libre, un bloc ou deux blocs empilés. La fonction `mesurer_hauteur()` renvoie ce nombre, et le programme choisit le saut avec `if` / `elif` / `else`.
+**Niveau 6** : un mur de 2, 3 ou 4 blocs, dont la hauteur change à chaque partie. La fonction `mesurer_hauteur()` renvoie ce nombre, et le programme choisit le saut avec `if` / `elif` / `else`.
 
 ---
 

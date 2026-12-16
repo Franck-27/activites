@@ -1,10 +1,10 @@
 {
   "id": 6,
   "titre": "Le mur de neige",
-  "notion": "conditionnelle_if_else",
-  "notion_detail": "if_else_avec_mesure",
+  "notion": "conditionnelle_if_elif_else",
+  "notion_detail": "if_elif_else_mur_trois_hauteurs",
   "situation": "parcours_aleatoire",
-  "description": "Un mur de blocs de neige bloque la route. Sa hauteur change à chaque partie : fais en sorte que ton saut la franchisse, quelle que soit sa hauteur.",
+  "description": "Un mur de blocs de neige bloque la route. Sa hauteur change à chaque partie (2, 3 ou 4 blocs) : fais en sorte que ton saut la franchisse, quelle que soit sa hauteur.",
   "decor": "chemin_glace",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
@@ -15,25 +15,33 @@
     "................",
     "................",
     "......!.........",
-    "......!.........",
+    "......+.........",
     "......?.........",
     ".S....?..P......"
   ],
-  "max_lignes": 12,
+  "max_lignes": 13,
   "aleatoire": {
     "sens": {
       "choix": [
         "haut",
+        "moyen",
         "bas"
       ],
       "table": {
         "haut": {
           "?": "N",
-          "!": "N"
+          "!": "N",
+          "+": "N"
+        },
+        "moyen": {
+          "?": "N",
+          "!": ".",
+          "+": "N"
         },
         "bas": {
           "?": "N",
-          "!": "."
+          "!": ".",
+          "+": "."
         }
       }
     }
@@ -44,11 +52,13 @@
     "ouvrir",
     "mesurer_hauteur"
   ],
-  "solution_exemple": "for _ in range(4):\n    avancer()\nh = mesurer_hauteur()\nif h == 2:\n    sauter(2)\nelse:\n    sauter(4)\navancer()\navancer()\navancer()\nouvrir()",
+  "solution_exemple": "for _ in range(4):\n    avancer()\nh = mesurer_hauteur()\nif h == 2:\n    sauter(2)\nelif h == 3:\n    sauter(3)\nelse:\n    sauter(4)\navancer()\navancer()\navancer()\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "`mesurer_hauteur()` renvoie le nombre de cases du mur devant toi : 2 ou 4.",
-    "Range la mesure dans `h`, puis compare-la à 2 avec `if h == 2:`.",
-    "Si le mur fait 2 cases, saute de 2 ; sinon saute de 4. Ensuite avance jusqu'au coffre."
-  ]
+    "`mesurer_hauteur()` renvoie le nombre de blocs du mur devant toi : 2, 3 ou 4.",
+    "Range la mesure dans `h`, puis compare-la à 2 avec `if h == 2:`, puis à 3 avec `elif h == 3:`.",
+    "Saute de la hauteur mesurée, puis dans le `else` saute de 4. Ensuite avance jusqu'au coffre."
+  ],
+  "max_lignes_blocs": 14,
+  "solution_blocs": "for _ in range(4):\n    avancer()\nh = mesurer_hauteur()\nif h == 2:\n    sauter(2)\nelse:\n    if h == 3:\n        sauter(3)\n    else:\n        sauter(4)\navancer()\navancer()\navancer()\nouvrir()"
 }

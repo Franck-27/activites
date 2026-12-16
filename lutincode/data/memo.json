@@ -40,11 +40,11 @@
     "niveau": 5
   },
   {
-    "notion": "Condition",
-    "scratch": "si … alors … sinon",
-    "bloc": "si … alors … sinon …",
+    "notion": "Condition à trois cas (version blocs imbriquée)",
+    "scratch": "si … alors … sinon (si … alors … sinon …) : deux « si » imbriqués",
+    "bloc": "si … alors … sinon (si … alors … sinon …) : deux « si » imbriqués",
     "couleur_bloc": "#FFAB19",
-    "python": "if … :  /  else:",
+    "python": "if … :  /  elif … :  /  else:",
     "niveau": 6
   },
   {
