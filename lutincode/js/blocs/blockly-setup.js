@@ -278,6 +278,20 @@ export async function creerEditeurBlocs(conteneur, { surChangement = () => {} } 
     move: { scrollbars: true, drag: true, wheel: true },
   });
 
+  // Comme dans Scratch : le tiroir des blocs reste ouvert à côté de l'espace de travail,
+  // qui se réduit au lieu d'être recouvert (autoClose faux => Blockly réserve la largeur du tiroir).
+  const tiroir = espace.getFlyout(true);
+  if (tiroir) tiroir.autoClose = false;
+  // À l'ouverture d'une catégorie, on recentre les blocs déjà posés dans la zone restante
+  // pour qu'ils ne soient pas cachés par le tiroir.
+  espace.addChangeListener((evt) => {
+    if (evt.type !== Blockly.Events.TOOLBOX_ITEM_SELECT) return;
+    requestAnimationFrame(() => {
+      espace.resize();
+      espace.scrollCenter();
+    });
+  });
+
   const codeCourant = () => blocsVersPython(espace.getTopBlocks(true));
   espace.addChangeListener((evt) => {
     if (evt.isUiEvent) return;
