@@ -23,12 +23,7 @@
   "aleatoire": {},
   "fonctions_disponibles": [
     "avancer",
-    "reculer",
-    "sauter",
-    "descendre",
     "ouvrir",
-    "print",
-    "attendre",
     "couper"
   ],
   "solution_exemple": "for _ in range(3):\n    couper()\n    avancer()\nouvrir()",

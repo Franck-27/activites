@@ -25,12 +25,8 @@
   "aleatoire": {},
   "fonctions_disponibles": [
     "avancer",
-    "reculer",
     "sauter",
-    "descendre",
-    "ouvrir",
-    "print",
-    "attendre"
+    "ouvrir"
   ],
   "solution_exemple": "for i in range(0, 4):\n    sauter(i + 1)\n    avancer()\n    avancer()\nouvrir()",
   "solutions_alternatives": [],

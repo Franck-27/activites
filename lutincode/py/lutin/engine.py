@@ -159,10 +159,32 @@ class World:
         """Recule d'une case vers la gauche, puis applique la gravité."""
         self._pas_horizontal(-1, "reculer")
 
+    def _hauteur_devant(self):
+        """Nombre de blocs empilés juste devant le lutin, à partir de sa hauteur (0 si libre)."""
+        hauteur = 0
+        y = self.y
+        while y >= 0 and self._solide(self.x + 1, y):
+            hauteur += 1
+            y -= 1
+        return hauteur
+
     def sauter(self, hauteur=1):
-        """Saut vertical pur : le lutin monte de `hauteur` cases. Pas de gravité."""
+        """Saut vertical pur : le lutin monte de `hauteur` cases. Pas de gravité.
+
+        Règle de chute : s'il y a un obstacle devant, le saut doit avoir exactement sa hauteur.
+        Sinon le lutin tombe dans un trou et le niveau est perdu.
+        """
         self._compter()
         hauteur = self._entier_positif(hauteur, "sauter")
+        devant = self._hauteur_devant()
+        if devant and hauteur != devant:
+            self._collision(
+                self.x + 1,
+                self.y,
+                f"Ton lutin est tombé dans un trou : il y a {devant} bloc(s) devant toi, "
+                f"et ton saut était de {hauteur}. Mesure l'obstacle avec mesurer_hauteur() "
+                "et saute de la même hauteur.",
+            )
         ny = self.y - hauteur
         if ny < 0:
             raise LutinError(
@@ -257,11 +279,7 @@ class World:
         0 : la case devant est libre. 1 : un bloc. 2 : deux blocs empilés, etc.
         """
         self._compter()
-        hauteur = 0
-        y = self.y
-        while y >= 0 and self._solide(self.x + 1, y):
-            hauteur += 1
-            y -= 1
+        hauteur = self._hauteur_devant()
         self.lectures.append(("mesurer_hauteur", hauteur))
         return hauteur
 

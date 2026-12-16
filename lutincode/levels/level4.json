@@ -30,12 +30,8 @@
   },
   "fonctions_disponibles": [
     "avancer",
-    "reculer",
     "sauter",
-    "descendre",
     "ouvrir",
-    "print",
-    "attendre",
     "lire_pancarte"
   ],
   "solution_exemple": "n = lire_pancarte()\navancer()\navancer()\nsauter(n)\navancer()\navancer()\navancer()\nouvrir()",

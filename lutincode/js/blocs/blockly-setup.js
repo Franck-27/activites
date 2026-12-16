@@ -150,7 +150,6 @@ const DEFINITIONS = [
   { type: "valeur_devant_buisson", message0: "buisson devant ?", output: "Boolean", colour: COULEUR.capteurs, tooltip: "Vrai si un buisson bloque le passage." },
   { type: "valeur_mesurer_hauteur", message0: "hauteur devant", output: null, colour: COULEUR.capteurs, tooltip: "0 si la case devant est libre, 1 pour un bloc, 2 pour deux blocs empilés." },
   { type: "valeur_lire_carte", message0: "lire la pancarte", output: null, colour: COULEUR.capteurs, tooltip: "Renvoie la hauteur n de la pile de blocs." },
-  { type: "valeur_lire_panneau", message0: "lire le panneau", output: null, colour: COULEUR.capteurs, tooltip: "Renvoie \"haut\" ou \"bas\"." },
 
   // --- Opérateurs ---
   { type: "valeur_nombre", message0: "%1", args0: [{ type: "field_number", name: "N", value: 1, precision: 1 }], output: null, colour: COULEUR.operateurs, tooltip: "Un nombre." },
@@ -182,39 +181,45 @@ const DEFINITIONS = [
   { type: "valeur_texte", message0: "\"%1\"", args0: [{ type: "field_input", name: "T", text: "bonjour" }], output: null, colour: COULEUR.apparence, tooltip: "Un texte." },
 ];
 
-const BOITE_A_OUTILS = {
-  kind: "categoryToolbox",
-  contents: [
-    {
-      kind: "category", name: "Événements", colour: COULEUR.evenements,
-      contents: [{ kind: "block", type: EVENEMENT_DEPART }],
-    },
-    {
-      kind: "category", name: "Mouvement", colour: COULEUR.mouvement,
-      contents: ["lutin_avancer", "lutin_reculer", "lutin_sauter", "lutin_descendre", "lutin_couper", "lutin_ouvrir"].map((type) => ({ kind: "block", type })),
-    },
-    {
-      kind: "category", name: "Apparence", colour: COULEUR.apparence,
-      contents: ["lutin_afficher", "valeur_texte"].map((type) => ({ kind: "block", type })),
-    },
-    {
-      kind: "category", name: "Contrôle", colour: COULEUR.controle,
-      contents: ["controle_repeter", "controle_jusqu_a", "controle_si", "controle_si_sinon", "lutin_attendre"].map((type) => ({ kind: "block", type })),
-    },
-    {
-      kind: "category", name: "Capteurs", colour: COULEUR.capteurs,
-      contents: ["valeur_devant_buisson", "valeur_mesurer_hauteur", "valeur_lire_carte", "valeur_lire_panneau"].map((type) => ({ kind: "block", type })),
-    },
-    {
-      kind: "category", name: "Opérateurs", colour: COULEUR.operateurs,
-      contents: ["valeur_nombre", "valeur_plus", "valeur_comparer", "operateur_non"].map((type) => ({ kind: "block", type })),
-    },
-    {
-      kind: "category", name: "Variables", colour: COULEUR.variables,
-      contents: ["variable_mettre", "variable_ajouter", "valeur_variable"].map((type) => ({ kind: "block", type })),
-    },
-  ],
+// Blocs propres au jeu : ils n'apparaissent que si le niveau les donne (fonctions_disponibles).
+// Les blocs de Scratch (événements, contrôle, variables, opérateurs) sont toujours là.
+const FONCTION_DU_BLOC = {
+  lutin_avancer: "avancer",
+  lutin_reculer: "reculer",
+  lutin_sauter: "sauter",
+  lutin_descendre: "descendre",
+  lutin_couper: "couper",
+  lutin_ouvrir: "ouvrir",
+  lutin_attendre: "attendre",
+  lutin_afficher: "print",
+  valeur_texte: "print",
+  valeur_lire_carte: "lire_pancarte",
+  valeur_mesurer_hauteur: "mesurer_hauteur",
+  valeur_devant_buisson: "devant_est_buisson",
 };
+
+/** Boîte à outils Scratch. `fonctions` = liste du niveau ; null = tous les blocs. */
+export function boiteOutils(fonctions = null) {
+  const visible = (type) => !fonctions || !FONCTION_DU_BLOC[type] || fonctions.includes(FONCTION_DU_BLOC[type]);
+  const categorie = (name, colour, types) => ({
+    kind: "category",
+    name,
+    colour,
+    contents: types.filter(visible).map((type) => ({ kind: "block", type })),
+  });
+  return {
+    kind: "categoryToolbox",
+    contents: [
+      categorie("Événements", COULEUR.evenements, [EVENEMENT_DEPART]),
+      categorie("Mouvement", COULEUR.mouvement, ["lutin_avancer", "lutin_reculer", "lutin_sauter", "lutin_descendre", "lutin_couper", "lutin_ouvrir"]),
+      categorie("Apparence", COULEUR.apparence, ["lutin_afficher", "valeur_texte"]),
+      categorie("Contrôle", COULEUR.controle, ["controle_repeter", "controle_jusqu_a", "controle_si", "controle_si_sinon", "lutin_attendre"]),
+      categorie("Capteurs", COULEUR.capteurs, ["valeur_devant_buisson", "valeur_mesurer_hauteur", "valeur_lire_carte"]),
+      categorie("Opérateurs", COULEUR.operateurs, ["valeur_nombre", "valeur_plus", "valeur_comparer", "operateur_non"]),
+      categorie("Variables", COULEUR.variables, ["variable_mettre", "variable_ajouter", "valeur_variable"]),
+    ].filter((c) => c.contents.length > 0),
+  };
+}
 
 // Programme de départ : un seul chapeau, prêt à recevoir des blocs (comme un nouveau projet Scratch).
 const PROGRAMME_DEPART = {
@@ -271,7 +276,7 @@ export async function creerEditeurBlocs(conteneur, { surChangement = () => {} } 
     // Images et sons de Blockly (zoom, corbeille) : pris dans le dépôt, pas sur un site externe.
     media: new URL("../../vendor/blockly/media/", import.meta.url).href,
     renderer: "zelos",
-    toolbox: BOITE_A_OUTILS,
+    toolbox: boiteOutils(null),
     trashcan: true,
     grid: { spacing: 20, length: 3, snap: true },
     zoom: { controls: true, wheel: true, startScale: 0.9, maxScale: 1.6, minScale: 0.5 },
@@ -319,6 +324,9 @@ export async function creerEditeurBlocs(conteneur, { surChangement = () => {} } 
     },
     redimensionner() {
       Blockly.svgResize(espace);
+    },
+    fixerFonctions(fonctions) {
+      espace.updateToolbox(boiteOutils(fonctions));
     },
   };
 }

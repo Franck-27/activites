@@ -108,12 +108,8 @@
   },
   "fonctions_disponibles": [
     "avancer",
-    "reculer",
     "sauter",
-    "descendre",
     "ouvrir",
-    "print",
-    "attendre",
     "mesurer_hauteur"
   ],
   "solution_exemple": "for _ in range(9):\n    h = mesurer_hauteur()\n    if h == 0:\n        avancer()\n    elif h == 1:\n        sauter()\n        avancer()\n    else:\n        sauter(2)\n        avancer()\nouvrir()",

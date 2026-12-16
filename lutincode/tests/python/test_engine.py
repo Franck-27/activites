@@ -70,6 +70,24 @@ class TestMauvaisesSolutions(unittest.TestCase):
         self.assertIn("ouvrir()", res["erreur"]["message"])
 
 
+class TestRegleDeChute(unittest.TestCase):
+    """Un saut doit avoir la hauteur de l'obstacle devant : sinon le lutin tombe dans un trou."""
+
+    def test_saut_trop_bas_ou_trop_haut_fait_tomber(self):
+        # Niveau 5 : la première planche de caisses fait 1 bloc. Un saut de 3 tombe.
+        res = lancer(5, "avancer()\nsauter(3)\navancer()\navancer()\nouvrir()")
+        self.assertFalse(res["gagne"])
+        self.assertIn("trou", res["erreur"]["message"])
+
+    def test_saut_a_la_bonne_hauteur_passe(self):
+        res = lancer(5, "avancer()\nsauter(1)\navancer()\navancer()\nh = 2\nsauter(h)")
+        self.assertNotIn("trou", (res.get("erreur") or {}).get("message", ""))
+
+    def test_saut_sans_obstacle_devant_est_libre(self):
+        res = lancer(1, "sauter(3)\nfor _ in range(12):\n    avancer()\nouvrir()")
+        self.assertNotIn("trou", (res.get("erreur") or {}).get("message", ""))
+
+
 class TestMessagesFrancais(unittest.TestCase):
     def test_fonction_inconnue(self):
         res = lancer(2, "voler()\nouvrir()")

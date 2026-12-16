@@ -247,6 +247,7 @@ async function initialiserBlocs(id) {
       return;
     }
   }
+  editeurBlocs.fixerFonctions(niveau.fonctions_disponibles);
   const brouillon = etat.brouillons[`blocs:${id}`];
   if (brouillon) editeurBlocs.charger(brouillon);
   else editeurBlocs.vider();

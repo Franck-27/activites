@@ -72,14 +72,6 @@
     "niveau": 11
   },
   {
-    "notion": "Afficher un message",
-    "scratch": "dire …",
-    "bloc": "dire …",
-    "couleur_bloc": "#9966FF",
-    "python": "print(\"bonjour\")",
-    "niveau": 2
-  },
-  {
     "notion": "Boucle avec un compteur qui commence à 2",
     "scratch": "mettre i à 2, répéter jusqu'à i = 6 (sauter i, avancer, avancer, ajouter 1 à i)",
     "bloc": "mettre i à 2, répéter jusqu'à i = 6 (sauter i, avancer, avancer, ajouter 1 à i)",

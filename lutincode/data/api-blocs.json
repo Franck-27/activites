@@ -60,12 +60,6 @@
     "couleur": "#5CB1D6"
   },
   {
-    "nom": "lire_panneau",
-    "signature": "lire le panneau",
-    "description": "renvoie « haut » ou « bas », écrit sur le panneau.",
-    "couleur": "#5CB1D6"
-  },
-  {
     "nom": "devant_est_buisson",
     "signature": "buisson devant ?",
     "description": "vrai si un buisson bloque la case devant.",

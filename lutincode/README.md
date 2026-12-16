@@ -75,6 +75,7 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 
 - Grille de **16 × 10 cases** ; le lutin occupe une case entière. `x` va de 0 (gauche) à 15 (droite), `y` de 0 (haut) à 9 (sol).
 - **Gravité** : après `avancer()`, `reculer()` ou `descendre()`, le lutin tombe tant que la case en dessous est vide.
+- **Règle de chute** : s'il y a un obstacle devant, `sauter(n)` doit avoir exactement sa hauteur (`mesurer_hauteur()` la donne). Sinon le lutin tombe dans un trou et le niveau recommence.
 - **Saut vertical** : `sauter(n)` monte de `n` cases, sans gravité jusqu'à la prochaine action.
 - Un obstacle ou un plafond arrête le lutin : le programme s'arrête et un message en français explique pourquoi.
 - `ouvrir()` gagne si le coffre est sur la case du lutin ou à côté.
@@ -85,7 +86,7 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | `sauter(n)` / `descendre(n)` | déplacement vertical de `n` cases (1 par défaut) |
 | `couper()` | coupe le buisson juste devant, toute la colonne (du sol vers le haut) |
 | `ouvrir()` | ouvre le coffre (victoire) |
-| `attendre()` / `print(msg)` | pause d'une image / message dans la console |
+| `attendre()` / `print(msg)` | pause d'une image / message dans la console (non proposées aux niveaux actuels) |
 | `lire_pancarte()` | renvoie la hauteur `n` de la pile de blocs |
 | `lire_panneau()` | renvoie `"haut"` ou `"bas"` (fonction disponible, aucun niveau ne l'utilise) |
 | `devant_est_buisson()` | `True` si un buisson bloque le passage |
