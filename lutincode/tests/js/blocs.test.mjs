@@ -68,7 +68,7 @@ test("niveau 3 : variable n = lire_pancarte(), puis sauter(n)", () => {
   assert.equal(code, lignesSolution(3));
 });
 
-test("niveau 4 : pour 4 fois avancer, h = hauteur devant, si h == 2 sauter(2) sinon sauter(4)", () => {
+test("niveau 5 : pour 4 fois avancer, h = hauteur devant, si h == 2 sauter(2) sinon sauter(4)", () => {
   const boucle = bloc("controle_repeter", { champs: { N: 4 }, entrees: { DO: suite(avancer()) } });
   const mesure = bloc("variable_mettre", {
     champs: { VAR: "h" },
@@ -89,19 +89,19 @@ test("niveau 4 : pour 4 fois avancer, h = hauteur devant, si h == 2 sauter(2) si
     },
   });
   const code = blocsVersPython([suite(boucle, mesure, si, avancer(), avancer(), avancer(), ouvrir())]);
-  assert.equal(code, lignesSolution(4));
+  assert.equal(code, lignesSolution(5));
 });
 
-test("niveau 7 : pour 3 fois détruire, avancer ; ouvrir", () => {
+test("niveau 8 : pour 3 fois détruire, avancer ; ouvrir", () => {
   const boucle = bloc("controle_repeter", {
     champs: { N: 3 },
     entrees: { DO: suite(bloc("lutin_detruire"), avancer()) },
   });
   const code = blocsVersPython([suite(boucle, ouvrir())]);
-  assert.equal(code, lignesSolution(7));
+  assert.equal(code, lignesSolution(8));
 });
 
-test("niveau 8 : tant que devant_est_guirlande() : détruire, avancer", () => {
+test("niveau 9 : tant que devant_est_guirlande() : détruire, avancer", () => {
   const boucle = bloc("controle_tant_que", {
     entrees: {
       CONDITION: bloc("valeur_devant_guirlande"),
@@ -143,5 +143,5 @@ test("boucle avec compteur : for i in range(a, b) et sauter(i + 1)", () => {
     entrees: { DO: suite(sauter(plusUn), avancer(), avancer()) },
   });
   const code = blocsVersPython([suite(boucle, ouvrir())]);
-  assert.equal(code, lignesSolution(5));
+  assert.equal(code, lignesSolution(6));
 });

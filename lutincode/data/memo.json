@@ -21,7 +21,7 @@
     "bloc": "répéter avec i de 0 à 4 (exclu)",
     "couleur_bloc": "#f4a261",
     "python": "for i in range(0, 4):",
-    "niveau": 5
+    "niveau": 6
   },
   {
     "notion": "Variable",
@@ -32,12 +32,20 @@
     "niveau": 3
   },
   {
+    "notion": "Variable modifiée dans la boucle",
+    "scratch": "ajouter 1 à h",
+    "bloc": "mettre h à h + 1",
+    "couleur_bloc": "#7b61ff",
+    "python": "h = h + 1",
+    "niveau": 4
+  },
+  {
     "notion": "Condition",
     "scratch": "si … alors … sinon",
     "bloc": "si … alors … sinon …",
     "couleur_bloc": "#f4a261",
     "python": "if … :  /  else:",
-    "niveau": 4
+    "niveau": 5
   },
   {
     "notion": "Condition à trois cas",
@@ -45,7 +53,7 @@
     "bloc": "si … alors … sinon (si … alors … sinon …)",
     "couleur_bloc": "#f4a261",
     "python": "if h == 0: … elif h == 1: … else: …",
-    "niveau": 6
+    "niveau": 7
   },
   {
     "notion": "Boucle sans compteur",
@@ -53,7 +61,7 @@
     "bloc": "répéter 3 fois (détruire la guirlande, avancer)",
     "couleur_bloc": "#f4a261",
     "python": "for _ in range(3):",
-    "niveau": 7
+    "niveau": 8
   },
   {
     "notion": "Boucle tant que",
@@ -61,7 +69,7 @@
     "bloc": "tant que …",
     "couleur_bloc": "#f4a261",
     "python": "while devant_est_guirlande():",
-    "niveau": 8
+    "niveau": 9
   },
   {
     "notion": "Afficher un message",

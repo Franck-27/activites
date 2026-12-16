@@ -1,39 +1,26 @@
 {
   "id": 8,
-  "titre": "Le chemin du sapin géant",
-  "notion": "boucle_tant_que",
-  "notion_detail": "while_devant_est_guirlande",
-  "situation": "tous_les_elements",
-  "description": "Une pile de blocs de neige bloque la route, sa hauteur est écrite sur la pancarte. Après elle, une rangée de guirlandes : le sapin géant t'attend au bout.",
+  "titre": "Les guirlandes à couper",
+  "notion": "boucle_for_sans_compteur",
+  "notion_detail": "repeter_detruire",
+  "situation": "repetitif",
+  "description": "Trois guirlandes, hautes de deux cases, barrent le chemin. Coupe-les une par une avec detruire(), puis avance.",
   "decor": "village_neige",
   "objectif": "atteindre le coffre à cadeaux",
   "map": [
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    "...?............",
-    ".SC?..%%%%......"
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "..DDD...........",
+    ".SDDDP.........."
   ],
-  "max_lignes": 10,
-  "aleatoire": {
-    "n": {
-      "min": 2,
-      "max": 5,
-      "symbole": "?",
-      "forme": "pile"
-    },
-    "k": {
-      "min": 1,
-      "max": 3,
-      "symbole": "%",
-      "forme": "colonnes"
-    }
-  },
+  "max_lignes": 4,
+  "aleatoire": {},
   "fonctions_disponibles": [
     "avancer",
     "reculer",
@@ -42,22 +29,13 @@
     "ouvrir",
     "print",
     "attendre",
-    "lire_pancarte",
-    "detruire",
-    "devant_est_guirlande"
+    "detruire"
   ],
-  "solution_exemple": "n = lire_pancarte()\navancer()\nsauter(n)\navancer()\navancer()\navancer()\nwhile devant_est_guirlande():\n    detruire()\n    avancer()\nouvrir()",
+  "solution_exemple": "for _ in range(3):\n    detruire()\n    avancer()\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "La pile a une hauteur inconnue : lis-la avec `n = lire_pancarte()`, puis saute de `n` cases.",
-    "Ensuite avance jusqu'aux guirlandes : leur nombre est inconnu.",
-    "`while devant_est_guirlande():` répète `detruire()` puis `avancer()` tant qu'une guirlande bloque. Puis `ouvrir()`."
-  ],
-  "pancartes": [
-    {
-      "x": 2,
-      "y": 9,
-      "valeur": "n"
-    }
+    "`detruire()` coupe la guirlande juste devant toi, du sol jusqu'en haut.",
+    "Après chaque coupe, avance d'une case : `detruire()` puis `avancer()`, répété trois fois.",
+    "Une fois les trois guirlandes coupées, `ouvrir()` : le coffre est juste à côté."
   ]
 }

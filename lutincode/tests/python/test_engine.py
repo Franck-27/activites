@@ -30,38 +30,38 @@ class TestMauvaisesSolutions(unittest.TestCase):
             self.assertFalse(res["gagne"], f"seed {seed}")
             self.assertIn("heurté", res["erreur"]["message"])
 
-    def test_niveau4_saut_fixe_ne_suffit_pas(self):
+    def test_niveau5_saut_fixe_ne_suffit_pas(self):
         # Un mur haut (4 cases) n'est pas franchi par sauter(2) : il faut mesurer le mur.
         code = "for _ in range(4):\n    avancer()\nsauter(2)\navancer()\navancer()\navancer()\nouvrir()"
-        gagnes = [s for s in range(1, 30) if lancer(4, code, s)["gagne"]]
+        gagnes = [s for s in range(1, 30) if lancer(5, code, s)["gagne"]]
         self.assertTrue(0 < len(gagnes) < 29, "sauter(2) fixe ne doit pas toujours réussir")
 
-    def test_niveau5_sans_compteur_echoue(self):
+    def test_niveau6_sans_compteur_echoue(self):
         code = "sauter(1)\navancer()\navancer()\navancer()\navancer()\nouvrir()"
-        self.assertFalse(lancer(5, code)["gagne"])
+        self.assertFalse(lancer(6, code)["gagne"])
 
-    def test_niveau7_une_seule_guirlande_ne_suffit_pas(self):
-        # Le niveau 7 a trois guirlandes : en détruire une seule fait échouer le programme.
+    def test_niveau8_une_seule_guirlande_ne_suffit_pas(self):
+        # Le niveau 8 a trois guirlandes : en détruire une seule fait échouer le programme.
         code = "avancer()\ndetruire()\navancer()\nouvrir()"
-        self.assertFalse(lancer(7, code)["gagne"])
+        self.assertFalse(lancer(8, code)["gagne"])
 
-    def test_niveau6_elif_sans_mesure_echoue(self):
+    def test_niveau7_elif_sans_mesure_echoue(self):
         # Sans mesurer_hauteur, avancer partout heurte le premier bloc.
-        self.assertFalse(lancer(6, "for _ in range(9):\n    avancer()\nouvrir()")["gagne"])
+        self.assertFalse(lancer(7, "for _ in range(9):\n    avancer()\nouvrir()")["gagne"])
 
     def test_mesurer_hauteur_compte_les_blocs(self):
         # Niveau 6 : les hauteurs sont tirées au hasard. mesurer_hauteur() doit compter
         # les blocs réels empilés devant le lutin (case x+1, depuis la rangée du sol).
         from lutin.engine import SOLIDES
         from lutin.levels import resoudre
-        niv = json.loads((RACINE / "levels" / "level6.json").read_text(encoding="utf-8"))
+        niv = json.loads((RACINE / "levels" / "level7.json").read_text(encoding="utf-8"))
         for seed in (1, 2, 3):
             grille, _ = resoudre(niv, seed)
             attendu, y = 0, 9
             while y >= 0 and grille[y][1 + 1] in SOLIDES:
                 attendu += 1
                 y -= 1
-            res = lancer(6, "h = mesurer_hauteur()\nprint(h)", seed)
+            res = lancer(7, "h = mesurer_hauteur()\nprint(h)", seed)
             self.assertEqual(res["impressions"], [str(attendu)], f"graine {seed}")
 
     def test_sans_ouvrir(self):
@@ -96,7 +96,7 @@ class TestMessagesFrancais(unittest.TestCase):
         self.assertEqual(res["evenements"], [], "le programme ne doit pas s'exécuter")
 
     def test_boucle_infinie_interrompue(self):
-        res = lancer(8, "while True:\n    attendre()\nouvrir()")
+        res = lancer(9, "while True:\n    attendre()\nouvrir()")
         self.assertIn("trop d'actions", res["erreur"]["message"])
 
     def test_saut_hauteur_invalide(self):
@@ -116,7 +116,7 @@ class TestRegles(unittest.TestCase):
         self.assertEqual(dernier["y"], 9)
 
     def test_print_redirige_vers_console(self):
-        res = lancer(8, "print('bonjour')\navancer()\nwhile devant_est_guirlande():\n    detruire()\n    avancer()\nouvrir()")
+        res = lancer(9, "print('bonjour')\navancer()\nwhile devant_est_guirlande():\n    detruire()\n    avancer()\nouvrir()")
         self.assertIn("bonjour", res["impressions"])
 
     def test_detruire_sans_guirlande(self):
@@ -128,7 +128,7 @@ class TestRegles(unittest.TestCase):
         # pour qu'il ne reste pas de guirlande flottante au-dessus du chemin.
         from lutin.engine import World
         from lutin.levels import resoudre
-        niveau = json.loads((RACINE / "levels" / "level7.json").read_text(encoding="utf-8"))
+        niveau = json.loads((RACINE / "levels" / "level8.json").read_text(encoding="utf-8"))
         grille, valeurs = resoudre(niveau, 1)
         monde = World(grille, valeurs)
         monde.x, monde.y = 1, 9
