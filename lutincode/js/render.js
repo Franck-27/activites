@@ -32,7 +32,7 @@ const TUILES = {
   M: "sprites/obstacles/glace_mur_01.png",
   "|": "sprites/obstacles/glace_mur_01.png",
   B: "sprites/obstacles/buche_01.png",
-  D: "sprites/obstacles/ruban_01.png",
+  D: "sprites/obstacles/buisson_houx_01.png",
   N: "sprites/obstacles/bloc_neige_01.png",
   X: "sprites/obstacles/caisse_bois_01.png",
   C: "sprites/obstacles/carte_01.png",
@@ -60,7 +60,6 @@ export async function chargerSprites() {
   for (const [cle, chemin] of Object.entries(TUILES)) chemins[`tuile_${cle}`] = `${RACINE_ASSETS}/${chemin}`;
   chemins.coffre_ferme = `${RACINE_ASSETS}/sprites/coffre/coffre_ferme.png`;
   chemins.coffre_ouvert = `${RACINE_ASSETS}/sprites/coffre/coffre_ouvert.png`;
-  chemins.ruban_haut = `${RACINE_ASSETS}/sprites/obstacles/ruban_haut_01.png`;
   chemins.panneau = `${RACINE_ASSETS}/sprites/obstacles/panneau_01.png`; // à créer (voir docs/brief-assets.md)
   chemins.sol_atelier = `${RACINE_ASSETS}/sprites/obstacles/sol_atelier_01.png`; // à créer (voir docs/brief-assets.md)
   for (const skin of ["m", "f"]) {
@@ -186,10 +185,7 @@ export class Scene {
       return;
     }
     if (c === "D") {
-      // Le sommet de la colonne de rubans porte le nœud papillon.
-      const sommet = this.grille[y - 1]?.[x] !== "D";
-      const img = sommet ? this.sprites.ruban_haut : this.sprites.tuile_D;
-      this._image(img, px, py, CASE, () => this._rectangle(px, py, c));
+      this._image(this.sprites.tuile_D, px, py, CASE, () => this._rectangle(px, py, c));
       return;
     }
     const cle = TUILES[c] ? `tuile_${c}` : null;
@@ -294,7 +290,7 @@ const ANIMATIONS = {
   sauter: { duree: 240, sprite: "saut_montee" },
   descendre: { duree: 240, sprite: "saut_descente" },
   attendre: { duree: 200, sprite: "idle" },
-  denouer: { duree: 220, sprite: "idle" },
+  couper: { duree: 220, sprite: "idle" },
   ouvrir: { duree: 700, sprite: "victoire_01" },
   collision: { duree: 420, sprite: "idle" },
 };
@@ -322,8 +318,8 @@ export async function jouerEvenements(scene, evenements, { ralenti = 1, apresCha
     const anim = ANIMATIONS[evt.type] || { duree: 150, sprite: "idle" };
     const duree = anim.duree * ralenti;
 
-    if (evt.type === "denouer") {
-      // Un ruban est dénoué du sol vers le haut : toute la colonne disparaît.
+    if (evt.type === "couper") {
+      // Un buisson est coupé du sol vers le haut : toute la colonne disparaît.
       const cx = evt.cible_x;
       for (let cy = evt.cible_y; cy >= 0 && scene.grille[cy][cx] === "D"; cy--) {
         scene.grille[cy][cx] = ".";

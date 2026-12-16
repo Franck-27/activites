@@ -40,9 +40,9 @@ class TestMauvaisesSolutions(unittest.TestCase):
         code = "sauter(1)\navancer()\navancer()\navancer()\navancer()\nouvrir()"
         self.assertFalse(lancer(6, code)["gagne"])
 
-    def test_niveau8_une_seule_ruban_ne_suffit_pas(self):
-        # Le niveau 8 a trois rubans : en dénouer une seule fait échouer le programme.
-        code = "avancer()\ndenouer()\navancer()\nouvrir()"
+    def test_niveau8_une_seule_buisson_ne_suffit_pas(self):
+        # Le niveau 8 a trois buissons : en couper une seule fait échouer le programme.
+        code = "avancer()\ncouper()\navancer()\nouvrir()"
         self.assertFalse(lancer(8, code)["gagne"])
 
     def test_niveau7_elif_sans_mesure_echoue(self):
@@ -116,23 +116,23 @@ class TestRegles(unittest.TestCase):
         self.assertEqual(dernier["y"], 9)
 
     def test_print_redirige_vers_console(self):
-        res = lancer(9, "print('bonjour')\navancer()\nwhile devant_est_ruban():\n    denouer()\n    avancer()\nouvrir()")
+        res = lancer(9, "print('bonjour')\navancer()\nwhile devant_est_buisson():\n    couper()\n    avancer()\nouvrir()")
         self.assertIn("bonjour", res["impressions"])
 
-    def test_denouer_sans_ruban(self):
-        res = lancer(1, "denouer()\nouvrir()")
-        self.assertIn("aucun ruban", res["erreur"]["message"])
+    def test_couper_sans_buisson(self):
+        res = lancer(1, "couper()\nouvrir()")
+        self.assertIn("aucun buisson", res["erreur"]["message"])
 
-    def test_denouer_coupe_toute_la_colonne(self):
-        # Un ruban fait deux cases : denouer() enlève aussi la case du dessus,
-        # pour qu'il ne reste pas de ruban flottant au-dessus du chemin.
+    def test_couper_coupe_toute_la_colonne(self):
+        # Un buisson fait deux cases : couper() enlève aussi la case du dessus,
+        # pour qu'il ne reste pas de buisson flottant au-dessus du chemin.
         from lutin.engine import World
         from lutin.levels import resoudre
         niveau = json.loads((RACINE / "levels" / "level8.json").read_text(encoding="utf-8"))
         grille, valeurs = resoudre(niveau, 1)
         monde = World(grille, valeurs)
         monde.x, monde.y = 1, 9
-        monde.denouer()
+        monde.couper()
         self.assertEqual(monde.grille[9][2], ".")
         self.assertEqual(monde.grille[8][2], ".")
 

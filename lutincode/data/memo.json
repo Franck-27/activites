@@ -57,8 +57,8 @@
   },
   {
     "notion": "Boucle sans compteur",
-    "scratch": "répéter 3 fois (dénouer, avancer)",
-    "bloc": "répéter 3 fois (dénouer le ruban, avancer)",
+    "scratch": "répéter 3 fois (couper, avancer)",
+    "bloc": "répéter 3 fois (couper le buisson, avancer)",
     "couleur_bloc": "#f4a261",
     "python": "for _ in range(3):",
     "niveau": 8
@@ -68,7 +68,7 @@
     "scratch": "répéter tant que",
     "bloc": "tant que …",
     "couleur_bloc": "#f4a261",
-    "python": "while devant_est_ruban():",
+    "python": "while devant_est_buisson():",
     "niveau": 9
   },
   {

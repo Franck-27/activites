@@ -14,7 +14,7 @@ Repère :
 Symboles de la grille :
   .  vide            S  départ (devient vide)     P  coffre
   G  sol solide      F  flocon (plateforme)       M  mur
-  B  bûche           |  colonne de glace          D  ruban (dénouable)
+  B  bûche           |  colonne de glace          D  buisson (coupable)
   N  bloc de neige (extérieur)  X  caisse en bois (intérieur)
   C  pancarte (lue par lire_pancarte)  T  panneau (décor, lu par lire_panneau)
 """
@@ -22,7 +22,7 @@ Symboles de la grille :
 COLONNES = 16
 LIGNES = 10
 SOLIDES = frozenset("GFMB|DNX")
-# Les rubans (D) sont solides, mais dénouer() peut les enlever.
+# Les buissons (D) sont solides, mais couper() peut les enlever.
 SOLIDES_DESTRUCTIBLES = frozenset("D")
 
 FONCTIONS = (
@@ -30,13 +30,13 @@ FONCTIONS = (
     "reculer",
     "sauter",
     "descendre",
-    "denouer",
+    "couper",
     "ouvrir",
     "attendre",
     "print",
     "lire_pancarte",
     "lire_panneau",
-    "devant_est_ruban",
+    "devant_est_buisson",
     "mesurer_hauteur",
 )
 
@@ -209,24 +209,24 @@ class World:
     # ------------------------------------------------------------------
     # Interactions avec la grille
     # ------------------------------------------------------------------
-    def _ruban_devant(self):
+    def _buisson_devant(self):
         return self._dans_grille(self.x + 1, self.y) and self.grille[self.y][self.x + 1] == "D"
 
-    def devant_est_ruban(self):
-        """True si un ruban (D) bloque la case juste devant le lutin."""
+    def devant_est_buisson(self):
+        """True si un buisson (D) bloque la case juste devant le lutin."""
         self._compter()
-        return self._ruban_devant()
+        return self._buisson_devant()
 
-    def denouer(self):
-        """Dénoue le ruban juste devant le lutin.
+    def couper(self):
+        """Coupe le buisson juste devant le lutin.
 
-        Un ruban fait deux cases : on dénoue toute la colonne, du sol vers le
+        Un buisson fait deux cases : on coupe toute la colonne, du sol vers le
         haut, pour qu'il ne reste rien au-dessus du chemin.
         """
         self._compter()
-        if not self._ruban_devant():
+        if not self._buisson_devant():
             raise LutinError(
-                "Il n'y a aucun ruban à dénouer juste devant ton lutin.",
+                "Il n'y a aucun buisson à couper juste devant ton lutin.",
                 "absence",
             )
         cx = self.x + 1
@@ -234,7 +234,7 @@ class World:
         while cy >= 0 and self.grille[cy][cx] == "D":
             self.grille[cy][cx] = "."
             cy -= 1
-        self._evenement("denouer", cible_x=cx, cible_y=self.y)
+        self._evenement("couper", cible_x=cx, cible_y=self.y)
 
     def ouvrir(self):
         """Ouvre le coffre s'il est sur la case du lutin ou juste à côté."""
