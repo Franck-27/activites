@@ -169,8 +169,9 @@ async function ouvrirNiveau(id, { forcer = false } = {}) {
   $("ecran-jeu").hidden = false;
   $("titre-niveau").textContent = `Niveau ${id} · ${donnees.titre}`;
   $("objectif-niveau").textContent = `${donnees.description} Objectif : ${donnees.objectif}.`;
-  $("contraintes-niveau").textContent = donnees.max_lignes
-    ? `Contraintes : le programme ne doit pas dépasser ${donnees.max_lignes} lignes.`
+  const maxLignes = reglesDuMode(donnees).max_lignes;
+  $("contraintes-niveau").textContent = maxLignes
+    ? `Contraintes : le programme ne doit pas dépasser ${maxLignes} lignes.`
     : "Contraintes : aucune limite de lignes.";
   rendreOnglets(id);
   $("badge-graine").textContent = `Carte n° ${graine}`;
@@ -234,7 +235,7 @@ async function initialiserBlocs(id) {
       editeurBlocs = await creerEditeurBlocs(conteneur, {
         surChangement: (code) => {
           $("apercu-python").textContent = code || "# Les blocs apparaîtront ici en Python.";
-          $("compte-lignes").textContent = `Lignes : ${nombreDeLignes(code)} / ${niveau.max_lignes ?? "∞"}`;
+          $("compte-lignes").textContent = `Lignes : ${nombreDeLignes(code)} / ${reglesDuMode(niveau).max_lignes ?? "∞"}`;
           if (niveau) {
             etat.brouillons[`blocs:${niveau.id}`] = editeurBlocs.sauvegarder();
             sauvegarderDifferee();
@@ -252,6 +253,20 @@ async function initialiserBlocs(id) {
   editeurBlocs.redimensionner();
 }
 
+/**
+ * Règles du mode courant. En Blocs, un niveau peut avoir sa propre limite de lignes
+ * et sa propre solution de référence (les blocs ne s'écrivent pas comme le Python).
+ */
+function reglesDuMode(n) {
+  if (MODE !== "blocs" || !n) return n;
+  return {
+    ...n,
+    max_lignes: n.max_lignes_blocs ?? n.max_lignes,
+    solution_exemple: n.solution_blocs ?? n.solution_exemple,
+    solutions_alternatives: n.solution_blocs ? (n.solutions_alternatives_blocs ?? []) : (n.solutions_alternatives ?? []),
+  };
+}
+
 function codeCourant() {
   if (MODE === "blocs") return editeurBlocs ? editeurBlocs.code() : "";
   return $("editeur").value;
@@ -259,7 +274,7 @@ function codeCourant() {
 
 function mettreAJourCompteLignes() {
   const n = nombreDeLignes(codeCourant());
-  const max = niveau?.max_lignes ?? "∞";
+  const max = reglesDuMode(niveau)?.max_lignes ?? "∞";
   $("compte-lignes").textContent = `Lignes : ${n} / ${max}`;
 }
 
@@ -304,7 +319,7 @@ async function executer() {
   consoleJeu.vider();
   consoleJeu.ajouter("info", "Ton lutin se met en route…");
   try {
-    const res = await runner.executer(code, niveauJson, graine);
+    const res = await runner.executer(code, JSON.stringify(reglesDuMode(niveau)), graine);
     scene.setNiveau({ grille: grilleDepart, pancartes, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     await jouerEvenements(scene, res.evenements, { ralenti: RALENTI / vitesseChoisie() });
 

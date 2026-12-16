@@ -20,6 +20,8 @@
     "..SX.X.X.X.P...."
   ],
   "max_lignes": 5,
+  "max_lignes_blocs": 7,
+  "solution_blocs": "i = 0\nwhile not (i == 4):\n    sauter(i + 1)\n    avancer()\n    avancer()\n    i = i + 1\nouvrir()",
   "aleatoire": {},
   "fonctions_disponibles": [
     "avancer",

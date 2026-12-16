@@ -78,6 +78,12 @@
     "couleur": "#5CB1D6"
   },
   {
+    "nom": "non",
+    "signature": "non …",
+    "description": "vrai si la condition est fausse.",
+    "couleur": "#59C059"
+  },
+  {
     "nom": "ajouter",
     "signature": "ajouter … à …",
     "description": "ajoute une valeur au contenu d'une variable (ajouter 1 à h : h = h + 1).",

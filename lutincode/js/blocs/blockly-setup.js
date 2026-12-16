@@ -81,26 +81,14 @@ const DEFINITIONS = [
     tooltip: "Répète les blocs à l'intérieur un nombre de fois donné.",
   },
   {
-    type: "controle_repeter_avec",
-    message0: "répéter avec %1 de %2 à %3 (exclu) %4",
-    args0: [
-      { type: "field_input", name: "VAR", text: "i" },
-      { type: "field_number", name: "DEBUT", value: 1, min: 0, max: 50, precision: 1 },
-      { type: "field_number", name: "FIN", value: 5, min: 0, max: 50, precision: 1 },
-      { type: "input_statement", name: "DO" },
-    ],
-    previousStatement: null, nextStatement: null, colour: COULEUR.controle,
-    tooltip: "Compte i de la première valeur jusqu'à la seconde (non comprise).",
-  },
-  {
-    type: "controle_tant_que",
-    message0: "répéter tant que %1 %2",
+    type: "controle_jusqu_a",
+    message0: "répéter jusqu'à %1 %2",
     args0: [
       { type: "input_value", name: "CONDITION", check: "Boolean" },
       { type: "input_statement", name: "DO" },
     ],
     previousStatement: null, nextStatement: null, colour: COULEUR.controle,
-    tooltip: "Répète les blocs à l'intérieur tant que la condition est vraie.",
+    tooltip: "Répète les blocs à l'intérieur jusqu'à ce que la condition soit vraie.",
   },
   {
     type: "controle_si",
@@ -149,6 +137,14 @@ const DEFINITIONS = [
     tooltip: "Ajoute une valeur au contenu de la variable.",
   },
   { type: "valeur_variable", message0: "%1", args0: [{ type: "field_input", name: "VAR", text: "n" }], output: null, colour: COULEUR.variables, tooltip: "Lit le contenu d'une variable." },
+
+  {
+    type: "operateur_non",
+    message0: "non %1",
+    args0: [{ type: "input_value", name: "BOOL", check: "Boolean" }],
+    output: "Boolean", inputsInline: true, colour: COULEUR.operateurs,
+    tooltip: "Vrai si la condition est fausse.",
+  },
 
   // --- Capteurs ---
   { type: "valeur_devant_buisson", message0: "buisson devant ?", output: "Boolean", colour: COULEUR.capteurs, tooltip: "Vrai si un buisson bloque le passage." },
@@ -203,7 +199,7 @@ const BOITE_A_OUTILS = {
     },
     {
       kind: "category", name: "Contrôle", colour: COULEUR.controle,
-      contents: ["controle_repeter", "controle_repeter_avec", "controle_tant_que", "controle_si", "controle_si_sinon", "lutin_attendre"].map((type) => ({ kind: "block", type })),
+      contents: ["controle_repeter", "controle_jusqu_a", "controle_si", "controle_si_sinon", "lutin_attendre"].map((type) => ({ kind: "block", type })),
     },
     {
       kind: "category", name: "Capteurs", colour: COULEUR.capteurs,
@@ -211,7 +207,7 @@ const BOITE_A_OUTILS = {
     },
     {
       kind: "category", name: "Opérateurs", colour: COULEUR.operateurs,
-      contents: ["valeur_nombre", "valeur_plus", "valeur_comparer"].map((type) => ({ kind: "block", type })),
+      contents: ["valeur_nombre", "valeur_plus", "valeur_comparer", "operateur_non"].map((type) => ({ kind: "block", type })),
     },
     {
       kind: "category", name: "Variables", colour: COULEUR.variables,

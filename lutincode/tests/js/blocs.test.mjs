@@ -166,21 +166,30 @@ test("niveau 7 en blocs : pas de « sinon si », on imbrique « si … sinon » 
   assert.ok(nombreDeLignes(code) <= niveau(7).max_lignes);
 });
 
-test("niveau 8 : boucle avec compteur de 0 à 3, sauter(i + 1), avancer, avancer, puis ouvrir", () => {
+// Scratch n'a pas de boucle « pour » : on utilise une variable, « répéter jusqu'à » et « ajouter 1 à i ».
+function compteur(depart, fin, dedans) {
+  return [
+    bloc("variable_mettre", { champs: { VAR: "i" }, entrees: { VALEUR: nombre(depart) } }),
+    bloc("controle_jusqu_a", {
+      entrees: {
+        CONDITION: bloc("valeur_comparer", { champs: { OP: "==" }, entrees: { A: variable("i"), B: nombre(fin) } }),
+        DO: suite(...dedans(), avancer(), avancer(), bloc("variable_ajouter", { champs: { VAR: "i" }, entrees: { VALEUR: nombre(1) } })),
+      },
+    }),
+  ];
+}
+
+test("niveau 8 en blocs : i = 0, répéter jusqu'à i = 4 (sauter i + 1, avancer, avancer, ajouter 1 à i), ouvrir", () => {
   const plusUn = bloc("valeur_plus", { entrees: { A: variable("i"), B: nombre(1) } });
-  const boucle = bloc("controle_repeter_avec", {
-    champs: { VAR: "i", DEBUT: 0, FIN: 4 },
-    entrees: { DO: suite(sauter(plusUn), avancer(), avancer()) },
-  });
-  assert.equal(programme(boucle, ouvrir()), solution(8));
+  const code = programme(...compteur(0, 4, () => [sauter(plusUn)]), ouvrir());
+  assert.equal(code, niveau(8).solution_blocs);
+  assert.ok(nombreDeLignes(code) <= niveau(8).max_lignes_blocs);
 });
 
-test("niveau 9 : boucle avec compteur de 2 à 5, sauter(i), avancer, avancer, puis ouvrir", () => {
-  const boucle = bloc("controle_repeter_avec", {
-    champs: { VAR: "i", DEBUT: 2, FIN: 6 },
-    entrees: { DO: suite(sauter(variable("i")), avancer(), avancer()) },
-  });
-  assert.equal(programme(boucle, ouvrir()), solution(9));
+test("niveau 9 en blocs : i = 2, répéter jusqu'à i = 6 (sauter i, avancer, avancer, ajouter 1 à i), ouvrir", () => {
+  const code = programme(...compteur(2, 6, () => [sauter(variable("i"))]), ouvrir());
+  assert.equal(code, niveau(9).solution_blocs);
+  assert.ok(nombreDeLignes(code) <= niveau(9).max_lignes_blocs);
 });
 
 test("niveau 10 : pour 3 fois couper, avancer ; ouvrir", () => {
@@ -191,15 +200,37 @@ test("niveau 10 : pour 3 fois couper, avancer ; ouvrir", () => {
   assert.equal(programme(boucle, ouvrir()), solution(10));
 });
 
-test("niveau 11 : répéter tant que buisson devant : couper, avancer", () => {
-  const boucle = bloc("controle_tant_que", {
+test("niveau 11 : répéter jusqu'à non (buisson devant ?) : couper, avancer", () => {
+  const boucle = bloc("controle_jusqu_a", {
     entrees: {
-      CONDITION: bloc("valeur_devant_buisson"),
+      CONDITION: bloc("operateur_non", { entrees: { BOOL: bloc("valeur_devant_buisson") } }),
       DO: suite(bloc("lutin_couper"), avancer()),
     },
   });
-  const code = programme(avancer(), boucle, ouvrir());
+  const code = programme(
+    bloc("variable_mettre", { champs: { VAR: "n" }, entrees: { VALEUR: bloc("valeur_lire_carte") } }),
+    avancer(),
+    sauter(variable("n")),
+    avancer(),
+    avancer(),
+    avancer(),
+    boucle,
+    ouvrir(),
+  );
   assert.match(code, /while devant_est_buisson\(\):\n    couper\(\)\n    avancer\(\)/);
+  assert.equal(code, solution(11));
+});
+
+test("« répéter jusqu'à C » sans « non » devient while not (C)", () => {
+  const boucle = bloc("controle_jusqu_a", {
+    entrees: { CONDITION: bloc("valeur_comparer", { champs: { OP: "==" }, entrees: { A: variable("h"), B: nombre(0) } }), DO: suite(avancer()) },
+  });
+  assert.equal(programme(boucle), "while not (h == 0):\n    avancer()");
+});
+
+test("« non » seul : not (C) ; sans condition : not (False)", () => {
+  const code = programme(bloc("controle_si", { entrees: { CONDITION: bloc("operateur_non", { entrees: { BOOL: bloc("valeur_devant_buisson") } }) } }));
+  assert.equal(code, "if not (devant_est_buisson()):\n    pass");
 });
 
 test("valeur « hauteur devant » : mesurer_hauteur()", () => {

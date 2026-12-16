@@ -50,6 +50,8 @@ export function valeur(bloc) {
       return "mesurer_hauteur()";
     case "valeur_devant_buisson":
       return "devant_est_buisson()";
+    case "operateur_non":
+      return `not (${entree(bloc, "BOOL", "False")})`;
     case "valeur_plus":
       return `${entree(bloc, "A", "0")} + ${entree(bloc, "B", "0")}`;
     case "valeur_comparer": {
@@ -110,15 +112,16 @@ function instruction(bloc, indent, lignes) {
       corps(bloc, "DO", indent + 1, lignes);
       return;
     }
-    case "controle_repeter_avec": {
-      const v = nomVariable(bloc.getFieldValue("VAR"));
-      lignes.push(p + `for ${v} in range(${nombre(bloc, "DEBUT")}, ${nombre(bloc, "FIN")}):`);
-      corps(bloc, "DO", indent + 1, lignes);
-      return;
-    }
-    case "controle_tant_que": {
-      const cond = entree(bloc, "CONDITION", "False");
-      lignes.push(p + `while ${cond}:`);
+    case "controle_jusqu_a": {
+      // « répéter jusqu'à C » : tant que non C. « répéter jusqu'à non X » s'écrit donc « tant que X ».
+      const cond = bloc.getInputTargetBlock("CONDITION");
+      let tantQue;
+      if (cond && cond.type === "operateur_non") {
+        tantQue = entree(cond, "BOOL", "False");
+      } else {
+        tantQue = `not (${cond ? valeur(cond) : "False"})`;
+      }
+      lignes.push(p + `while ${tantQue}:`);
       corps(bloc, "DO", indent + 1, lignes);
       return;
     }

@@ -143,7 +143,7 @@ node --test tests/js/blocs.test.mjs               # générateur de blocs (et se
 
 Vérifié automatiquement : chaque niveau est résolu par sa solution d'exemple et par ses variantes sur 40 graines ;
 les mauvaises solutions échouent ; les messages d'erreur sont en français ; la boucle infinie est arrêtée ;
-le générateur de blocs produit exactement les solutions des niveaux 1, 2, 4, 5, 6, 8, 9, 10 et 11 (le niveau 11 est vérifié sur sa boucle `while`). Le niveau 7 n'a pas de « sinon si » en blocs (Scratch n'en a pas) : la version imbriquée fait 12 lignes, soit la limite du niveau.
+les tests Blocs vérifient que le générateur produit les solutions attendues. En mode Blocs, on suit Scratch à la lettre, même si le code diffère du Python : pas de boucle `for` (les niveaux 8 et 9 utilisent une variable, « répéter jusqu'à » et « ajouter 1 à »), pas de « sinon si » (le niveau 7 est imbriqué, 12 lignes). Ces niveaux ont une `solution_blocs` et une `max_lignes_blocs` (7 lignes) propres ; le niveau 11 utilise « répéter jusqu'à non (buisson devant ?) ». Les 11 solutions Blocs gagnent sur 30 graines.
 
 **Non vérifié dans l'environnement de développement** (pas d'accès au CDN) : l'exécution réelle de Pyodide et
 de Blockly dans le navigateur. Il faut ouvrir le jeu avec une connexion internet pour le confirmer.

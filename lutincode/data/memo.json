@@ -17,8 +17,8 @@
   },
   {
     "notion": "Boucle avec un compteur",
-    "scratch": "répéter avec i de 0 à 4",
-    "bloc": "répéter avec i de 0 à 4 (exclu)",
+    "scratch": "mettre i à 0, répéter jusqu'à i = 4 (sauter i + 1, avancer, avancer, ajouter 1 à i)",
+    "bloc": "mettre i à 0, répéter jusqu'à i = 4 (sauter i + 1, avancer, avancer, ajouter 1 à i)",
     "couleur_bloc": "#FFAB19",
     "python": "for i in range(0, 4):",
     "niveau": 8
@@ -65,8 +65,8 @@
   },
   {
     "notion": "Boucle tant que",
-    "scratch": "répéter tant que",
-    "bloc": "répéter tant que …",
+    "scratch": "répéter jusqu'à non (buisson devant ?)",
+    "bloc": "répéter jusqu'à non (buisson devant ?)",
     "couleur_bloc": "#FFAB19",
     "python": "while devant_est_buisson():",
     "niveau": 11
@@ -81,8 +81,8 @@
   },
   {
     "notion": "Boucle avec un compteur qui commence à 2",
-    "scratch": "répéter avec i de 2 à 5",
-    "bloc": "répéter avec i de 2 à 5 (exclu)",
+    "scratch": "mettre i à 2, répéter jusqu'à i = 6 (sauter i, avancer, avancer, ajouter 1 à i)",
+    "bloc": "mettre i à 2, répéter jusqu'à i = 6 (sauter i, avancer, avancer, ajouter 1 à i)",
     "couleur_bloc": "#FFAB19",
     "python": "for i in range(2, 6):",
     "niveau": 9
