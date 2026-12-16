@@ -12,8 +12,8 @@ export const HUD = 28;
 /** Bande de terre sous la rangée 9 (dessinée avec le décor, hors grille). */
 export const BANDE_SOL = 12;
 /** Hauteur (en pixels de l'image 960 x 600) de la surface où le lutin marche, par décor. */
-export const LIGNE_MARCHE = { foret_sapins: 530, chemin_glace: 530, atelier: 540, village_neige: 525 };
-export const LIGNE_MARCHE_DEFAUT = 530;
+export const LIGNE_MARCHE = { foret_sapins: 498, chemin_glace: 490, atelier: 482, village_neige: 497 };
+export const LIGNE_MARCHE_DEFAUT = 498;
 export const LARGEUR = 960;
 export const HAUTEUR = 640;
 
@@ -199,10 +199,10 @@ export class Scene {
     this._image(this.sprites.panneau, px, py, CASE, () => this._panneau(px, py));
     const { ctx } = this;
     ctx.fillStyle = "#2b1b0e";
-    ctx.font = "bold 26px system-ui, sans-serif";
+    ctx.font = "bold 20px system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(texte, px + CASE / 2, py + CASE * 0.42);
+    ctx.fillText(texte, px + CASE / 2, py + CASE * 0.37);
     ctx.textAlign = "start";
     ctx.textBaseline = "alphabetic";
   }
