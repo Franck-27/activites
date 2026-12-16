@@ -292,6 +292,10 @@ export async function creerEditeurBlocs(conteneur, { surChangement = () => {} } 
     charger(json) {
       espace.clear();
       Blockly.serialization.workspaces.load(JSON.parse(json), espace);
+      // Un brouillon ancien peut ne pas avoir de chapeau : on en remet un pour que le programme puisse partir.
+      if (!espace.getTopBlocks(false).some((bloc) => bloc.type === EVENEMENT_DEPART)) {
+        Blockly.serialization.blocks.append(structuredClone(PROGRAMME_DEPART.blocks.blocks[0]), espace);
+      }
       surChangement(codeCourant());
     },
     vider() {
