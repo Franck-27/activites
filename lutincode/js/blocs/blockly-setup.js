@@ -1,6 +1,9 @@
 /**
  * Mode Blocs : espace Blockly (fourni dans le dépôt, CDN en secours) et définition des blocs du jeu.
  *
+ * Le rendu et le vocabulaire suivent Scratch : blocs en forme de puzzle, chapeau « quand ▶ est cliqué »,
+ * conditions en hexagone, valeurs rondes, catégories et couleurs de Scratch 3.
+ *
  * Les blocs produisent du Python via js/blocs/generator.js : c'est ce Python
  * qui est exécuté par Pyodide, exactement comme en mode Python.
  */
@@ -13,35 +16,58 @@ const BLOCKLY_VERSION = "11.2.2";
 const BLOCKLY_LOCAL = new URL("../../vendor/blockly/blockly.min.js", import.meta.url).href;
 const BLOCKLY_CDN = `https://cdn.jsdelivr.net/npm/blockly@${BLOCKLY_VERSION}/blockly.min.js`;
 
+// Couleurs des catégories Scratch 3 (français).
 const COULEUR = {
-  lutin: "#2a9d8f",
-  controle: "#f4a261",
-  variable: "#7b61ff",
-  valeur: "#e76f51",
-  affichage: "#4cc9f0",
+  evenements: "#FFBF00",
+  mouvement: "#4C97FF",
+  apparence: "#9966FF",
+  controle: "#FFAB19",
+  capteurs: "#5CB1D6",
+  operateurs: "#59C059",
+  variables: "#FF8C1A",
 };
 
+const EVENEMENT_DEPART = "evenement_quand_clique";
+
 const DEFINITIONS = [
-  // --- Actions du lutin ---
-  { type: "lutin_avancer", message0: "avancer", previousStatement: null, nextStatement: null, colour: COULEUR.lutin, tooltip: "Avance d'une case vers la droite." },
-  { type: "lutin_reculer", message0: "reculer", previousStatement: null, nextStatement: null, colour: COULEUR.lutin, tooltip: "Recule d'une case vers la gauche." },
+  // --- Événements : le chapeau qui lance le programme ---
+  {
+    type: EVENEMENT_DEPART,
+    message0: "quand ▶ est cliqué",
+    hat: "cap",
+    nextStatement: null,
+    colour: COULEUR.evenements,
+    tooltip: "Le programme commence ici. Seuls les blocs attachés à ce chapeau sont exécutés.",
+  },
+
+  // --- Mouvement : les actions du lutin ---
+  { type: "lutin_avancer", message0: "avancer", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Avance d'une case vers la droite." },
+  { type: "lutin_reculer", message0: "reculer", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Recule d'une case vers la gauche." },
   {
     type: "lutin_sauter",
     message0: "sauter de %1 cases",
     args0: [{ type: "input_value", name: "HAUTEUR", check: null }],
-    previousStatement: null, nextStatement: null, colour: COULEUR.lutin,
+    previousStatement: null, nextStatement: null, colour: COULEUR.mouvement,
     tooltip: "Saut vertical. Sans nombre, le lutin saute d'une case.",
   },
   {
     type: "lutin_descendre",
     message0: "descendre de %1 cases",
     args0: [{ type: "input_value", name: "HAUTEUR", check: null }],
-    previousStatement: null, nextStatement: null, colour: COULEUR.lutin,
+    previousStatement: null, nextStatement: null, colour: COULEUR.mouvement,
     tooltip: "Descend verticalement. Sans nombre, une case.",
   },
-  { type: "lutin_couper", message0: "couper le buisson", previousStatement: null, nextStatement: null, colour: COULEUR.lutin, tooltip: "Coupe le buisson juste devant." },
-  { type: "lutin_ouvrir", message0: "ouvrir le coffre", previousStatement: null, nextStatement: null, colour: COULEUR.lutin, tooltip: "Ouvre le coffre à côté du lutin." },
-  { type: "lutin_attendre", message0: "attendre", previousStatement: null, nextStatement: null, colour: COULEUR.lutin, tooltip: "Une pause d'une image." },
+  { type: "lutin_couper", message0: "couper le buisson", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Coupe le buisson juste devant." },
+  { type: "lutin_ouvrir", message0: "ouvrir le coffre", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Ouvre le coffre à côté du lutin." },
+
+  // --- Apparence : dire un message ---
+  {
+    type: "lutin_afficher",
+    message0: "dire %1",
+    args0: [{ type: "input_value", name: "MESSAGE", check: null }],
+    previousStatement: null, nextStatement: null, colour: COULEUR.apparence,
+    tooltip: "Écrit le message dans la console.",
+  },
 
   // --- Contrôle ---
   {
@@ -68,19 +94,19 @@ const DEFINITIONS = [
   },
   {
     type: "controle_tant_que",
-    message0: "tant que %1 %2",
+    message0: "répéter tant que %1 %2",
     args0: [
-      { type: "input_value", name: "CONDITION", check: null },
+      { type: "input_value", name: "CONDITION", check: "Boolean" },
       { type: "input_statement", name: "DO" },
     ],
     previousStatement: null, nextStatement: null, colour: COULEUR.controle,
-    tooltip: "Répète tant que la condition est vraie.",
+    tooltip: "Répète les blocs à l'intérieur tant que la condition est vraie.",
   },
   {
     type: "controle_si",
     message0: "si %1 alors %2",
     args0: [
-      { type: "input_value", name: "CONDITION", check: null },
+      { type: "input_value", name: "CONDITION", check: "Boolean" },
       { type: "input_statement", name: "DO" },
     ],
     previousStatement: null, nextStatement: null, colour: COULEUR.controle,
@@ -90,92 +116,113 @@ const DEFINITIONS = [
     type: "controle_si_sinon",
     message0: "si %1 alors %2 sinon %3",
     args0: [
-      { type: "input_value", name: "CONDITION", check: null },
+      { type: "input_value", name: "CONDITION", check: "Boolean" },
       { type: "input_statement", name: "DO" },
       { type: "input_statement", name: "ELSE" },
     ],
     previousStatement: null, nextStatement: null, colour: COULEUR.controle,
     tooltip: "Choisit entre deux séries de blocs.",
   },
+  { type: "lutin_attendre", message0: "attendre un tour", previousStatement: null, nextStatement: null, colour: COULEUR.controle, tooltip: "Reste sur place pendant un tour." },
 
   // --- Variables ---
   {
     type: "variable_mettre",
+    inputsInline: true,
     message0: "mettre %1 à %2",
     args0: [
       { type: "field_input", name: "VAR", text: "n" },
       { type: "input_value", name: "VALEUR", check: null },
     ],
-    previousStatement: null, nextStatement: null, colour: COULEUR.variable,
+    previousStatement: null, nextStatement: null, colour: COULEUR.variables,
     tooltip: "Range une valeur dans une variable.",
   },
-  { type: "valeur_variable", message0: "%1", args0: [{ type: "field_input", name: "VAR", text: "n" }], output: null, colour: COULEUR.variable, tooltip: "Lit le contenu d'une variable." },
-  { type: "valeur_lire_carte", message0: "lire la pancarte", output: null, colour: COULEUR.variable, tooltip: "Renvoie la hauteur n de la pile de blocs." },
-  { type: "valeur_lire_panneau", message0: "lire le panneau", output: null, colour: COULEUR.variable, tooltip: "Renvoie \"haut\" ou \"bas\"." },
+  {
+    type: "variable_ajouter",
+    inputsInline: true,
+    message0: "ajouter %1 à %2",
+    args0: [
+      { type: "input_value", name: "VALEUR", check: null },
+      { type: "field_input", name: "VAR", text: "n" },
+    ],
+    previousStatement: null, nextStatement: null, colour: COULEUR.variables,
+    tooltip: "Ajoute une valeur au contenu de la variable.",
+  },
+  { type: "valeur_variable", message0: "%1", args0: [{ type: "field_input", name: "VAR", text: "n" }], output: null, colour: COULEUR.variables, tooltip: "Lit le contenu d'une variable." },
 
-  // --- Valeurs et conditions ---
-  { type: "valeur_nombre", message0: "%1", args0: [{ type: "field_number", name: "N", value: 1, precision: 1 }], output: null, colour: COULEUR.valeur, tooltip: "Un nombre." },
-  { type: "valeur_texte", message0: "\"%1\"", args0: [{ type: "field_input", name: "T", text: "haut" }], output: null, colour: COULEUR.valeur, tooltip: "Un texte." },
+  // --- Capteurs ---
+  { type: "valeur_devant_buisson", message0: "buisson devant ?", output: "Boolean", colour: COULEUR.capteurs, tooltip: "Vrai si un buisson bloque le passage." },
+  { type: "valeur_mesurer_hauteur", message0: "hauteur devant", output: null, colour: COULEUR.capteurs, tooltip: "0 si la case devant est libre, 1 pour un bloc, 2 pour deux blocs empilés." },
+  { type: "valeur_lire_carte", message0: "lire la pancarte", output: null, colour: COULEUR.capteurs, tooltip: "Renvoie la hauteur n de la pile de blocs." },
+  { type: "valeur_lire_panneau", message0: "lire le panneau", output: null, colour: COULEUR.capteurs, tooltip: "Renvoie \"haut\" ou \"bas\"." },
+
+  // --- Opérateurs ---
+  { type: "valeur_nombre", message0: "%1", args0: [{ type: "field_number", name: "N", value: 1, precision: 1 }], output: null, colour: COULEUR.operateurs, tooltip: "Un nombre." },
   {
     type: "valeur_plus",
+    inputsInline: true,
     message0: "%1 + %2",
     args0: [
       { type: "input_value", name: "A", check: null },
       { type: "input_value", name: "B", check: null },
     ],
-    output: null, colour: COULEUR.valeur, tooltip: "Addition.",
+    output: null, colour: COULEUR.operateurs, tooltip: "Addition.",
   },
   {
     type: "valeur_comparer",
+    inputsInline: true,
     message0: "%1 %2 %3",
     args0: [
       { type: "input_value", name: "A", check: null },
       {
         type: "field_dropdown",
         name: "OP",
-        options: [["=", "=="], ["≠", "!="], ["<", "<"], ["≤", "<="], [">", ">"], ["≥", ">="]],
+        options: [["=", "=="], ["<", "<"], [">", ">"]],
       },
       { type: "input_value", name: "B", check: null },
     ],
-    output: null, colour: COULEUR.valeur, tooltip: "Compare deux valeurs.",
+    output: "Boolean", colour: COULEUR.operateurs, tooltip: "Compare deux valeurs.",
   },
-  { type: "valeur_devant_buisson", message0: "buisson devant ?", output: null, colour: COULEUR.valeur, tooltip: "Vrai si un buisson bloque le passage." },
-  { type: "valeur_mesurer_hauteur", message0: "hauteur devant", output: null, colour: COULEUR.variable, tooltip: "0 si la case devant est libre, 1 pour un bloc, 2 pour deux blocs empilés." },
-
-  // --- Affichage ---
-  {
-    type: "lutin_afficher",
-    message0: "afficher %1",
-    args0: [{ type: "input_value", name: "MESSAGE", check: null }],
-    previousStatement: null, nextStatement: null, colour: COULEUR.affichage,
-    tooltip: "Écrit un message dans la console.",
-  },
+  { type: "valeur_texte", message0: "\"%1\"", args0: [{ type: "field_input", name: "T", text: "bonjour" }], output: null, colour: COULEUR.apparence, tooltip: "Un texte." },
 ];
 
 const BOITE_A_OUTILS = {
   kind: "categoryToolbox",
   contents: [
     {
-      kind: "category", name: "Lutin", colour: COULEUR.lutin,
-      contents: ["lutin_avancer", "lutin_reculer", "lutin_sauter", "lutin_descendre", "lutin_couper", "lutin_ouvrir", "lutin_attendre"].map((type) => ({ kind: "block", type })),
+      kind: "category", name: "Événements", colour: COULEUR.evenements,
+      contents: [{ kind: "block", type: EVENEMENT_DEPART }],
     },
     {
-      kind: "category", name: "Répéter et si", colour: COULEUR.controle,
-      contents: ["controle_repeter", "controle_repeter_avec", "controle_tant_que", "controle_si", "controle_si_sinon"].map((type) => ({ kind: "block", type })),
+      kind: "category", name: "Mouvement", colour: COULEUR.mouvement,
+      contents: ["lutin_avancer", "lutin_reculer", "lutin_sauter", "lutin_descendre", "lutin_couper", "lutin_ouvrir"].map((type) => ({ kind: "block", type })),
     },
     {
-      kind: "category", name: "Variables", colour: COULEUR.variable,
-      contents: ["variable_mettre", "valeur_variable", "valeur_lire_carte", "valeur_lire_panneau", "valeur_mesurer_hauteur"].map((type) => ({ kind: "block", type })),
+      kind: "category", name: "Apparence", colour: COULEUR.apparence,
+      contents: ["lutin_afficher", "valeur_texte"].map((type) => ({ kind: "block", type })),
     },
     {
-      kind: "category", name: "Valeurs", colour: COULEUR.valeur,
-      contents: ["valeur_nombre", "valeur_texte", "valeur_plus", "valeur_comparer", "valeur_devant_buisson"].map((type) => ({ kind: "block", type })),
+      kind: "category", name: "Contrôle", colour: COULEUR.controle,
+      contents: ["controle_repeter", "controle_repeter_avec", "controle_tant_que", "controle_si", "controle_si_sinon", "lutin_attendre"].map((type) => ({ kind: "block", type })),
     },
     {
-      kind: "category", name: "Afficher", colour: COULEUR.affichage,
-      contents: [{ kind: "block", type: "lutin_afficher" }],
+      kind: "category", name: "Capteurs", colour: COULEUR.capteurs,
+      contents: ["valeur_devant_buisson", "valeur_mesurer_hauteur", "valeur_lire_carte", "valeur_lire_panneau"].map((type) => ({ kind: "block", type })),
+    },
+    {
+      kind: "category", name: "Opérateurs", colour: COULEUR.operateurs,
+      contents: ["valeur_nombre", "valeur_plus", "valeur_comparer"].map((type) => ({ kind: "block", type })),
+    },
+    {
+      kind: "category", name: "Variables", colour: COULEUR.variables,
+      contents: ["variable_mettre", "variable_ajouter", "valeur_variable"].map((type) => ({ kind: "block", type })),
     },
   ],
+};
+
+// Programme de départ : un seul chapeau, prêt à recevoir des blocs (comme un nouveau projet Scratch).
+const PROGRAMME_DEPART = {
+  blocks: { languageVersion: 0, blocks: [{ type: EVENEMENT_DEPART, x: 40, y: 40 }] },
 };
 
 let blocklyPromesse = null;
@@ -227,6 +274,7 @@ export async function creerEditeurBlocs(conteneur, { surChangement = () => {} } 
   const espace = Blockly.inject(conteneur, {
     // Images et sons de Blockly (zoom, corbeille) : pris dans le dépôt, pas sur un site externe.
     media: new URL("../../vendor/blockly/media/", import.meta.url).href,
+    renderer: "zelos",
     toolbox: BOITE_A_OUTILS,
     trashcan: true,
     grid: { spacing: 20, length: 3, snap: true },
@@ -252,7 +300,8 @@ export async function creerEditeurBlocs(conteneur, { surChangement = () => {} } 
     },
     vider() {
       espace.clear();
-      surChangement("");
+      Blockly.serialization.workspaces.load(structuredClone(PROGRAMME_DEPART), espace);
+      surChangement(codeCourant());
     },
     redimensionner() {
       Blockly.svgResize(espace);

@@ -141,6 +141,11 @@ function instruction(bloc, indent, lignes) {
       lignes.push(p + `${v} = ${entree(bloc, "VALEUR", "0")}`);
       return;
     }
+    case "variable_ajouter": {
+      const v = nomVariable(bloc.getFieldValue("VAR"));
+      lignes.push(p + `${v} = ${v} + ${entree(bloc, "VALEUR", "0")}`);
+      return;
+    }
     default:
       throw new Error(`Bloc inconnu dans le générateur : ${bloc.type}`);
   }
@@ -152,14 +157,20 @@ function pile(premier, indent, lignes) {
   }
 }
 
+/** Bloc de départ, comme « quand le drapeau est cliqué » dans Scratch. */
+export const EVENEMENT_DEPART = "evenement_quand_clique";
+
 /**
- * Transforme les blocs « racine » (dans l'ordre de l'espace de travail)
- * en un programme Python. Renvoie une chaîne ("" si l'espace est vide).
+ * Transforme les blocs « racine » en un programme Python.
+ * Comme dans Scratch, seuls les blocs attachés à un chapeau « quand ▶ est cliqué » sont exécutés ;
+ * les blocs détachés sont ignorés. Renvoie "" s'il n'y a aucun chapeau.
  */
 export function blocsVersPython(blocsRacine) {
   const lignes = [];
-  for (const premier of blocsRacine) {
-    pile(premier, 0, lignes);
+  for (const racine of blocsRacine) {
+    if (racine.type === EVENEMENT_DEPART) {
+      pile(racine.getNextBlock(), 0, lignes);
+    }
   }
   return lignes.join("\n");
 }

@@ -3,7 +3,7 @@
     "notion": "Boucle qui répète un nombre de fois",
     "scratch": "répéter 3 fois",
     "bloc": "répéter 3 fois",
-    "couleur_bloc": "#f4a261",
+    "couleur_bloc": "#FFAB19",
     "python": "for _ in range(3):",
     "niveau": 1
   },
@@ -13,13 +13,13 @@
     "scratch": "un bloc avec une valeur dedans (« sauter de 2 cases »)",
     "python": "sauter(2)",
     "bloc": "sauter de … cases",
-    "couleur_bloc": "#2a9d8f"
+    "couleur_bloc": "#4C97FF"
   },
   {
     "notion": "Boucle avec un compteur",
     "scratch": "répéter avec i de 0 à 4",
     "bloc": "répéter avec i de 0 à 4 (exclu)",
-    "couleur_bloc": "#f4a261",
+    "couleur_bloc": "#FFAB19",
     "python": "for i in range(0, 4):",
     "niveau": 8
   },
@@ -27,15 +27,15 @@
     "notion": "Variable",
     "scratch": "mettre n à lire la pancarte",
     "bloc": "mettre n à lire la pancarte",
-    "couleur_bloc": "#7b61ff",
+    "couleur_bloc": "#FF8C1A",
     "python": "n = lire_pancarte()",
     "niveau": 4
   },
   {
     "notion": "Variable modifiée dans la boucle",
     "scratch": "ajouter 1 à h",
-    "bloc": "mettre h à h + 1",
-    "couleur_bloc": "#7b61ff",
+    "bloc": "ajouter 1 à h",
+    "couleur_bloc": "#FF8C1A",
     "python": "h = h + 1",
     "niveau": 5
   },
@@ -43,15 +43,15 @@
     "notion": "Condition",
     "scratch": "si … alors … sinon",
     "bloc": "si … alors … sinon …",
-    "couleur_bloc": "#f4a261",
+    "couleur_bloc": "#FFAB19",
     "python": "if … :  /  else:",
     "niveau": 6
   },
   {
     "notion": "Condition à trois cas",
-    "scratch": "si … / sinon si … / sinon",
+    "scratch": "si … alors … sinon, avec un second « si … alors … sinon » dans le « sinon »",
     "bloc": "si … alors … sinon (si … alors … sinon …)",
-    "couleur_bloc": "#f4a261",
+    "couleur_bloc": "#FFAB19",
     "python": "if h == 0: … elif h == 1: … else: …",
     "niveau": 7
   },
@@ -59,23 +59,23 @@
     "notion": "Boucle sans compteur",
     "scratch": "répéter 3 fois (couper, avancer)",
     "bloc": "répéter 3 fois (couper le buisson, avancer)",
-    "couleur_bloc": "#f4a261",
+    "couleur_bloc": "#FFAB19",
     "python": "for _ in range(3):",
     "niveau": 10
   },
   {
     "notion": "Boucle tant que",
     "scratch": "répéter tant que",
-    "bloc": "tant que …",
-    "couleur_bloc": "#f4a261",
+    "bloc": "répéter tant que …",
+    "couleur_bloc": "#FFAB19",
     "python": "while devant_est_buisson():",
     "niveau": 11
   },
   {
     "notion": "Afficher un message",
     "scratch": "dire …",
-    "bloc": "afficher …",
-    "couleur_bloc": "#4cc9f0",
+    "bloc": "dire …",
+    "couleur_bloc": "#9966FF",
     "python": "print(\"bonjour\")",
     "niveau": 2
   },
@@ -83,7 +83,7 @@
     "notion": "Boucle avec un compteur qui commence à 2",
     "scratch": "répéter avec i de 2 à 5",
     "bloc": "répéter avec i de 2 à 5 (exclu)",
-    "couleur_bloc": "#f4a261",
+    "couleur_bloc": "#FFAB19",
     "python": "for i in range(2, 6):",
     "niveau": 9
   }

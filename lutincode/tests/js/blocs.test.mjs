@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { blocsVersPython, nomVariable } from "../../js/blocs/generator.js";
+import { blocsVersPython, nomVariable, nombreDeLignes } from "../../js/blocs/generator.js";
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const niveau = (n) => JSON.parse(readFileSync(path.join(racine, "levels", `level${n}.json`), "utf8"));
@@ -26,15 +26,19 @@ function suite(...blocs) {
   });
   return copies[0];
 }
+// Chapeau « quand ▶ est cliqué » posé sur une suite de blocs : le programme est exécuté à partir de lui.
+const chapeau = (pile) => bloc("evenement_quand_clique", { suivant: pile });
+// Programme complet : une suite de blocs sous un chapeau.
+const programme = (...blocs) => blocsVersPython([chapeau(suite(...blocs))]);
+
 const avancer = () => bloc("lutin_avancer");
 const sauter = (h) => bloc("lutin_sauter", h === undefined ? {} : { entrees: { HAUTEUR: h } });
 const ouvrir = () => bloc("lutin_ouvrir");
 const nombre = (n) => bloc("valeur_nombre", { champs: { N: n } });
+const variable = (nom) => bloc("valeur_variable", { champs: { VAR: nom } });
 
-// Équivalence : le Python généré à partir des blocs doit être celui des solutions de niveau.
-function lignesSolution(n) {
-  return niveau(n).solution_exemple;
-}
+// Le Python généré à partir des blocs doit être celui de la solution de niveau.
+const solution = (n) => niveau(n).solution_exemple;
 
 test("nomVariable garde un identifiant valide, sinon n", () => {
   assert.equal(nomVariable("hauteur"), "hauteur");
@@ -43,29 +47,68 @@ test("nomVariable garde un identifiant valide, sinon n", () => {
   assert.equal(nomVariable(""), "n");
 });
 
+test("sans chapeau « quand ▶ est cliqué », rien n'est exécuté", () => {
+  assert.equal(blocsVersPython([suite(avancer(), ouvrir())]), "");
+  assert.equal(blocsVersPython([]), "");
+});
+
+test("un bloc posé sous le chapeau est exécuté, dans l'ordre", () => {
+  assert.equal(programme(avancer(), ouvrir()), "avancer()\nouvrir()");
+});
+
+test("niveau 1 : répéter 12 fois avancer, puis ouvrir", () => {
+  const boucle = bloc("controle_repeter", { champs: { N: 12 }, entrees: { DO: suite(avancer()) } });
+  assert.equal(programme(boucle, ouvrir()), solution(1));
+});
+
 test("niveau 2 : répéter 3 fois (sauter, avancer, avancer) puis ouvrir", () => {
   const boucle = bloc("controle_repeter", {
     champs: { N: 3 },
     entrees: { DO: suite(sauter(), avancer(), avancer()) },
   });
-  const code = blocsVersPython([suite(boucle, ouvrir())]);
-  assert.equal(code, lignesSolution(2));
+  assert.equal(programme(boucle, ouvrir()), solution(2));
 });
 
 test("niveau 4 : variable n = lire_pancarte(), puis sauter(n)", () => {
+  const code = programme(
+    bloc("variable_mettre", { champs: { VAR: "n" }, entrees: { VALEUR: bloc("valeur_lire_carte") } }),
+    avancer(),
+    avancer(),
+    sauter(variable("n")),
+    avancer(),
+    avancer(),
+    avancer(),
+    ouvrir(),
+  );
+  assert.equal(code, solution(4));
+});
+
+test("niveau 5 : avancer, h = 1, pour 3 fois (sauter h, avancer, avancer, ajouter 1 à h), ouvrir", () => {
+  const boucle = bloc("controle_repeter", {
+    champs: { N: 3 },
+    entrees: {
+      DO: suite(
+        sauter(variable("h")),
+        avancer(),
+        avancer(),
+        bloc("variable_ajouter", { champs: { VAR: "h" }, entrees: { VALEUR: nombre(1) } }),
+      ),
+    },
+  });
+  const code = programme(
+    avancer(),
+    bloc("variable_mettre", { champs: { VAR: "h" }, entrees: { VALEUR: nombre(1) } }),
+    boucle,
+    ouvrir(),
+  );
+  assert.equal(code, solution(5));
+});
+
+test("« ajouter 1 à h » donne h = h + 1", () => {
   const code = blocsVersPython([
-    suite(
-      bloc("variable_mettre", { champs: { VAR: "n" }, entrees: { VALEUR: bloc("valeur_lire_carte") } }),
-      avancer(),
-      avancer(),
-      sauter(bloc("valeur_variable", { champs: { VAR: "n" } })),
-      avancer(),
-      avancer(),
-      avancer(),
-      ouvrir(),
-    ),
+    chapeau(bloc("variable_ajouter", { champs: { VAR: "h" }, entrees: { VALEUR: nombre(1) } })),
   ]);
-  assert.equal(code, lignesSolution(4));
+  assert.equal(code, "h = h + 1");
 });
 
 test("niveau 6 : pour 4 fois avancer, h = hauteur devant, si h == 2 sauter(2) sinon sauter(4)", () => {
@@ -76,10 +119,7 @@ test("niveau 6 : pour 4 fois avancer, h = hauteur devant, si h == 2 sauter(2) si
   });
   const cond = bloc("valeur_comparer", {
     champs: { OP: "==" },
-    entrees: {
-      A: bloc("valeur_variable", { champs: { VAR: "h" } }),
-      B: nombre(2),
-    },
+    entrees: { A: variable("h"), B: nombre(2) },
   });
   const si = bloc("controle_si_sinon", {
     entrees: {
@@ -88,8 +128,59 @@ test("niveau 6 : pour 4 fois avancer, h = hauteur devant, si h == 2 sauter(2) si
       ELSE: suite(sauter(nombre(4))),
     },
   });
-  const code = blocsVersPython([suite(boucle, mesure, si, avancer(), avancer(), avancer(), ouvrir())]);
-  assert.equal(code, lignesSolution(6));
+  assert.equal(programme(boucle, mesure, si, avancer(), avancer(), avancer(), ouvrir()), solution(6));
+});
+
+test("niveau 7 en blocs : pas de « sinon si », on imbrique « si … sinon » (12 lignes, limite 12)", () => {
+  const h = () => variable("h");
+  const dedans = (condition, alors, sinon) =>
+    bloc("controle_si_sinon", { entrees: { CONDITION: condition, DO: suite(...alors), ELSE: suite(...sinon) } });
+  const egal = (valeur) => bloc("valeur_comparer", { champs: { OP: "==" }, entrees: { A: h(), B: nombre(valeur) } });
+  const boucle = bloc("controle_repeter", {
+    champs: { N: 9 },
+    entrees: {
+      DO: suite(
+        bloc("variable_mettre", { champs: { VAR: "h" }, entrees: { VALEUR: bloc("valeur_mesurer_hauteur") } }),
+        dedans(egal(0), [avancer()], [dedans(egal(1), [sauter(), avancer()], [sauter(nombre(2)), avancer()])]),
+      ),
+    },
+  });
+  const code = programme(boucle, ouvrir());
+  assert.equal(
+    code,
+    [
+      "for _ in range(9):",
+      "    h = mesurer_hauteur()",
+      "    if h == 0:",
+      "        avancer()",
+      "    else:",
+      "        if h == 1:",
+      "            sauter()",
+      "            avancer()",
+      "        else:",
+      "            sauter(2)",
+      "            avancer()",
+      "ouvrir()",
+    ].join("\n"),
+  );
+  assert.ok(nombreDeLignes(code) <= niveau(7).max_lignes);
+});
+
+test("niveau 8 : boucle avec compteur de 0 à 3, sauter(i + 1), avancer, avancer, puis ouvrir", () => {
+  const plusUn = bloc("valeur_plus", { entrees: { A: variable("i"), B: nombre(1) } });
+  const boucle = bloc("controle_repeter_avec", {
+    champs: { VAR: "i", DEBUT: 0, FIN: 4 },
+    entrees: { DO: suite(sauter(plusUn), avancer(), avancer()) },
+  });
+  assert.equal(programme(boucle, ouvrir()), solution(8));
+});
+
+test("niveau 9 : boucle avec compteur de 2 à 5, sauter(i), avancer, avancer, puis ouvrir", () => {
+  const boucle = bloc("controle_repeter_avec", {
+    champs: { VAR: "i", DEBUT: 2, FIN: 6 },
+    entrees: { DO: suite(sauter(variable("i")), avancer(), avancer()) },
+  });
+  assert.equal(programme(boucle, ouvrir()), solution(9));
 });
 
 test("niveau 10 : pour 3 fois couper, avancer ; ouvrir", () => {
@@ -97,70 +188,36 @@ test("niveau 10 : pour 3 fois couper, avancer ; ouvrir", () => {
     champs: { N: 3 },
     entrees: { DO: suite(bloc("lutin_couper"), avancer()) },
   });
-  const code = blocsVersPython([suite(boucle, ouvrir())]);
-  assert.equal(code, lignesSolution(10));
+  assert.equal(programme(boucle, ouvrir()), solution(10));
 });
 
-test("niveau 11 : tant que devant_est_buisson() : couper, avancer", () => {
+test("niveau 11 : répéter tant que buisson devant : couper, avancer", () => {
   const boucle = bloc("controle_tant_que", {
     entrees: {
       CONDITION: bloc("valeur_devant_buisson"),
       DO: suite(bloc("lutin_couper"), avancer()),
     },
   });
-  const code = blocsVersPython([bloc("lutin_avancer"), boucle, bloc("lutin_ouvrir")]);
+  const code = programme(avancer(), boucle, ouvrir());
   assert.match(code, /while devant_est_buisson\(\):\n    couper\(\)\n    avancer\(\)/);
 });
 
 test("valeur « hauteur devant » : mesurer_hauteur()", () => {
-  const code = blocsVersPython([bloc("variable_mettre", { champs: { VAR: "h" }, entrees: { VALEUR: bloc("valeur_mesurer_hauteur") } })]);
+  const code = programme(bloc("variable_mettre", { champs: { VAR: "h" }, entrees: { VALEUR: bloc("valeur_mesurer_hauteur") } }));
   assert.equal(code, "h = mesurer_hauteur()");
 });
 
-test("corps vide : pass, et entrée manquante : valeur par défaut", () => {
-  const code = blocsVersPython([
-    bloc("controle_repeter", { champs: { N: 2 } }),
-    bloc("lutin_sauter"),
-  ]);
-  assert.equal(code, "for _ in range(2):\n    pass\nsauter()");
+test("« dire » écrit un message avec print", () => {
+  const code = programme(bloc("lutin_afficher", { entrees: { MESSAGE: bloc("valeur_texte", { champs: { T: "bonjour" } }) } }));
+  assert.equal(code, 'print("bonjour")');
 });
 
-test("espace de travail vide : programme vide", () => {
-  assert.equal(blocsVersPython([]), "");
+test("corps vide : pass, et entrée manquante : valeur par défaut", () => {
+  const code = programme(bloc("controle_repeter", { champs: { N: 2 } }), bloc("lutin_sauter"));
+  assert.equal(code, "for _ in range(2):\n    pass\nsauter()");
 });
 
 test("opérateur de comparaison refusé s'il n'est pas dans la liste", () => {
   const cond = bloc("valeur_comparer", { champs: { OP: "; drop" }, entrees: {} });
-  assert.throws(() => blocsVersPython([bloc("controle_si", { entrees: { CONDITION: cond } })]));
-});
-
-test("boucle avec compteur : for i in range(a, b) et sauter(i + 1)", () => {
-  const plusUn = bloc("valeur_plus", {
-    entrees: { A: bloc("valeur_variable", { champs: { VAR: "i" } }), B: nombre(1) },
-  });
-  const boucle = bloc("controle_repeter_avec", {
-    champs: { VAR: "i", DEBUT: 0, FIN: 4 },
-    entrees: { DO: suite(sauter(plusUn), avancer(), avancer()) },
-  });
-  const code = blocsVersPython([suite(boucle, ouvrir())]);
-  assert.equal(code, lignesSolution(8));
-});
-
-test("niveau 5 : avancer, h = 1, pour 3 fois (sauter h, avancer, avancer, h = h + 1), ouvrir", () => {
-  const h = () => bloc("valeur_variable", { champs: { VAR: "h" } });
-  const boucle = bloc("controle_repeter", {
-    champs: { N: 3 },
-    entrees: {
-      DO: suite(
-        sauter(h()),
-        avancer(),
-        avancer(),
-        bloc("variable_mettre", { champs: { VAR: "h" }, entrees: { VALEUR: bloc("valeur_plus", { entrees: { A: h(), B: nombre(1) } }) } }),
-      ),
-    },
-  });
-  const code = blocsVersPython([
-    suite(avancer(), bloc("variable_mettre", { champs: { VAR: "h" }, entrees: { VALEUR: nombre(1) } }), boucle, ouvrir()),
-  ]);
-  assert.equal(code, lignesSolution(5));
+  assert.throws(() => programme(bloc("controle_si", { entrees: { CONDITION: cond } })));
 });

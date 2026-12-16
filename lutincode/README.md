@@ -4,7 +4,7 @@ Un jeu sérieux de plateforme pour apprendre à programmer, dans un village de N
 Le joueur guide un lutin case par case et écrit son programme :
 
 - **Mode Python** (`?mode=python`, 2nde / 1re) : on écrit du Python dans un éditeur.
-- **Mode Blocs** (`?mode=blocs`, 3e) : on assemble des blocs inspirés de Scratch ; le Python généré est visible.
+- **Mode Blocs** (`?mode=blocs`, 3e) : on assemble des blocs à la manière de Scratch (formes, couleurs et vocabulaire). Comme dans Scratch, le programme part du chapeau « quand ▶ est cliqué » ; les blocs détachés ne sont pas exécutés. Le Python généré est visible.
 
 Les deux modes partagent **le même moteur, les mêmes niveaux et le même rendu**. Seule la façon d'écrire le programme change.
 
@@ -143,7 +143,7 @@ node --test tests/js/blocs.test.mjs               # générateur de blocs (et se
 
 Vérifié automatiquement : chaque niveau est résolu par sa solution d'exemple et par ses variantes sur 40 graines ;
 les mauvaises solutions échouent ; les messages d'erreur sont en français ; la boucle infinie est arrêtée ;
-le générateur de blocs produit exactement les solutions des niveaux 2, 4, 5, 6, 8, 10 et 11 (le niveau 11 est vérifié sur sa boucle `while`).
+le générateur de blocs produit exactement les solutions des niveaux 1, 2, 4, 5, 6, 8, 9, 10 et 11 (le niveau 11 est vérifié sur sa boucle `while`). Le niveau 7 n'a pas de « sinon si » en blocs (Scratch n'en a pas) : la version imbriquée fait 12 lignes, soit la limite du niveau.
 
 **Non vérifié dans l'environnement de développement** (pas d'accès au CDN) : l'exécution réelle de Pyodide et
 de Blockly dans le navigateur. Il faut ouvrir le jeu avec une connexion internet pour le confirmer.
