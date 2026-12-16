@@ -32,7 +32,7 @@ const TUILES = {
   M: "sprites/obstacles/glace_mur_01.png",
   "|": "sprites/obstacles/glace_mur_01.png",
   B: "sprites/obstacles/buche_01.png",
-  D: "sprites/obstacles/guirlande_01.png",
+  D: "sprites/obstacles/ruban_01.png",
   N: "sprites/obstacles/bloc_neige_01.png",
   X: "sprites/obstacles/caisse_bois_01.png",
   C: "sprites/obstacles/carte_01.png",
@@ -60,6 +60,7 @@ export async function chargerSprites() {
   for (const [cle, chemin] of Object.entries(TUILES)) chemins[`tuile_${cle}`] = `${RACINE_ASSETS}/${chemin}`;
   chemins.coffre_ferme = `${RACINE_ASSETS}/sprites/coffre/coffre_ferme.png`;
   chemins.coffre_ouvert = `${RACINE_ASSETS}/sprites/coffre/coffre_ouvert.png`;
+  chemins.ruban_haut = `${RACINE_ASSETS}/sprites/obstacles/ruban_haut_01.png`;
   chemins.panneau = `${RACINE_ASSETS}/sprites/obstacles/panneau_01.png`; // à créer (voir docs/brief-assets.md)
   chemins.sol_atelier = `${RACINE_ASSETS}/sprites/obstacles/sol_atelier_01.png`; // à créer (voir docs/brief-assets.md)
   for (const skin of ["m", "f"]) {
@@ -185,7 +186,10 @@ export class Scene {
       return;
     }
     if (c === "D") {
-      this._ruban(px, py, this.grille[y - 1]?.[x] !== "D");
+      // Le sommet de la colonne de rubans porte le nœud papillon.
+      const sommet = this.grille[y - 1]?.[x] !== "D";
+      const img = sommet ? this.sprites.ruban_haut : this.sprites.tuile_D;
+      this._image(img, px, py, CASE, () => this._rectangle(px, py, c));
       return;
     }
     const cle = TUILES[c] ? `tuile_${c}` : null;
@@ -205,39 +209,6 @@ export class Scene {
     ctx.fillText(texte, px + CASE / 2, py + CASE * 0.37);
     ctx.textAlign = "start";
     ctx.textBaseline = "alphabetic";
-  }
-
-  /** Ruban de Noël (deux cases de haut) : ruban rouge bordé d'or, nœud papillon au sommet. */
-  _ruban(px, py, auSommet) {
-    const { ctx } = this;
-    const cx = px + CASE / 2;
-    const largeur = 14;
-    // Ruban rouge, reflet clair à gauche, liserés dorés en haut et en bas.
-    ctx.fillStyle = "#b5162b";
-    ctx.fillRect(cx - largeur / 2, py, largeur, CASE);
-    ctx.fillStyle = "#e63946";
-    ctx.fillRect(cx - largeur / 2, py, 4, CASE);
-    ctx.fillStyle = "#f4c95d";
-    ctx.fillRect(cx - largeur / 2, py + 2, largeur, 2);
-    ctx.fillRect(cx - largeur / 2, py + CASE - 4, largeur, 2);
-    if (auSommet) {
-      // Nœud papillon au sommet de la colonne.
-      ctx.fillStyle = "#e63946";
-      ctx.beginPath();
-      ctx.moveTo(cx, py + 16);
-      ctx.lineTo(cx - 17, py + 5);
-      ctx.lineTo(cx - 17, py + 27);
-      ctx.closePath();
-      ctx.moveTo(cx, py + 16);
-      ctx.lineTo(cx + 17, py + 5);
-      ctx.lineTo(cx + 17, py + 27);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = "#f4c95d";
-      ctx.beginPath();
-      ctx.arc(cx, py + 16, 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
   }
 
   _sol(x, y) {
