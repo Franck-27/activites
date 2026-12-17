@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "py"))
 
-from lutin.engine import COLONNES, LIGNES, LutinError, World  # noqa: E402
+from lutin.engine import COLONNES, LIGNES, LutinError, Victoire, World  # noqa: E402
 
 
 def monde(cases=None, depart=(0, 9), valeurs=None, pancartes=None, objets=None):
@@ -184,3 +184,27 @@ class TestTir(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCle(unittest.TestCase):
+    def test_ouvrir_refuse_sans_la_cle(self):
+        m = monde({(1, 9): "P", (3, 9): "Y"}, depart=(0, 9))
+        with self.assertRaises(LutinError):
+            m.ouvrir()  # le coffre est à côté, mais la clé n'est pas ramassée
+
+    def test_la_cle_se_ramasse_en_passant(self):
+        m = monde({(1, 9): "Y", (2, 9): "P"}, depart=(0, 9))
+        m.avancer()
+        self.assertTrue(m.cle)
+        self.assertEqual(m.grille[9][1], ".")
+        m.avancer()
+        with self.assertRaises(Victoire):
+            m.ouvrir()
+        self.assertTrue(m.gagne)
+
+    def test_sans_cle_dans_le_niveau_ouvrir_suffit(self):
+        m = monde({(1, 9): "P"}, depart=(0, 9))
+        with self.assertRaises(Victoire):
+            m.ouvrir()
+
+

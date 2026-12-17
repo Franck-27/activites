@@ -1,0 +1,35 @@
+{
+  "id": 1,
+  "titre": "La clé et le coffre",
+  "notion": "fonction_sans_argument_et_for",
+  "notion_detail": "pyrates",
+  "situation": "parcours_pyrates",
+  "description": "Ramasse la clé, puis ouvre le coffre. Le chemin est droit : une boucle suffit.",
+  "decor": "village_neige",
+  "objectif": "ramasser la clé puis ouvrir le coffre",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "S......Y......P."
+  ],
+  "max_lignes": 10,
+  "aleatoire": {},
+  "fonctions_disponibles": [
+    "avancer",
+    "ouvrir"
+  ],
+  "solution_exemple": "for _ in range(13):\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "Le chemin fait 13 cases : `for _ in range(13):` répète `avancer()`.",
+    "Ramasse la clé en passant sur sa case.",
+    "Termine par `ouvrir()`."
+  ]
+}

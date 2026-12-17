@@ -111,7 +111,7 @@ def resoudre(niveau, seed):
         else:
             raise NiveauInvalide(f"Forme de tirage inconnue pour {nom!r}")
 
-    restants = {c for ligne in grille for c in ligne} - set(".SPGFMB|DNXCTVWQKZAOR")
+    restants = {c for ligne in grille for c in ligne} - set(".SPGFMB|DNXCTVWQKZAORY")
     if restants:
         raise NiveauInvalide(f"Marqueurs non résolus dans le niveau {niveau.get('id')} : {sorted(restants)}")
 

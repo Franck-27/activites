@@ -1,0 +1,36 @@
+{
+  "id": 7,
+  "titre": "Les piliers",
+  "notion": "for_avec_compteur",
+  "notion_detail": "pyrates",
+  "situation": "parcours_pyrates",
+  "description": "Six piliers de hauteur croissante. Le saut doit changer à chaque pilier.",
+  "decor": "grotte_glace",
+  "objectif": "gravir les piliers et ouvrir le coffre",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "............X...",
+    "..........X.X...",
+    "........X.X.X...",
+    "......X.X.X.X...",
+    "....X.X.X.X.X...",
+    ".SX.X.X.X.X.X.P."
+  ],
+  "max_lignes": 5,
+  "aleatoire": {},
+  "fonctions_disponibles": [
+    "avancer",
+    "sauter_hauteur",
+    "ouvrir"
+  ],
+  "solution_exemple": "for i in range(6):\n    sauter_hauteur(i + 1)\n    avancer()\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "Chaque pilier est plus haut que le précédent : le saut change à chaque tour.",
+    "`for i in range(6):` donne 0, 1, 2... ; `i + 1` donne 1, 2, 3...",
+    "Chaque pilier se franchit par `sauter_hauteur(i + 1)`, puis deux `avancer()`."
+  ]
+}

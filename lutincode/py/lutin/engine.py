@@ -20,7 +20,7 @@ Symboles de la grille :
   W  planche (décor, on marche dessus)  Q  pot (solide, détruit par coup)
   K  tonneau (solide, sa solidité est dans objets["solidite"])  Z  dynamite (solide, explose si on frappe)
   A  cadenas (solide, ouvert par entrer_nombre)  O  noix de coco (cible de tirer)
-  R  second pirate (cible interdite de tirer)
+  R  second pirate (cible interdite de tirer)  Y  clé (ramassée en passant ; ouvrir() la demande)
 """
 
 COLONNES = 16
@@ -87,6 +87,9 @@ class World:
             self.objets[cle] = dict(contenu)
         self.direction = 1  # sens de tir : 1 = droite, -1 = gauche (tourner() le change)
         self.posture = None  # (x, "saut") ou (x, "rampe") : posture prise sur la case x
+        # Clé : si le niveau en contient une, ouvrir() exige de l'avoir ramassée.
+        self.cle_requise = any("Y" in ligne for ligne in self.grille)
+        self.cle = False
         self.max_actions = max_actions
         self.nb_actions = 0
         self.gagne = False
@@ -183,7 +186,15 @@ class World:
         self.x = nx
         self.posture = None
         self._tomber()
+        self._ramasser()
         self._evenement(nom)
+
+    def _ramasser(self):
+        """Ramasse la clé si le lutin se tient dessus."""
+        if self.grille[self.y][self.x] == "Y":
+            self.grille[self.y][self.x] = "."
+            self.cle = True
+            self._evenement("cle")
 
     def _verifier_danger_de_planche(self):
         """Quitter une planche dangereuse exige la bonne posture : saut pour la pieuvre (bas),
@@ -252,6 +263,7 @@ class World:
                 )
         self.y = ny
         self.posture = (self.x, "saut")
+        self._ramasser()
         self._evenement("sauter", hauteur=hauteur)
 
     def descendre(self, hauteur=1):
@@ -273,6 +285,7 @@ class World:
                 )
         self.y = ny
         self._tomber()
+        self._ramasser()
         self._evenement("descendre", hauteur=hauteur)
 
     def attendre(self):
@@ -313,6 +326,11 @@ class World:
     def ouvrir(self):
         """Ouvre le coffre s'il est sur la case du lutin ou juste à côté."""
         self._compter()
+        if self.cle_requise and not self.cle:
+            raise LutinError(
+                "Tu n'as pas encore la clé. Ramasse-la avant d'ouvrir le coffre.",
+                "absence",
+            )
         if any("O" in ligne for ligne in self.grille):
             raise LutinError(
                 "Il reste des noix de coco à toucher. Tire sur toutes les noix avant d'ouvrir le coffre.",

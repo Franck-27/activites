@@ -1,0 +1,76 @@
+{
+  "id": 4,
+  "titre": "Les piles de caisses",
+  "notion": "argument_retour_variable",
+  "notion_detail": "pyrates",
+  "situation": "parcours_pyrates",
+  "description": "Trois piles de caisses, de hauteur différente à chaque partie. La hauteur est écrite sur une bouteille, juste avant la pile.",
+  "decor": "grotte_glace",
+  "objectif": "lire chaque hauteur, sauter, ouvrir le coffre",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "..1..2..3.......",
+    "..1..2..3.......",
+    "..1..2..3.......",
+    "..1..2..3.......",
+    "SC1.C2YC3.P....."
+  ],
+  "max_lignes": 12,
+  "aleatoire": {
+    "h1": {
+      "min": 2,
+      "max": 5,
+      "symbole": "1",
+      "forme": "pile",
+      "bloc": "X"
+    },
+    "h2": {
+      "min": 2,
+      "max": 5,
+      "symbole": "2",
+      "forme": "pile",
+      "bloc": "X"
+    },
+    "h3": {
+      "min": 2,
+      "max": 5,
+      "symbole": "3",
+      "forme": "pile",
+      "bloc": "X"
+    }
+  },
+  "pancartes": [
+    {
+      "x": 1,
+      "y": 9,
+      "valeur": "h1"
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "valeur": "h2"
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "valeur": "h3"
+    }
+  ],
+  "fonctions_disponibles": [
+    "avancer",
+    "sauter_hauteur",
+    "lire_nombre",
+    "ouvrir"
+  ],
+  "solution_exemple": "for _ in range(3):\n    h = lire_nombre()\n    avancer()\n    sauter_hauteur(h)\n    avancer()\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "`lire_nombre()` lit la bouteille devant toi : garde le résultat dans une variable.",
+    "Chaque pile fait 3 cases de large : la bouteille, la pile, puis une case vide.",
+    "`sauter_hauteur(h)` prend un nombre entre parenthèses."
+  ]
+}
