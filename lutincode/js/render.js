@@ -33,7 +33,6 @@ const FOND_PAR_DECOR = {
 };
 
 const TUILES = {
-  V: "sprites/obstacles/vide_01.png",
   G: "sprites/obstacles/sol_neige_01.png",
   F: "sprites/obstacles/flocon_01.png",
   M: "sprites/obstacles/glace_mur_01.png",
@@ -85,6 +84,12 @@ const COULEURS_SECOURS = {
   G: "#e8f4ff", F: "#cfe8ff", M: "#9ad0f0", "|": "#9ad0f0", B: "#8b5a2b",
   D: "#d62828", N: "#cfe8ff", X: "#c9a66b", C: "#f4e3a1", T: "#b07d3a", P: "#ffd166",
 };
+
+/** Bruit déterministe entre 0 et 1 : un trou garde le même dessin à chaque image. */
+function bruit(n) {
+  const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return s - Math.floor(s);
+}
 
 export class Scene {
   constructor(canvas, sprites) {
@@ -145,6 +150,7 @@ export class Scene {
         this._dessinerCase(this.grille[y][x], x, y);
       }
     }
+    this._dessinerTrous();
     if (this.afficherGrille) this._dessinerQuadrillage();
     this._dessinerLutin(maintenant);
   }
@@ -177,7 +183,7 @@ export class Scene {
 
   _dessinerCase(c, x, y) {
     const { px, py } = this._quadrillage(x, y);
-    if (c === ".") return;
+    if (c === "." || c === "V") return; // le vide est dessiné par _dessinerTrous
     if (c === "P") {
       const img = this.sprites[this.coffreOuvert ? "coffre_ouvert" : "coffre_ferme"];
       this._image(img, px, py, CASE, () => this._rectangle(px, py, "P", "🎁"));
@@ -224,6 +230,103 @@ export class Scene {
   _image(img, px, py, taille, secours) {
     if (img) this.ctx.drawImage(img, px, py, taille, taille);
     else secours();
+  }
+
+  /** Dessine tous les trous (cases V) par-dessus le sol et le décor. */
+  _dessinerTrous() {
+    for (let y = 0; y < LIGNES; y++) {
+      for (let x = 0; x < COLONNES; x++) {
+        if (this.grille[y][x] === "V") this._trou(x, y);
+      }
+    }
+  }
+
+  /** Une case est « du sol » si ce n'est pas un trou : la rangée du bas est toujours le sol. */
+  _estSol(x, y) {
+    return x >= 0 && x < COLONNES && y >= 0 && y < LIGNES && this.grille[y][x] !== "V";
+  }
+
+  /**
+   * Un trou taillé dans le sol : fond qui s'assombrit avec la profondeur, parois de terre
+   * stratifiées et irrégulières là où le sol continue, stalactites sous une lèvre de neige,
+   * et bande de terre coupée jusqu'au bas du canevas.
+   */
+  _trou(x, y) {
+    const { ctx } = this;
+    const { px, py } = this._quadrillage(x, y);
+    const fin = HUD + LIGNES * CASE + BANDE_SOL; // jusqu'au bas du canevas
+    ctx.save();
+
+    // Fond : un reflet de glace en haut, puis l'obscurité.
+    const fond = ctx.createLinearGradient(0, py, 0, fin);
+    fond.addColorStop(0, "#3d6588");
+    fond.addColorStop(0.12, "#1d3550");
+    fond.addColorStop(0.45, "#0d1a2b");
+    fond.addColorStop(1, "#02040a");
+    ctx.fillStyle = fond;
+    ctx.fillRect(px, py, CASE, fin - py);
+
+    // Reflets de glace dans le fond, à position fixe.
+    ctx.strokeStyle = "rgba(180, 220, 245, 0.2)";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 3; i++) {
+      const sx = px + 14 + bruit(x * 13 + i) * (CASE - 30);
+      const sy = py + 22 + bruit(x * 7 + i * 3) * 30;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx - 8, sy + 12);
+      ctx.stroke();
+    }
+
+    // Stalactites de glace accrochées à la lèvre.
+    for (let i = 0; i < 3; i++) {
+      const ix = px + 12 + i * 18 + bruit(x * 5 + i) * 6;
+      const longueur = 6 + bruit(x * 9 + i) * 10;
+      ctx.fillStyle = "#cfeaf8";
+      ctx.beginPath();
+      ctx.moveTo(ix, py + 5);
+      ctx.lineTo(ix + 4, py + 5);
+      ctx.lineTo(ix + 2, py + 5 + longueur);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Parois : là où le sol continue à gauche ou à droite.
+    if (this._estSol(x - 1, y)) this._paroi(px, py, fin, 1);
+    if (this._estSol(x + 1, y)) this._paroi(px + CASE, py, fin, -1);
+
+    // Lèvre de neige irrégulière au bord supérieur, avec son ombre dessous.
+    ctx.fillStyle = "#e6f5fd";
+    ctx.fillRect(px, py, CASE, 3);
+    for (let i = 0; i < 10; i++) {
+      const hauteur = 1 + bruit(x * 17 + i * 5) * 4;
+      ctx.fillRect(px + i * 6 + bruit(x + i) * 2, py + 3, 4, hauteur);
+    }
+    ctx.fillStyle = "rgba(10, 25, 45, 0.45)";
+    ctx.fillRect(px, py + 6, CASE, 2);
+
+    ctx.restore();
+  }
+
+  /**
+   * Paroi du trou : une bande de terre et de glace, avec un bord irrégulier et des strates.
+   * sens = 1 pour une paroi à gauche du trou (bord droit du sol), -1 pour une paroi à droite.
+   */
+  _paroi(px0, py, fin, sens) {
+    const { ctx } = this;
+    const bord = sens === 1 ? px0 : px0 - 10;
+    for (let yy = py; yy < fin; yy += 4) {
+      const t = (yy - py) / (fin - py);
+      const strate = Math.floor((yy - py) / 12) % 2 === 0;
+      let couleur;
+      if (t < 0.12) couleur = "#9cc3dc";
+      else if (t < 0.4) couleur = strate ? "#4f6a8c" : "#42597a";
+      else if (t < 0.75) couleur = strate ? "#2e4260" : "#283a55";
+      else couleur = "#0a0f1a";
+      const largeur = 8 + Math.round(bruit(yy * 0.37 + px0) * 4);
+      ctx.fillStyle = couleur;
+      ctx.fillRect(sens === 1 ? bord + 10 - largeur : bord, yy, largeur, 4);
+    }
   }
 
   _rectangle(px, py, c, texte = "") {
