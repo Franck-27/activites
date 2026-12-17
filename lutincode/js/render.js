@@ -12,7 +12,10 @@ export const HUD = 28;
 /** Bande de terre sous la rangée 9 (dessinée avec le décor, hors grille). */
 export const BANDE_SOL = 12;
 /** Hauteur (en pixels de l'image 960 x 600) de la surface où le lutin marche, par décor. */
-export const LIGNE_MARCHE = { foret_sapins: 498, chemin_glace: 490, atelier: 482, village_neige: 497 };
+export const LIGNE_MARCHE = {
+  foret_sapins: 498, chemin_glace: 490, atelier: 482, village_neige: 497,
+  grotte_glace: 544, nuit_hiver: 488, riviere_gelee: 556,
+};
 export const LIGNE_MARCHE_DEFAUT = 498;
 export const LARGEUR = 960;
 export const HAUTEUR = 640;
@@ -24,9 +27,13 @@ const FOND_PAR_DECOR = {
   chemin_glace: "backgrounds/chemin_glace/chemin_glace.png",
   atelier: "backgrounds/atelier/atelier.png",
   village_neige: "backgrounds/village_neige/village_neige.png",
+  grotte_glace: "backgrounds/grotte_glace/grotte_glace.png",
+  nuit_hiver: "backgrounds/nuit_hiver/nuit_hiver.png",
+  riviere_gelee: "backgrounds/riviere_gelee/riviere_gelee.png",
 };
 
 const TUILES = {
+  V: "sprites/obstacles/vide_01.png",
   G: "sprites/obstacles/sol_neige_01.png",
   F: "sprites/obstacles/flocon_01.png",
   M: "sprites/obstacles/glace_mur_01.png",
