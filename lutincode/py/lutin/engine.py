@@ -17,11 +17,15 @@ Symboles de la grille :
   B  bûche           |  colonne de glace          D  buisson (coupable)
   N  bloc de neige (extérieur)  X  caisse en bois (intérieur)
   C  pancarte (lue par lire_pancarte)  T  panneau (décor, lu par lire_panneau)
+  W  planche (décor, on marche dessus)  Q  pot (solide, détruit par coup)
+  K  tonneau (solide, sa solidité est dans objets["solidite"])  Z  dynamite (solide, explose si on frappe)
+  A  cadenas (solide, ouvert par entrer_nombre)  O  noix de coco (cible de tirer)
+  R  second pirate (cible interdite de tirer)
 """
 
 COLONNES = 16
 LIGNES = 10
-SOLIDES = frozenset("GFMB|DNX")
+SOLIDES = frozenset("GFMB|DNXQKZA")
 # Les buissons (D) sont solides, mais couper() peut les enlever.
 SOLIDES_DESTRUCTIBLES = frozenset("D")
 
@@ -38,6 +42,19 @@ FONCTIONS = (
     "lire_panneau",
     "devant_est_buisson",
     "mesurer_hauteur",
+    "droite",
+    "gauche",
+    "coup",
+    "sauter_hauteur",
+    "sauter_haut",
+    "ramper",
+    "detecter_obstacle",
+    "ecouter_chaine",
+    "ecouter_nombre",
+    "lire_nombre",
+    "entrer_nombre",
+    "tourner",
+    "tirer",
 )
 
 ACTIONS_MAX = 1000
@@ -59,11 +76,17 @@ class Victoire(Exception):
 class World:
     """État du jeu pour une partie : position du lutin, grille, journal des actions."""
 
-    def __init__(self, grille, valeurs, max_actions=ACTIONS_MAX, pancartes=None):
+    def __init__(self, grille, valeurs, max_actions=ACTIONS_MAX, pancartes=None, objets=None):
         # grille : liste de 10 chaînes de 16 caractères, déjà résolue (plus de '?').
         self.grille = [list(ligne) for ligne in grille]
         self.valeurs = dict(valeurs)
         self.pancartes = dict(pancartes or {})  # (x, y) -> valeur écrite sur la pancarte
+        # objets : {"cadenas": {(x, y): code}, "danger": {x: "bas"|"haut"}, "solidite": {(x, y): n}}
+        self.objets = {"cadenas": {}, "danger": {}, "solidite": {}}
+        for cle, contenu in (objets or {}).items():
+            self.objets[cle] = dict(contenu)
+        self.direction = 1  # sens de tir : 1 = droite, -1 = gauche (tourner() le change)
+        self.posture = None  # (x, "saut") ou (x, "rampe") : posture prise sur la case x
         self.max_actions = max_actions
         self.nb_actions = 0
         self.gagne = False
@@ -156,9 +179,28 @@ class World:
                 self.y,
                 "Ton lutin a heurté un obstacle. Vérifie la hauteur de ton saut ou ton chemin.",
             )
+        self._verifier_danger_de_planche()
         self.x = nx
+        self.posture = None
         self._tomber()
         self._evenement(nom)
+
+    def _verifier_danger_de_planche(self):
+        """Quitter une planche dangereuse exige la bonne posture : saut pour la pieuvre (bas),
+        ramper pour la mouette (haut). Sinon le lutin est attrapé et le niveau est perdu."""
+        danger = self.objets["danger"].get(self.x)
+        if danger == "bas" and self.posture != (self.x, "saut"):
+            self._collision(
+                self.x,
+                self.y,
+                "La pieuvre t'a attrapé ! Il fallait sauter sur la planche quand elle sortait de l'eau.",
+            )
+        if danger == "haut" and self.posture != (self.x, "rampe"):
+            self._collision(
+                self.x,
+                self.y,
+                "La mouette t'a percuté ! Il fallait ramper pour la laisser passer.",
+            )
 
     def avancer(self):
         """Avance d'une case vers la droite, puis applique la gravité."""
@@ -209,6 +251,7 @@ class World:
                     "Essaie un saut moins haut.",
                 )
         self.y = ny
+        self.posture = (self.x, "saut")
         self._evenement("sauter", hauteur=hauteur)
 
     def descendre(self, hauteur=1):
@@ -270,6 +313,11 @@ class World:
     def ouvrir(self):
         """Ouvre le coffre s'il est sur la case du lutin ou juste à côté."""
         self._compter()
+        if any("O" in ligne for ligne in self.grille):
+            raise LutinError(
+                "Il reste des noix de coco à toucher. Tire sur toutes les noix avant d'ouvrir le coffre.",
+                "absence",
+            )
         for dy in (-1, 0, 1):
             for dx in (-1, 0, 1):
                 cx, cy = self.x + dx, self.y + dy
@@ -315,6 +363,142 @@ class World:
         valeur = self.valeurs["sens"]
         self.lectures.append(("lire_panneau", valeur))
         return valeur
+
+    # ------------------------------------------------------------------
+    # Fonctions du guide Pyrates
+    # ------------------------------------------------------------------
+    def droite(self):
+        """Déplace le lutin d'une case vers la droite (gravité appliquée)."""
+        self._pas_horizontal(+1, "droite")
+
+    def gauche(self):
+        """Déplace le lutin d'une case vers la gauche (gravité appliquée)."""
+        self._pas_horizontal(-1, "gauche")
+
+    def sauter_hauteur(self, hauteur):
+        """Saut de `hauteur` cases, comme sauter(hauteur)."""
+        self.sauter(hauteur)
+
+    def sauter_haut(self):
+        """Grand saut : 3 cases de haut (pour atteindre la plateforme supérieure)."""
+        self.sauter(3)
+
+    def ramper(self):
+        """Se baisse sur place : laisse passer la mouette (danger haut)."""
+        self._compter()
+        self.posture = (self.x, "rampe")
+        self._evenement("ramper")
+
+    def detecter_obstacle(self):
+        """True s'il y a un obstacle ou un trou juste devant le lutin."""
+        self._compter()
+        nx = self.x + 1
+        if not self._dans_grille(nx, self.y):
+            return False
+        return self._solide(nx, self.y) or self.grille[self.y][nx] == "V"
+
+    def coup(self):
+        """Frappe ce qui est juste devant : un pot (Q) disparaît ; un tonneau (K) perd de la solidité.
+
+        Quand le tonneau n'a plus de solidité, il laisse la dynamite (Z). Frapper la dynamite
+        la fait exploser : le niveau est perdu.
+        """
+        self._compter()
+        cx, cy = self.x + 1, self.y
+        if not self._dans_grille(cx, cy):
+            raise LutinError("Il n'y a rien à frapper devant ton lutin.", "absence")
+        case = self.grille[cy][cx]
+        if case == "Q":
+            self.grille[cy][cx] = "."
+            self._evenement("coup", cible_x=cx, cible_y=cy)
+        elif case == "K":
+            cle = (cx, cy)
+            restant = self.objets["solidite"].get(cle, 1) - 1
+            self.objets["solidite"][cle] = restant
+            if restant <= 0:
+                self.grille[cy][cx] = "Z"
+            self._evenement("coup", cible_x=cx, cible_y=cy)
+        elif case == "Z":
+            self._collision(
+                cx,
+                cy,
+                "La dynamite a explosé ! Il ne fallait pas frapper la dynamite. Recommence.",
+            )
+        else:
+            raise LutinError("Il n'y a rien à frapper devant ton lutin.", "absence")
+
+    def ecouter_chaine(self):
+        """Le perroquet annonce le danger de la planche : "bas" (pieuvre) ou "haut" (mouette)."""
+        self._compter()
+        danger = self.objets["danger"].get(self.x)
+        if danger is None:
+            raise LutinError("Le perroquet ne voit aucun danger sur cette planche.", "absence")
+        self.lectures.append(("ecouter_chaine", danger))
+        return danger
+
+    def ecouter_nombre(self):
+        """Le perroquet donne le nombre tiré pour cette partie."""
+        self._compter()
+        if "perroquet" not in self.valeurs:
+            raise LutinError("Le perroquet n'a rien à dire dans ce niveau.", "absence")
+        valeur = self.valeurs["perroquet"]
+        self.lectures.append(("ecouter_nombre", valeur))
+        return valeur
+
+    def lire_nombre(self):
+        """Lit le nombre écrit sur la bouteille juste devant le lutin (comme lire_pancarte)."""
+        self._compter()
+        cle = (self.x + 1, self.y)
+        if cle not in self.pancartes:
+            raise LutinError("Il n'y a pas de bouteille juste devant ton lutin.", "absence")
+        valeur = self.pancartes[cle]
+        self.lectures.append(("lire_nombre", valeur))
+        return valeur
+
+    def entrer_nombre(self, nombre):
+        """Entre un code dans le cadenas juste devant le lutin.
+
+        Bon code : le cadenas s'ouvre. Mauvais code : la trappe s'ouvre sous le pirate, qui tombe sur les piques.
+        """
+        self._compter()
+        if isinstance(nombre, bool) or not isinstance(nombre, int):
+            raise LutinError("Le code du cadenas doit être un nombre entier.", "argument")
+        cx, cy = self.x + 1, self.y
+        if (cx, cy) not in self.objets["cadenas"]:
+            raise LutinError("Il n'y a pas de cadenas juste devant ton lutin.", "absence")
+        if nombre != self.objets["cadenas"][(cx, cy)]:
+            self._collision(
+                self.x,
+                self.y,
+                "Mauvais code ! La trappe s'est ouverte sous ton lutin, il est tombé sur les piques. Recommence.",
+            )
+        self.grille[cy][cx] = "."
+        self._evenement("entrer_nombre")
+
+    def tourner(self):
+        """Change le sens de tir : droite puis gauche puis droite..."""
+        self._compter()
+        self.direction = -self.direction
+        self._evenement("tourner")
+
+    def tirer(self, distance):
+        """Tire à `distance` cases devant, dans le sens courant (trajectoire instantanée).
+
+        Une noix de coco (O) est retirée ; le second pirate (R) fait perdre ; une case vide
+        ne fait rien.
+        """
+        self._compter()
+        if isinstance(distance, bool) or not isinstance(distance, int) or distance < 1:
+            raise LutinError("La distance de tir doit être un entier au moins égal à 1.", "argument")
+        cx = self.x + self.direction * distance
+        if not self._dans_grille(cx, self.y):
+            raise LutinError("Ton tir sort de la grille. Vise plus près.", "limite")
+        case = self.grille[self.y][cx]
+        if case == "R":
+            self._collision(cx, self.y, "Tu as tiré sur l'autre pirate ! Recommence.")
+        if case == "O":
+            self.grille[self.y][cx] = "."
+        self._evenement("tirer", cible_x=cx, cible_y=self.y)
 
     def api(self):
         """Dictionnaire nom -> fonction, pour l'espace d'exécution du programme."""

@@ -111,7 +111,7 @@ def resoudre(niveau, seed):
         else:
             raise NiveauInvalide(f"Forme de tirage inconnue pour {nom!r}")
 
-    restants = {c for ligne in grille for c in ligne} - set(".SPGFMB|DNXCTV")
+    restants = {c for ligne in grille for c in ligne} - set(".SPGFMB|DNXCTVWQKZAOR")
     if restants:
         raise NiveauInvalide(f"Marqueurs non résolus dans le niveau {niveau.get('id')} : {sorted(restants)}")
 
@@ -128,4 +128,30 @@ def pancartes(niveau, valeurs):
         (p["x"], p["y"], valeurs[p["valeur"]])
         for p in niveau.get("pancartes", [])
     ]
+
+
+def objets(niveau, valeurs):
+    """Objets du niveau, rangés par type (voir World) :
+
+    "objets": [
+      {"type": "cadenas", "x": 3, "y": 9, "valeur": 314},          # code du cadenas
+      {"type": "cadenas", "x": 5, "y": 9, "valeur": "perroquet"},  # code = nombre du perroquet
+      {"type": "danger", "x": 4, "valeur": "bas"},                  # danger d'une planche
+      {"type": "solidite", "x": 9, "y": 9, "valeur": 3}             # coups pour détruire un tonneau
+    ]
+
+    Une valeur écrite en texte est lue dans les tirages du niveau (ex. "perroquet").
+    """
+    resultat = {"cadenas": {}, "danger": {}, "solidite": {}}
+    for objet in niveau.get("objets", []):
+        valeur = objet["valeur"]
+        if isinstance(valeur, str) and valeur in valeurs:
+            valeur = valeurs[valeur]
+        if objet["type"] == "danger":
+            resultat["danger"][objet["x"]] = valeur
+        elif objet["type"] in ("cadenas", "solidite"):
+            resultat[objet["type"]][(objet["x"], objet["y"])] = valeur
+        else:
+            raise NiveauInvalide(f"Type d'objet inconnu : {objet['type']!r}")
+    return resultat
 

@@ -14,7 +14,7 @@ import json
 
 from .engine import LutinError, Victoire, World
 from .errors import ligne_du_programme, traduire
-from .levels import pancartes, resoudre
+from .levels import objets, pancartes, resoudre
 
 
 def _nb_lignes_utiles(code):
@@ -71,7 +71,12 @@ def run(code, niveau_json, seed):
         }
         return json.dumps(resultat)
 
-    monde = World(grille, valeurs, pancartes={(x, y): v for x, y, v in pancartes(niveau, valeurs)})
+    monde = World(
+        grille,
+        valeurs,
+        pancartes={(x, y): v for x, y, v in pancartes(niveau, valeurs)},
+        objets=objets(niveau, valeurs),
+    )
     espace = dict(monde.api())
     sortie = io.StringIO()
 
