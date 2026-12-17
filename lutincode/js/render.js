@@ -42,6 +42,15 @@ const TUILES = {
   N: "sprites/obstacles/bloc_neige_01.png",
   X: "sprites/obstacles/caisse_bois_01.png",
   C: "sprites/obstacles/carte_01.png",
+  // Pack pixel Kenney (CC0), agrandi : clé, cadenas, pot, tonneau, dynamite, noix, pirate, planche.
+  Y: "sprites/pyrates/cle_01.png",
+  A: "sprites/pyrates/cadenas_01.png",
+  Q: "sprites/pyrates/pot_01.png",
+  K: "sprites/pyrates/tonneau_01.png",
+  Z: "sprites/pyrates/dynamite_01.png",
+  O: "sprites/pyrates/noix_01.png",
+  R: "sprites/pyrates/pirate_rival_01.png",
+  W: "sprites/pyrates/planche_01.png",
 };
 
 const SPRITES_LUTIN = [
