@@ -174,14 +174,15 @@ class TestProgression(unittest.TestCase):
     def test_lire_pancarte_refusee_au_niveau_1(self):
         res = lancer(1, "lire_pancarte()\navancer()\nouvrir()")
         self.assertFalse(res["gagne"])
-        self.assertIn("lire_pancarte() n'est pas encore disponible", res["erreur"]["message"])
+        self.assertIn("lire_pancarte()", res["erreur"]["message"])
+        self.assertIn("n'existe pas ici", res["erreur"]["message"])
         self.assertEqual(res["erreur"]["ligne"], 1)
         self.assertEqual(res["evenements"], [], "le programme ne doit pas s'exécuter")
 
     def test_fonction_du_niveau_acceptee(self):
         # Niveau 4 : lire_pancarte fait partie des fonctions disponibles.
         res = lancer(4, "n = lire_pancarte()\nsauter(n)\navancer()\nouvrir()")
-        self.assertNotIn("disponible", res["erreur"] and res["erreur"]["message"] or "")
+        self.assertNotIn("n'existe pas", (res["erreur"] or {}).get("message", ""))
 
     def test_print_toujours_permis(self):
         # Niveau 7 : la solution tient en 11 lignes, il reste la place pour un print().
@@ -193,12 +194,12 @@ class TestProgression(unittest.TestCase):
     def test_fonction_definie_par_l_eleve_non_refusee(self):
         # Le nom est refusé seulement s'il appartient à une fonction du jeu non disponible.
         res = lancer(1, "def lire_pancarte():\n    return 1\nlire_pancarte()")
-        self.assertNotIn("pas encore disponible", res["erreur"] and res["erreur"]["message"] or "")
+        self.assertNotIn("n'existe pas", (res["erreur"] or {}).get("message", ""))
 
-    def test_appel_dans_branche_jamais_executee_refuse(self):
-        # L'analyse porte sur le programme entier, pas seulement sur ce qui s'exécute.
+    def test_fonction_absente_dans_branche_jamais_executee_sans_effet(self):
+        # Comme Pyrates : seule une fonction réellement appelée produit une erreur.
         res = lancer(7, "if False:\n    lire_pancarte()\navancer()\nouvrir()")
-        self.assertIn("pas encore disponible", res["erreur"]["message"])
+        self.assertNotIn("n'existe pas", (res["erreur"] or {}).get("message", ""))
 
 
 class TestRegles(unittest.TestCase):
