@@ -14,8 +14,8 @@ def charger(chemin):
 
 
 class TestNiveaux(unittest.TestCase):
-    def test_neuf_niveaux(self):
-        self.assertEqual(len(NIVEAUX), 9)
+    def test_onze_niveaux(self):
+        self.assertEqual(len(NIVEAUX), 11)
 
     def test_structure(self):
         for chemin in NIVEAUX:

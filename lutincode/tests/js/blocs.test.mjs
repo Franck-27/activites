@@ -51,6 +51,8 @@ const PROGRAMMES = {
   7: () => b.programme(b.avancer(), b.repeter(2, b.coup(), b.avancer(), b.mettre("h", b.mesurer()), b.sauter(b.variable("h")), b.avancer(), b.avancer()), b.ouvrir()),
   8: () => b.programme(b.tirer(3), b.tourner(), b.tirer(3), b.ouvrir()),
   9: () => b.programme(b.avancer(), b.tantQueNon(b.detecter(), b.couper(), b.avancer()), b.ouvrir()),
+  10: () => b.programme(b.avancer(), b.repeter(2, b.sauter(b.mesurer()), b.avancer(), b.avancer()), b.avancer(), b.ouvrir()),
+  11: () => b.programme(b.avancer(), b.repeter(3, b.sauter(b.mesurer()), b.avancer(), b.avancer()), b.avancer(), b.ouvrir()),
 };
 
 /** Joue le code sur les 40 graines avec le moteur Python. Renvoie la liste des graines perdues. */

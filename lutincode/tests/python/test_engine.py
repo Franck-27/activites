@@ -74,6 +74,28 @@ class TestRegleDeChute(unittest.TestCase):
         self.assertNotIn("trou", (res.get("erreur") or {}).get("message", ""))
 
 
+class TestEtoiles(unittest.TestCase):
+    """Le nombre d'étoiles compare le code à la solution de référence (marge par niveau)."""
+
+    def test_code_optimal_trois_etoiles(self):
+        self.assertEqual(lancer(2, niveau(2)["solution_exemple"])["etoiles"], 3)
+
+    def test_marge_de_deux_lignes_deux_etoiles(self):
+        code = "x = 1\ny = 2\n" + niveau(2)["solution_exemple"]
+        self.assertEqual(lancer(2, code)["etoiles"], 2)
+
+    def test_au_dela_de_la_marge_une_etoile(self):
+        code = "x = 1\ny = 2\nz = 3\n" + niveau(2)["solution_exemple"]
+        self.assertEqual(lancer(2, code)["etoiles"], 1)
+
+    def test_marge_reglable_par_niveau(self):
+        donnees = niveau(2)
+        donnees["marge_etoiles"] = 0
+        from aide import jouer
+        code = "x = 1\n" + donnees["solution_exemple"]
+        self.assertEqual(jouer(code, donnees)["etoiles"], 1)
+
+
 class TestVide(unittest.TestCase):
     """Une case V sur la ligne de marche est un vide : on y tombe, on ne le traverse qu'avec un pont."""
 

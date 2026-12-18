@@ -31,9 +31,11 @@ def _etoiles(niveau, code, gagne):
     lignes = _nb_lignes_utiles(code)
     refs = [niveau["solution_exemple"]] + list(niveau.get("solutions_alternatives", []))
     compacte = min(_nb_lignes_utiles(s) for s in refs)
+    # Marge par niveau (« marge_etoiles », 2 lignes par défaut) : au-delà, le code est réussi mais peu optimal.
+    marge = niveau.get("marge_etoiles", 2)
     if lignes <= compacte:
         return 3
-    if lignes <= compacte + 2:
+    if lignes <= compacte + marge:
         return 2
     return 1
 

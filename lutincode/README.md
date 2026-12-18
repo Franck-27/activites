@@ -60,7 +60,7 @@ py/lutin/engine.py         règles du jeu : grille, gravité, actions, victoire
 py/lutin/levels.py         tirage aléatoire d'un niveau (graine reproductible)
 py/lutin/errors.py         traduction des erreurs Python en français
 py/lutin/runner.py         point d'entrée : préparer un niveau, exécuter un programme
-levels/level1.json ... level9.json   les 9 niveaux (données)
+levels/level1.json ... level11.json   les 11 niveaux (données)
 data/api.json, data/memo.json        aide-mémoire des fonctions et mémo Scratch -> Python
 assets/                    sprites et décors utilisés par le jeu (pixel art, 80 px par case)
 hors_jeu/assets/             fichiers mis de côté (non chargés par le jeu, voir hors_jeu/README.md)
@@ -92,6 +92,16 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | `lire_panneau()` | renvoie `"haut"` ou `"bas"` (fonction disponible, aucun niveau ne l'utilise) |
 | `devant_est_buisson()` | `True` si un buisson bloque le passage |
 
+### Vérifier un niveau avec ses corrigés
+
+```bash
+npm run verifier                       # tableau : chaque niveau, OK ou KO
+python3 tools/verifier_niveaux.py 10   # détail du niveau 10 : lignes, graines perdues, erreur la plus fréquente
+python3 tools/verifier_niveaux.py 10 --carte   # même chose, avec la carte de la graine 1
+```
+
+Le script joue le corrigé Python, les variantes et le corrigé Blocs sur 40 graines, et compare le nombre de lignes à la limite.
+
 ### Les niveaux
 
 | # | Titre | Notion | Limite de lignes |
@@ -105,10 +115,12 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | 7 | Défi : pots et caisses | `coup()`, `mesurer_hauteur()`, boucle à deux tours | 12 |
 | 8 | Un bâton de dynamite | `tirer(distance)`, `tourner()` | 5 |
 | 9 | Les buissons du sentier | `while` avec `detecter_obstacle()` (notion de Pyrates, niveau 9) | 6 |
+| 10 | Défi : les deux étages | mesure relative à ta hauteur, boucle à deux étages | 8 |
+| 11 | Défi : la tour de la mine | mesure relative sur trois étages | 10 |
 
-**Aléatoire** : les niveaux 3, 4, 6, 7 (hauteurs) et 9 (nombre de buissons) tirent au hasard. Chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil ; un essai raté entraîne une nouvelle carte au prochain « Exécuter » (sauf avec `?seed=N`). La valeur tirée n'est jamais envoyée au navigateur : seulement la grille déjà dessinée.
+**Aléatoire** : les niveaux 3, 4, 6, 7, 10 et 11 (hauteurs) et 9 (nombre de buissons) tirent au hasard. Chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil ; un essai raté entraîne une nouvelle carte au prochain « Exécuter » (sauf avec `?seed=N`). La valeur tirée n'est jamais envoyée au navigateur : seulement la grille déjà dessinée.
 
-**Étoiles** : ⭐ niveau réussi ; ⭐⭐ réussi avec au plus 2 lignes de plus que la solution de référence ; ⭐⭐⭐ réussi avec une solution aussi courte que la référence.
+**Étoiles** : ⭐ niveau réussi ; ⭐⭐ réussi avec, au plus, `marge_etoiles` lignes de plus que la solution de référence (2 par défaut) ; ⭐⭐⭐ réussi avec une solution aussi courte que la référence. Un élève qui réussit avec un code plus long garde donc la réussite, avec moins d'étoiles.
 
 ---
 
@@ -133,6 +145,7 @@ Le banc d'essai du rendu (`tests/e2e/harness.html`) rejoue des journaux produits
 
 ```bash
 python3 -m unittest discover -s tests/python -v   # moteur, niveaux (40 graines), messages d'erreur
+npm run verifier                                      # chaque niveau et ses corrigés, sans navigateur (voir ci-dessous)
 npm run test:blocs                                    # générateur de blocs et niveaux en blocs (Node)
 ```
 

@@ -9,7 +9,8 @@
     "test:blocs": "node --test tests/js/blocs.test.mjs",
     "test": "npm run test:python && npm run test:blocs",
     "fixtures": "python3 tests/e2e/make_fixtures.py",
-    "serve": "python3 -m http.server 8080"
+    "serve": "python3 -m http.server 8080",
+    "verifier": "python3 tools/verifier_niveaux.py"
   },
   "engines": {
     "node": ">=18"
