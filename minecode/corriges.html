@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mine Code : niveaux et corrigés</title>
+  <style>
+    :root { --fond: #f6f7f9; --carte: #ffffff; --texte: #1d2430; --discret: #5b6575; --bordure: #d8dde6; --principal: #2a6f97; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --fond: #161b22; --carte: #1f2630; --texte: #e6eaf0; --discret: #9aa4b2; --bordure: #33404f; --principal: #5aa9d6; }
+    }
+    :root[data-theme="dark"] { --fond: #161b22; --carte: #1f2630; --texte: #e6eaf0; --discret: #9aa4b2; --bordure: #33404f; --principal: #5aa9d6; }
+    body { margin: 0; background: var(--fond); color: var(--texte); font-family: system-ui, sans-serif; }
+    main { max-width: 900px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 1.4rem; margin: 8px 0 4px; }
+    .intro { color: var(--discret); margin: 0 0 16px; font-size: .95rem; }
+    .niveau { background: var(--carte); border: 1px solid var(--bordure); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .niveau h2 { font-size: 1.05rem; margin: 0 0 6px; }
+    .liens a { display: inline-block; margin: 4px 8px 4px 0; padding: 6px 10px; border-radius: 8px; background: var(--principal); color: #fff; text-decoration: none; font-weight: 600; font-size: .9rem; }
+    .label { font-size: .85rem; color: var(--discret); margin: 10px 0 4px; font-weight: 600; }
+    pre { background: var(--fond); border: 1px solid var(--bordure); border-radius: 8px; padding: 10px; overflow-x: auto; font-size: .88rem; margin: 0; white-space: pre; }
+    .bouton-copie { margin-top: 6px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--bordure); background: var(--carte); color: var(--texte); font: inherit; font-size: .85rem; cursor: pointer; }
+    .erreur { color: #b00020; }
+    @media (max-width: 600px) { main { padding: 12px; } .liens a { display: block; text-align: center; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Mine Code : niveaux et corrigés</h1>
+    <p class="intro">Page de test. Chaque niveau s'ouvre dans le jeu, avec son corrigé à copier dans l'éditeur. Les corrigés sont lus directement dans <code>levels/</code>. Cette page doit être ouverte depuis un serveur (et non directement depuis le disque), sinon les fichiers ne se chargent pas.</p>
+    <div id="liste"></div>
+  </main>
+  <script>
+    const NB_NIVEAUX = 11;
+    const liste = document.getElementById("liste");
+
+    function bloc(titreLabel, code) {
+      const etiquette = document.createElement("p");
+      etiquette.className = "label";
+      etiquette.textContent = titreLabel;
+      const pre = document.createElement("pre");
+      pre.textContent = code;
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = "bouton-copie";
+      bouton.textContent = "Copier";
+      bouton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          bouton.textContent = "Copié";
+        } catch (e) {
+          bouton.textContent = "Copie impossible";
+        }
+        setTimeout(() => (bouton.textContent = "Copier"), 1500);
+      });
+      return [etiquette, pre, bouton];
+    }
+
+    async function afficherNiveau(n) {
+      const section = document.createElement("section");
+      section.className = "niveau";
+      liste.appendChild(section);
+      try {
+        const reponse = await fetch(`levels/level${n}.json`);
+        if (!reponse.ok) throw new Error(reponse.status);
+        const niv = await reponse.json();
+        const h2 = document.createElement("h2");
+        h2.textContent = `${n}. ${niv.titre}`;
+        section.appendChild(h2);
+
+        const liens = document.createElement("div");
+        liens.className = "liens";
+        for (const [mode, nom] of [["python", "Ouvrir en Python"], ["blocs", "Ouvrir en blocs"]]) {
+          const a = document.createElement("a");
+          a.href = `index.html?mode=${mode}&niveau=${n}`;
+          a.textContent = nom;
+          liens.appendChild(a);
+        }
+        section.appendChild(liens);
+
+        section.append(...bloc("Corrigé (Python)", niv.solution_exemple || "(aucun corrigé)"));
+        if (niv.solution_blocs) section.append(...bloc("Corrigé pour le mode blocs", niv.solution_blocs));
+        (niv.solutions_alternatives || []).forEach((code, i) => {
+          section.append(...bloc(`Autre corrigé ${i + 1}`, code));
+        });
+      } catch (e) {
+        const p = document.createElement("p");
+        p.className = "erreur";
+        p.textContent = `Niveau ${n} : fichier introuvable ou illisible (${e.message}).`;
+        section.appendChild(p);
+      }
+    }
+
+    (async () => {
+      for (let n = 1; n <= NB_NIVEAUX; n++) await afficherNiveau(n);
+    })();
+  </script>
+</body>
+</html>
