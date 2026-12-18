@@ -80,7 +80,7 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 - Un obstacle ou un plafond arrête le lutin : le programme s'arrête et un message en français explique pourquoi.
 - `ouvrir()` gagne si le coffre est sur la case du lutin ou à côté.
 
-Une fonction du jeu absente de la liste « fonctions_disponibles » du niveau est refusée avec un message en français, même dans une branche jamais exécutée. Une fonction définie par l'élève avec `def` n'est jamais refusée.
+Comme dans Pyrates, une fonction du jeu absente de « fonctions_disponibles » n'existe pas pour le programme : l'appel produit un message en français (« n'existe pas ici »). `print()` et les fonctions que l'élève définit avec `def` restent permis.
 
 | Fonction | Rôle |
 |---|---|
