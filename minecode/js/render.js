@@ -21,6 +21,8 @@ export const LARGEUR = COLONNES * CASE;
 export const HAUTEUR = HUD + LIGNES * CASE + BANDE_SOL;
 /** Le héros est dessiné plus grand qu'une case : ses pieds restent sur la case, sa tête dépasse. */
 export const ECHELLE_HERO = 2;
+/** Effets visuels (secousse, flash, poussière) : désactivés si l'élève réduit les animations. */
+const REDUIT = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const RACINE_ASSETS = "./assets";
 
@@ -122,6 +124,7 @@ export class Scene {
     this.pose = { x: 0, y: LIGNES - 1, sprite: "idle_01", decalageX: 0, decalageY: 0 };
     this.depart = { x: 0, y: LIGNES - 1 };
     this.gagne = false;
+    this.effets = { secousse: null, flash: null, poussiere: [] };
   }
 
   /** Initialise la scène à partir de la grille résolue par Python. */
@@ -147,8 +150,76 @@ export class Scene {
 
   dessiner(maintenant = performance.now()) {
     const { ctx } = this;
-    ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, LARGEUR, HAUTEUR);
+    ctx.save();
+    const [dx, dy] = this._decalageSecousse(maintenant);
+    ctx.translate(dx, dy);
+    this._dessinerScene(maintenant);
+    this._dessinerPoussiere(maintenant);
+    this._dessinerFlash(maintenant);
+    ctx.restore();
+  }
+
+  /** Secoue l'image (force en pixels, durée en ms). Sans effet si l'élève réduit les animations. */
+  secouer(force, duree, maintenant = performance.now()) {
+    if (REDUIT) return;
+    this.effets.secousse = { force, debut: maintenant, fin: maintenant + duree };
+  }
+
+  /** Éclair blanc qui s'estompe (explosion). */
+  flasher(duree, maintenant = performance.now()) {
+    if (REDUIT) return;
+    this.effets.flash = { debut: maintenant, fin: maintenant + duree };
+  }
+
+  /** Petit nuage de poussière à l'atterrissage, aux coordonnées de pixels données. */
+  poussiere(px, py, maintenant = performance.now()) {
+    if (REDUIT) return;
+    this.effets.poussiere.push({ x: px, y: py, debut: maintenant, fin: maintenant + 280 });
+  }
+
+  _decalageSecousse(maintenant) {
+    const s = this.effets.secousse;
+    if (!s) return [0, 0];
+    if (maintenant >= s.fin) {
+      this.effets.secousse = null;
+      return [0, 0];
+    }
+    const k = s.force * (1 - (maintenant - s.debut) / (s.fin - s.debut));
+    return [(Math.random() * 2 - 1) * k, (Math.random() * 2 - 1) * k];
+  }
+
+  _dessinerPoussiere(maintenant) {
+    const { ctx } = this;
+    this.effets.poussiere = this.effets.poussiere.filter((p) => maintenant < p.fin);
+    ctx.fillStyle = "#d8c8a8";
+    for (const p of this.effets.poussiere) {
+      const t = (maintenant - p.debut) / (p.fin - p.debut);
+      ctx.globalAlpha = 0.5 * (1 - t);
+      for (const [ox, oy] of [[-18, 0], [-6, -4], [6, -4], [18, 0]]) {
+        ctx.beginPath();
+        ctx.arc(p.x + ox * (1 + t), p.y + oy * t - 2 * t, 5 + 8 * t, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  _dessinerFlash(maintenant) {
+    const f = this.effets.flash;
+    if (!f) return;
+    if (maintenant >= f.fin) {
+      this.effets.flash = null;
+      return;
+    }
+    const alpha = 0.6 * (1 - (maintenant - f.debut) / (f.fin - f.debut));
+    this.ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    this.ctx.fillRect(0, 0, LARGEUR, HAUTEUR);
+  }
+
+  _dessinerScene(maintenant) {
+    const { ctx } = this;
+    ctx.imageSmoothingEnabled = false;
 
     const fond = this.sprites[`fond_${this.decor}`];
     if (fond) this._dessinerDecor(fond);
@@ -484,6 +555,8 @@ export async function jouerEvenements(scene, evenements, { ralenti = 1, apresCha
           scene.grille[cy][x] = ".";
         }
       }
+      scene.secouer(10, duree);
+      scene.flasher(duree);
       await image(duree).catch(() => {});
     } else if (evt.type === "ouvrir") {
       scene.coffreOuvert = true;
@@ -495,6 +568,7 @@ export async function jouerEvenements(scene, evenements, { ralenti = 1, apresCha
       const dy = Math.sign(evt.cible_y - precedent.y) * 0.3;
       await image(duree / 2).catch(() => {});
       scene.setPose({ x: precedent.x, y: precedent.y, sprite: "idle_01", decalageX: dx, decalageY: dy });
+      scene.secouer(4, 200);
       await image(duree / 2);
       scene.setPose({ decalageX: 0, decalageY: 0 });
     } else {
@@ -515,6 +589,8 @@ export async function jouerEvenements(scene, evenements, { ralenti = 1, apresCha
         requestAnimationFrame(boucle);
       });
       scene.setPose({ x: arrivee.x, y: arrivee.y, sprite: "idle_01" });
+      // Atterrissage après une chute : un nuage de poussière au pied du héros.
+      if (arrivee.y > depart.y) scene.poussiere((arrivee.x + 0.5) * CASE, HUD + (arrivee.y + 1) * CASE);
     }
 
     if (evt.type !== "collision") precedent = { x: evt.x, y: evt.y };

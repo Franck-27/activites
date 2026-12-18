@@ -25,14 +25,14 @@ async function charger() {
     importScripts(indexURL + "pyodide.js");
   }
   const py = await loadPyodide({ indexURL });
-  py.FS.mkdirTree("/home/pyodide/hero");
+  py.FS.mkdirTree("/home/pyodide/minecode");
   for (const fichier of FICHIERS_MOTEUR) {
     const url = new URL(`../../py/minecode/${fichier}`, self.location);
     const reponse = await fetch(url);
     if (!reponse.ok) throw new Error(`Fichier du moteur introuvable (${reponse.status}) : ${url.href}`);
-    py.FS.writeFile(`/home/pyodide/hero/${fichier}`, await reponse.text());
+    py.FS.writeFile(`/home/pyodide/minecode/${fichier}`, await reponse.text());
   }
-  py.runPython("import sys\nsys.path.insert(0, '/home/pyodide')\nimport héros.runner as runner");
+  py.runPython("import sys\nsys.path.insert(0, '/home/pyodide')\nimport minecode.runner as runner");
   return py.globals.get("runner");
 }
 
