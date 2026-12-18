@@ -14,7 +14,7 @@ import {
 import { creerEditeurBlocs } from "./blocs/blockly-setup.js";
 import { nombreDeLignes } from "./blocs/generator.js";
 
-const NB_NIVEAUX = 8;
+const NB_NIVEAUX = 9;
 const DELAI_DEBOUNCE_MS = 400;
 const params = new URLSearchParams(window.location.search);
 const MODE = params.get("mode") === "blocs" ? "blocs" : "python";

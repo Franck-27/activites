@@ -43,6 +43,7 @@ const DEFINITIONS = [
   // --- Mouvement : les actions du lutin ---
   { type: "lutin_avancer", message0: "avancer", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Avance d'une case vers la droite." },
   { type: "lutin_reculer", message0: "reculer", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Recule d'une case vers la gauche." },
+  { type: "lutin_sauter_haut", message0: "grand saut", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Saut de 3 cases de haut, sans avancer." },
   {
     type: "lutin_sauter",
     message0: "sauter de %1 cases",
@@ -159,6 +160,7 @@ const DEFINITIONS = [
 
   // --- Capteurs ---
   { type: "valeur_devant_buisson", message0: "buisson devant ?", output: "Boolean", colour: COULEUR.capteurs, tooltip: "Vrai si un buisson bloque le passage." },
+  { type: "valeur_detecter_obstacle", message0: "obstacle devant ?", output: "Boolean", colour: COULEUR.capteurs, tooltip: "Vrai s'il y a un obstacle ou un trou juste devant le lutin." },
   { type: "valeur_mesurer_hauteur", message0: "hauteur devant", output: null, colour: COULEUR.capteurs, tooltip: "0 si la case devant est libre, 1 pour un bloc, 2 pour deux blocs empilés." },
   { type: "valeur_lire_carte", message0: "lire la pancarte", output: null, colour: COULEUR.capteurs, tooltip: "Renvoie la hauteur n de la pile de blocs." },
   { type: "valeur_lire_nombre", message0: "nombre lu sur la pancarte", output: null, colour: COULEUR.capteurs, tooltip: "Renvoie le nombre écrit sur la pancarte juste devant toi." },
@@ -214,6 +216,8 @@ const FONCTION_DU_BLOC = {
   lutin_tirer: "tirer",
   valeur_mesurer_hauteur: "mesurer_hauteur",
   valeur_devant_buisson: "devant_est_buisson",
+  lutin_sauter_haut: "sauter_haut",
+  valeur_detecter_obstacle: "detecter_obstacle",
 };
 
 /** Boîte à outils Scratch. `fonctions` = liste du niveau ; null = tous les blocs. */
@@ -229,10 +233,10 @@ export function boiteOutils(fonctions = null) {
     kind: "categoryToolbox",
     contents: [
       categorie("Événements", COULEUR.evenements, [EVENEMENT_DEPART]),
-      categorie("Mouvement", COULEUR.mouvement, ["lutin_avancer", "lutin_reculer", "lutin_sauter", "lutin_descendre", "lutin_couper", "lutin_coup", "lutin_droite", "lutin_gauche", "lutin_tourner", "lutin_tirer", "lutin_ouvrir"]),
+      categorie("Mouvement", COULEUR.mouvement, ["lutin_avancer", "lutin_reculer", "lutin_sauter", "lutin_sauter_haut", "lutin_descendre", "lutin_couper", "lutin_coup", "lutin_droite", "lutin_gauche", "lutin_tourner", "lutin_tirer", "lutin_ouvrir"]),
       categorie("Apparence", COULEUR.apparence, ["lutin_afficher", "valeur_texte"]),
       categorie("Contrôle", COULEUR.controle, ["controle_repeter", "controle_jusqu_a", "controle_si", "controle_si_sinon", "lutin_attendre"]),
-      categorie("Capteurs", COULEUR.capteurs, ["valeur_devant_buisson", "valeur_mesurer_hauteur", "valeur_lire_carte", "valeur_lire_nombre"]),
+      categorie("Capteurs", COULEUR.capteurs, ["valeur_devant_buisson", "valeur_detecter_obstacle", "valeur_mesurer_hauteur", "valeur_lire_carte", "valeur_lire_nombre"]),
       categorie("Opérateurs", COULEUR.operateurs, ["valeur_nombre", "valeur_plus", "valeur_comparer", "operateur_non"]),
       categorie("Variables", COULEUR.variables, ["variable_mettre", "variable_ajouter", "valeur_variable"]),
     ].filter((c) => c.contents.length > 0),

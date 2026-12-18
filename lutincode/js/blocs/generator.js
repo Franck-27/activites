@@ -50,6 +50,8 @@ export function valeur(bloc) {
       return "mesurer_hauteur()";
     case "valeur_devant_buisson":
       return "devant_est_buisson()";
+    case "valeur_detecter_obstacle":
+      return "detecter_obstacle()";
     case "operateur_non":
       return `not (${entree(bloc, "BOOL", "False")})`;
     case "valeur_plus":
@@ -87,6 +89,9 @@ function instruction(bloc, indent, lignes) {
       lignes.push(p + (h ? `sauter(${valeur(h)})` : "sauter()"));
       return;
     }
+    case "lutin_sauter_haut":
+      lignes.push(p + "sauter_haut()");
+      return;
     case "lutin_descendre": {
       const h = bloc.getInputTargetBlock("HAUTEUR");
       lignes.push(p + (h ? `descendre(${valeur(h)})` : "descendre()"));

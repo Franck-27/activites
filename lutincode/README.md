@@ -60,12 +60,13 @@ py/lutin/engine.py         règles du jeu : grille, gravité, actions, victoire
 py/lutin/levels.py         tirage aléatoire d'un niveau (graine reproductible)
 py/lutin/errors.py         traduction des erreurs Python en français
 py/lutin/runner.py         point d'entrée : préparer un niveau, exécuter un programme
-levels/level1.json ... level8.json   les 8 niveaux (données)
+levels/level1.json ... level9.json   les 9 niveaux (données)
 data/api.json, data/memo.json        aide-mémoire des fonctions et mémo Scratch -> Python
-assets/                    sprites et décors (pixel art, 60 x 60 px par case)
+assets/                    sprites et décors utilisés par le jeu (pixel art, 80 px par case)
+hors_jeu/assets/             fichiers mis de côté (non chargés par le jeu, voir hors_jeu/README.md)
 docs/brief-assets.md       cahier des charges pour régénérer les graphismes
 tests/python/              tests du moteur et de tous les niveaux (CPython)
-tests/js/blocs.test.mjs    tests du générateur de blocs (Node)
+tests/js/blocs_mine.test.mjs, blocs_niveaux.test.mjs    tests du générateur de blocs et des niveaux en blocs (Node)
 tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 ```
 
@@ -103,8 +104,9 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | 6 | Défi : les tas de roches | `mesurer_hauteur()` puis `sauter(h)` | 12 |
 | 7 | Défi : pots et caisses | `coup()`, `mesurer_hauteur()`, boucle à deux tours | 12 |
 | 8 | Un bâton de dynamite | `tirer(distance)`, `tourner()` | 5 |
+| 9 | Les buissons du sentier | `while` avec `detecter_obstacle()` (notion de Pyrates, niveau 9) | 6 |
 
-**Aléatoire** : les niveaux 3, 4, 6 et 7 tirent des hauteurs au hasard. Chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil ; un essai raté entraîne une nouvelle carte au prochain « Exécuter » (sauf avec `?seed=N`). La valeur tirée n'est jamais envoyée au navigateur : seulement la grille déjà dessinée.
+**Aléatoire** : les niveaux 3, 4, 6, 7 (hauteurs) et 9 (nombre de buissons) tirent au hasard. Chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil ; un essai raté entraîne une nouvelle carte au prochain « Exécuter » (sauf avec `?seed=N`). La valeur tirée n'est jamais envoyée au navigateur : seulement la grille déjà dessinée.
 
 **Étoiles** : ⭐ niveau réussi ; ⭐⭐ réussi avec au plus 2 lignes de plus que la solution de référence ; ⭐⭐⭐ réussi avec une solution aussi courte que la référence.
 
@@ -131,12 +133,12 @@ Le banc d'essai du rendu (`tests/e2e/harness.html`) rejoue des journaux produits
 
 ```bash
 python3 -m unittest discover -s tests/python -v   # moteur, niveaux (40 graines), messages d'erreur
-node --test tests/js/blocs.test.mjs               # générateur de blocs (et ses solutions)
+npm run test:blocs                                    # générateur de blocs et niveaux en blocs (Node)
 ```
 
 Vérifié automatiquement : chaque niveau est résolu par sa solution d'exemple et par ses variantes sur 40 graines ;
 les mauvaises solutions échouent ; les messages d'erreur sont en français ; la boucle infinie est arrêtée ;
-Les solutions Blocs ne sont pas encore écrites pour cette version des niveaux : le mode Blocs n'est pas encore vérifié niveau par niveau.
+En mode Blocs, chaque niveau est résolu par le programme que l'élève construit en blocs, sur 40 graines (`tests/js/blocs_niveaux.test.mjs`). Les niveaux 4 et 5 ont une `solution_blocs` et une `max_lignes_blocs` propres : le compteur du niveau 5 demande une variable, et le `si / sinon` imbriqué du niveau 4 coûte deux lignes. Le mode Blocs n'a pas encore été joué à la souris dans le navigateur ; les blocs chargent sans erreur, hors fichiers son de Blockly absents (`vendor/blockly/media/*.mp3`, `*.wav`).
 
 **Non vérifié dans l'environnement de développement** (pas d'accès au CDN) : l'exécution réelle de Pyodide et
 de Blockly dans le navigateur. Il faut ouvrir le jeu avec une connexion internet pour le confirmer.

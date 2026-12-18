@@ -1,0 +1,45 @@
+{
+  "id": 9,
+  "titre": "Les buissons du sentier",
+  "notion": "while avec detecter_obstacle()",
+  "notion_detail": "`while detecter_obstacle():` répète tant qu'un obstacle bloque le chemin. Le nombre de buissons change à chaque partie : une boucle `for` ne suffit pas à savoir quand s'arrêter.",
+  "situation": "parcours_pyrates",
+  "decor": "mine_ardoise",
+  "description": "Un sentier de buissons, en nombre différent à chaque partie. Coupe chaque buisson qui bloque le passage, avance, et continue jusqu'à ce que le chemin soit libre. Le coffre est juste après le dernier buisson.",
+  "objectif": "couper les buissons jusqu'au coffre, puis ouvrir le coffre",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "S.??????........"
+  ],
+  "max_lignes": 6,
+  "aleatoire": {
+    "buissons": {
+      "min": 2,
+      "max": 4,
+      "symbole": "?",
+      "forme": "ligne"
+    }
+  },
+  "pancartes": [],
+  "fonctions_disponibles": [
+    "avancer",
+    "couper",
+    "detecter_obstacle",
+    "ouvrir"
+  ],
+  "solution_exemple": "avancer()\nwhile detecter_obstacle():\n    couper()\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "`detecter_obstacle()` vaut `True` tant qu'un buisson bloque la case devant toi.",
+    "Il faut d'abord `avancer()` une fois : au départ, la case devant toi est libre et la boucle ne tourne pas.",
+    "Dans la boucle, `couper()` enlève le buisson, puis `avancer()` te fait passer sur sa case."
+  ]
+}

@@ -19,7 +19,7 @@ def charger(chemin):
 
 class TestNiveauxMine(unittest.TestCase):
     def test_nombre_de_niveaux(self):
-        self.assertEqual(len(NIVEAUX), 8)
+        self.assertEqual(len(NIVEAUX), 9)
 
     def test_cartes_de_la_bonne_taille(self):
         for chemin in NIVEAUX:
