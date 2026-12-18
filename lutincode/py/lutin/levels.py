@@ -98,6 +98,8 @@ def resoudre(niveau, seed):
     for nom, spec in niveau.get("aleatoire", {}).items():
         valeur = _tirer(rng, spec)
         valeurs[nom] = valeur
+        if "symbole" not in spec and "table" not in spec:
+            continue  # tirage simple (ex. danger d'une planche), sans changer la carte
         if "table" in spec:
             _appliquer_table(grille, valeur, spec["table"])
             continue

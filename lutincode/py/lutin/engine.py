@@ -45,7 +45,6 @@ FONCTIONS = (
     "droite",
     "gauche",
     "coup",
-    "sauter_hauteur",
     "sauter_haut",
     "ramper",
     "detecter_obstacle",
@@ -204,13 +203,13 @@ class World:
             self._collision(
                 self.x,
                 self.y,
-                "La pieuvre t'a attrapé ! Il fallait sauter sur la planche quand elle sortait de l'eau.",
+                "Le rat t'a attrapé ! Il fallait sauter sur la planche quand il surgissait.",
             )
         if danger == "haut" and self.posture != (self.x, "rampe"):
             self._collision(
                 self.x,
                 self.y,
-                "La mouette t'a percuté ! Il fallait ramper pour la laisser passer.",
+                "La chauve-souris t'a percuté ! Il fallait ramper pour la laisser passer.",
             )
 
     def avancer(self):
@@ -393,10 +392,6 @@ class World:
         """Déplace le lutin d'une case vers la gauche (gravité appliquée)."""
         self._pas_horizontal(-1, "gauche")
 
-    def sauter_hauteur(self, hauteur):
-        """Saut de `hauteur` cases, comme sauter(hauteur)."""
-        self.sauter(hauteur)
-
     def sauter_haut(self):
         """Grand saut : 3 cases de haut (pour atteindre la plateforme supérieure)."""
         self.sauter(3)
@@ -446,16 +441,16 @@ class World:
             raise LutinError("Il n'y a rien à frapper devant ton lutin.", "absence")
 
     def ecouter_chaine(self):
-        """Le perroquet annonce le danger de la planche : "bas" (pieuvre) ou "haut" (mouette)."""
+        """Le canari annonce le danger de la planche : "bas" (rat) ou "haut" (chauve-souris)."""
         self._compter()
         danger = self.objets["danger"].get(self.x)
         if danger is None:
-            raise LutinError("Le perroquet ne voit aucun danger sur cette planche.", "absence")
+            raise LutinError("Le canari ne voit aucun danger sur cette planche.", "absence")
         self.lectures.append(("ecouter_chaine", danger))
         return danger
 
     def ecouter_nombre(self):
-        """Le perroquet donne le nombre tiré pour cette partie."""
+        """Le canari donne le nombre tiré pour cette partie."""
         self._compter()
         if "perroquet" not in self.valeurs:
             raise LutinError("Le perroquet n'a rien à dire dans ce niveau.", "absence")
@@ -516,6 +511,14 @@ class World:
             self._collision(cx, self.y, "Tu as tiré sur l'autre pirate ! Recommence.")
         if case == "O":
             self.grille[self.y][cx] = "."
+        if case == "Z":
+            # Une dynamite touchée explose : elle détruit les rochers (O) juste à côté.
+            self.grille[self.y][cx] = "."
+            for voisin in (cx - 1, cx, cx + 1):
+                if self._dans_grille(voisin, self.y) and self.grille[self.y][voisin] == "O":
+                    self.grille[self.y][voisin] = "."
+            self._evenement("explosion", cible_x=cx, cible_y=self.y)
+            return
         self._evenement("tirer", cible_x=cx, cible_y=self.y)
 
     def api(self):

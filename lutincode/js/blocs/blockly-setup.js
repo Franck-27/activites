@@ -58,6 +58,17 @@ const DEFINITIONS = [
     tooltip: "Descend verticalement. Sans nombre, une case.",
   },
   { type: "lutin_couper", message0: "couper le buisson", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Coupe le buisson juste devant." },
+  { type: "lutin_coup", message0: "frapper (coup)", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Frappe ce qui est juste devant : un pot disparaît." },
+  { type: "lutin_droite", message0: "aller à droite", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Se déplace d'une case vers la droite, sans changer de sens." },
+  { type: "lutin_gauche", message0: "aller à gauche", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Se déplace d'une case vers la gauche, sans changer de sens." },
+  { type: "lutin_tourner", message0: "tourner (changer de sens de tir)", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Change le sens de tir : droite, puis gauche, puis droite..." },
+  {
+    type: "lutin_tirer",
+    message0: "tirer à %1 cases",
+    args0: [{ type: "input_value", name: "DISTANCE", check: null }],
+    previousStatement: null, nextStatement: null, colour: COULEUR.mouvement,
+    tooltip: "Tire à cette distance, dans le sens courant. Touche un rocher ou fait exploser un bâton de dynamite.",
+  },
   { type: "lutin_ouvrir", message0: "ouvrir le coffre", previousStatement: null, nextStatement: null, colour: COULEUR.mouvement, tooltip: "Ouvre le coffre à côté du lutin." },
 
   // --- Apparence : dire un message ---
@@ -150,6 +161,7 @@ const DEFINITIONS = [
   { type: "valeur_devant_buisson", message0: "buisson devant ?", output: "Boolean", colour: COULEUR.capteurs, tooltip: "Vrai si un buisson bloque le passage." },
   { type: "valeur_mesurer_hauteur", message0: "hauteur devant", output: null, colour: COULEUR.capteurs, tooltip: "0 si la case devant est libre, 1 pour un bloc, 2 pour deux blocs empilés." },
   { type: "valeur_lire_carte", message0: "lire la pancarte", output: null, colour: COULEUR.capteurs, tooltip: "Renvoie la hauteur n de la pile de blocs." },
+  { type: "valeur_lire_nombre", message0: "nombre lu sur la pancarte", output: null, colour: COULEUR.capteurs, tooltip: "Renvoie le nombre écrit sur la pancarte juste devant toi." },
 
   // --- Opérateurs ---
   { type: "valeur_nombre", message0: "%1", args0: [{ type: "field_number", name: "N", value: 1, precision: 1 }], output: null, colour: COULEUR.operateurs, tooltip: "Un nombre." },
@@ -194,6 +206,12 @@ const FONCTION_DU_BLOC = {
   lutin_afficher: "print",
   valeur_texte: "print",
   valeur_lire_carte: "lire_pancarte",
+  valeur_lire_nombre: "lire_nombre",
+  lutin_coup: "coup",
+  lutin_droite: "droite",
+  lutin_gauche: "gauche",
+  lutin_tourner: "tourner",
+  lutin_tirer: "tirer",
   valeur_mesurer_hauteur: "mesurer_hauteur",
   valeur_devant_buisson: "devant_est_buisson",
 };
@@ -211,10 +229,10 @@ export function boiteOutils(fonctions = null) {
     kind: "categoryToolbox",
     contents: [
       categorie("Événements", COULEUR.evenements, [EVENEMENT_DEPART]),
-      categorie("Mouvement", COULEUR.mouvement, ["lutin_avancer", "lutin_reculer", "lutin_sauter", "lutin_descendre", "lutin_couper", "lutin_ouvrir"]),
+      categorie("Mouvement", COULEUR.mouvement, ["lutin_avancer", "lutin_reculer", "lutin_sauter", "lutin_descendre", "lutin_couper", "lutin_coup", "lutin_droite", "lutin_gauche", "lutin_tourner", "lutin_tirer", "lutin_ouvrir"]),
       categorie("Apparence", COULEUR.apparence, ["lutin_afficher", "valeur_texte"]),
       categorie("Contrôle", COULEUR.controle, ["controle_repeter", "controle_jusqu_a", "controle_si", "controle_si_sinon", "lutin_attendre"]),
-      categorie("Capteurs", COULEUR.capteurs, ["valeur_devant_buisson", "valeur_mesurer_hauteur", "valeur_lire_carte"]),
+      categorie("Capteurs", COULEUR.capteurs, ["valeur_devant_buisson", "valeur_mesurer_hauteur", "valeur_lire_carte", "valeur_lire_nombre"]),
       categorie("Opérateurs", COULEUR.operateurs, ["valeur_nombre", "valeur_plus", "valeur_comparer", "operateur_non"]),
       categorie("Variables", COULEUR.variables, ["variable_mettre", "variable_ajouter", "valeur_variable"]),
     ].filter((c) => c.contents.length > 0),

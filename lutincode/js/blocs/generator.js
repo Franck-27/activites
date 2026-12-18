@@ -44,6 +44,8 @@ export function valeur(bloc) {
       return nomVariable(bloc.getFieldValue("VAR"));
     case "valeur_lire_carte":
       return "lire_pancarte()";
+    case "valeur_lire_nombre":
+      return "lire_nombre()";
     case "valeur_mesurer_hauteur":
       return "mesurer_hauteur()";
     case "valeur_devant_buisson":
@@ -92,6 +94,21 @@ function instruction(bloc, indent, lignes) {
     }
     case "lutin_couper":
       lignes.push(p + "couper()");
+      return;
+    case "lutin_coup":
+      lignes.push(p + "coup()");
+      return;
+    case "lutin_droite":
+      lignes.push(p + "droite()");
+      return;
+    case "lutin_gauche":
+      lignes.push(p + "gauche()");
+      return;
+    case "lutin_tourner":
+      lignes.push(p + "tourner()");
+      return;
+    case "lutin_tirer":
+      lignes.push(p + `tirer(${entree(bloc, "DISTANCE", "1")})`);
       return;
     case "lutin_ouvrir":
       lignes.push(p + "ouvrir()");

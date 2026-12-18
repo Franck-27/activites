@@ -45,6 +45,7 @@ def prepare(niveau_json, seed):
         "grille": grille,
         "titre": niveau.get("titre", ""),
         "pancartes": [[x, y, str(v)] for x, y, v in pancartes(niveau, valeurs)],
+        "dangers": [[x, str(v)] for x, v in objets(niveau, valeurs)["danger"].items()],
     })
 
 

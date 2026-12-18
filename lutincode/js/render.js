@@ -1,11 +1,11 @@
 /**
- * Rendu Canvas (960 x 640) : HUD de 28 px + grille 16 x 10 de cases de 60 px + bande de terre de 12 px.
+ * Rendu Canvas (1280 x 840) : HUD de 28 px + grille 16 x 10 de cases de 80 px + bande de terre de 12 px.
  *
  * Ce module ne calcule aucune règle : il affiche la grille et rejoue le journal
  * d'actions renvoyé par le moteur Python (évenements).
  */
 
-export const CASE = 60;
+export const CASE = 80;
 export const COLONNES = 16;
 export const LIGNES = 10;
 export const HUD = 28;
@@ -14,11 +14,13 @@ export const BANDE_SOL = 12;
 /** Hauteur (en pixels de l'image 960 x 600) de la surface où le lutin marche, par décor. */
 export const LIGNE_MARCHE = {
   foret_sapins: 498, chemin_glace: 490, atelier: 482, village_neige: 497,
-  grotte_glace: 544, nuit_hiver: 488, riviere_gelee: 556,
+  grotte_glace: 544, nuit_hiver: 488, riviere_gelee: 556, mine_terre: 540, mine_mousse: 540, mine_ardoise: 540, mine_ocre: 540, mine_pierre: 540,
 };
 export const LIGNE_MARCHE_DEFAUT = 498;
-export const LARGEUR = 960;
-export const HAUTEUR = 640;
+export const LARGEUR = COLONNES * CASE;
+export const HAUTEUR = HUD + LIGNES * CASE + BANDE_SOL;
+/** Le lutin est dessiné plus grand qu'une case : ses pieds restent sur la case, sa tête dépasse. */
+export const ECHELLE_LUTIN = 2;
 
 const RACINE_ASSETS = "./assets";
 
@@ -30,27 +32,31 @@ const FOND_PAR_DECOR = {
   grotte_glace: "backgrounds/grotte_glace/grotte_glace.png",
   nuit_hiver: "backgrounds/nuit_hiver/nuit_hiver.png",
   riviere_gelee: "backgrounds/riviere_gelee/riviere_gelee.png",
+  mine_terre: "backgrounds/mine_terre/mine_terre.png",
+  mine_mousse: "backgrounds/mine_mousse/mine_mousse.png",
+  mine_ardoise: "backgrounds/mine_ardoise/mine_ardoise.png",
+  mine_ocre: "backgrounds/mine_ocre/mine_ocre.png",
+  mine_pierre: "backgrounds/mine_pierre/mine_pierre.png",
 };
 
 const TUILES = {
-  G: "sprites/obstacles/sol_neige_01.png",
+  G: "sprites/mine/G_sol.png",
   F: "sprites/obstacles/flocon_01.png",
-  M: "sprites/obstacles/glace_mur_01.png",
+  M: "sprites/mine/gemini/roche_solide.png",
   "|": "sprites/obstacles/glace_mur_01.png",
-  B: "sprites/obstacles/buche_01.png",
-  D: "sprites/obstacles/buisson_houx_01.png",
-  N: "sprites/obstacles/bloc_neige_01.png",
-  X: "sprites/obstacles/caisse_bois_01.png",
-  C: "sprites/obstacles/carte_01.png",
-  // Pack pixel Kenney (CC0), agrandi : clé, cadenas, pot, tonneau, dynamite, noix, pirate, planche.
-  Y: "sprites/pyrates/cle_01.png",
-  A: "sprites/pyrates/cadenas_01.png",
-  Q: "sprites/pyrates/pot_01.png",
-  K: "sprites/pyrates/tonneau_01.png",
-  Z: "sprites/pyrates/dynamite_01.png",
-  O: "sprites/pyrates/noix_01.png",
-  R: "sprites/pyrates/pirate_rival_01.png",
-  W: "sprites/pyrates/planche_01.png",
+  B: "sprites/mine/gemini/pont.png",
+  D: "sprites/mine/D_buisson.png",
+  N: "sprites/mine/N_neige.png",
+  X: "sprites/mine/gemini/caisse_bois.png",
+  C: "sprites/mine/gemini/pancarte.png",
+  Y: "sprites/mine/gemini/cle.png",
+  A: "sprites/mine/gemini/cadenas.png",
+  Q: "sprites/mine/gemini/pot.png",
+  K: "sprites/mine/gemini/caisse_bois.png",
+  Z: "sprites/mine/gemini/dynamite.png",
+  O: "sprites/mine/gemini/rocher.png",
+  R: "sprites/faune/rival.png", // 200 x 200, dessiné à l'échelle 1 px = 1 cm, pieds sur le bas de la case
+  W: "sprites/mine/gemini/planche.png",
 };
 
 const SPRITES_LUTIN = [
@@ -73,8 +79,10 @@ export async function chargerSprites() {
   const chemins = {};
   for (const [cle, chemin] of Object.entries(FOND_PAR_DECOR)) chemins[`fond_${cle}`] = `${RACINE_ASSETS}/${chemin}`;
   for (const [cle, chemin] of Object.entries(TUILES)) chemins[`tuile_${cle}`] = `${RACINE_ASSETS}/${chemin}`;
-  chemins.coffre_ferme = `${RACINE_ASSETS}/sprites/coffre/coffre_ferme.png`;
-  chemins.coffre_ouvert = `${RACINE_ASSETS}/sprites/coffre/coffre_ouvert.png`;
+  chemins.rat = `${RACINE_ASSETS}/sprites/faune/rat52.png`;
+  chemins.chauve_souris = `${RACINE_ASSETS}/sprites/faune/chauve_souris.png`;
+  chemins.coffre_ferme = `${RACINE_ASSETS}/sprites/mine/gemini/coffre_pieces.png`;
+  chemins.coffre_ouvert = `${RACINE_ASSETS}/sprites/mine/gemini/coffre_pieces.png`;
   chemins.panneau = `${RACINE_ASSETS}/sprites/obstacles/panneau_01.png`; // à créer (voir docs/brief-assets.md)
   chemins.sol_atelier = `${RACINE_ASSETS}/sprites/obstacles/sol_atelier_01.png`; // à créer (voir docs/brief-assets.md)
   for (const skin of ["m", "f"]) {
@@ -117,9 +125,10 @@ export class Scene {
   }
 
   /** Initialise la scène à partir de la grille résolue par Python. */
-  setNiveau({ grille, pancartes = [], titre, decor, skin }) {
+  setNiveau({ grille, pancartes = [], dangers = [], titre, decor, skin }) {
     this.grille = grille.map((l) => l.split(""));
     this.pancartes = new Map(pancartes.map(([x, y, texte]) => [`${x},${y}`, texte]));
+    this.dangers = new Map(dangers.map(([x, valeur]) => [x, valeur]));
     this.titre = titre || "";
     this.decor = decor || "foret_sapins";
     this.skin = skin || "m";
@@ -160,6 +169,7 @@ export class Scene {
       }
     }
     this._dessinerTrous();
+    this._dessinerDangers();
     if (this.afficherGrille) this._dessinerQuadrillage();
     this._dessinerLutin(maintenant);
   }
@@ -172,8 +182,9 @@ export class Scene {
     const { ctx } = this;
     const ligne = LIGNE_MARCHE[this.decor] ?? LIGNE_MARCHE_DEFAUT;
     const bas = HUD + LIGNES * CASE;
-    ctx.drawImage(fond, 0, 0, LARGEUR, ligne, 0, HUD, LARGEUR, LIGNES * CASE);
-    ctx.drawImage(fond, 0, fond.height - BANDE_SOL, LARGEUR, BANDE_SOL, 0, bas, LARGEUR, BANDE_SOL);
+    // Largeur de l'image source (960 px), et non LARGEUR : sinon le décor ne couvre qu'une partie du canevas.
+    ctx.drawImage(fond, 0, 0, fond.width, ligne, 0, HUD, LARGEUR, LIGNES * CASE);
+    ctx.drawImage(fond, 0, fond.height - BANDE_SOL, fond.width, BANDE_SOL, 0, bas, LARGEUR, BANDE_SOL);
   }
 
   _dessinerHud() {
@@ -198,10 +209,6 @@ export class Scene {
       this._image(img, px, py, CASE, () => this._rectangle(px, py, "P", "🎁"));
       return;
     }
-    if (c === "C") {
-      this._pancarte(px, py, this.pancartes.get(`${x},${y}`) ?? "");
-      return;
-    }
     if (c === "T") {
       this._image(this.sprites.panneau, px, py, CASE, () => this._panneau(px, py));
       return;
@@ -213,6 +220,11 @@ export class Scene {
     const cle = TUILES[c] ? `tuile_${c}` : null;
     if (!cle) return;
     const img = this.sprites[cle];
+    if (c === "R" && img) {
+      // Le rival fait 1,80 m : il déborde de sa case vers le haut, ses pieds restent sur le bas de la case.
+      this.ctx.drawImage(img, px + CASE / 2 - img.width / 2, py + CASE - img.height, img.width, img.height);
+      return;
+    }
     this._image(img, px, py, CASE, () => this._rectangle(px, py, c));
   }
 
@@ -381,18 +393,38 @@ export class Scene {
     }
   }
 
+  /**
+   * Dangers des planches : un rat sur la planche (« bas », il faut sauter) ou une chauve-souris
+   * en vol au-dessus (« haut », il faut ramper). Pour l'instant visibles en permanence.
+   */
+  _dessinerDangers() {
+    for (const [x, valeur] of this.dangers) {
+      const px = x * CASE;
+      const planche = HUD + (LIGNES - 1) * CASE; // haut de la rangée 9
+      if (valeur === "bas" && this.sprites.rat) {
+        const img = this.sprites.rat;
+        this.ctx.drawImage(img, px + CASE / 2 - img.width / 2, planche + CASE - img.height, img.width, img.height);
+      }
+      if (valeur === "haut" && this.sprites.chauve_souris) {
+        const img = this.sprites.chauve_souris;
+        this.ctx.drawImage(img, px + CASE / 2 - img.width / 2, planche - 40 - img.height, img.width, img.height);
+      }
+    }
+  }
+
   _dessinerLutin(maintenant) {
     const { x, y, decalageX, decalageY } = this.pose;
     let sprite = this.pose.sprite;
     if (sprite === "idle") sprite = Math.floor(maintenant / 400) % 2 ? "idle_02" : "idle_01";
     if (sprite === "marche") sprite = ["marche_01", "marche_02", "marche_03"][Math.floor(maintenant / 90) % 3];
     const img = this.sprites[`lutin_${this.skin}_${sprite}`];
-    const px = (x + decalageX) * CASE;
-    const py = HUD + (y + decalageY) * CASE;
-    this._image(img, px, py, CASE, () => {
+    const taille = CASE * ECHELLE_LUTIN;
+    const px = (x + decalageX) * CASE + CASE / 2 - taille / 2;
+    const py = HUD + (y + decalageY + 1) * CASE - taille; // pieds alignés sur le bas de la case
+    this._image(img, px, py, taille, () => {
       this.ctx.fillStyle = "#2a9d8f";
       this.ctx.beginPath();
-      this.ctx.arc(px + CASE / 2, py + CASE / 2, CASE / 2 - 6, 0, Math.PI * 2);
+      this.ctx.arc(px + taille / 2, py + taille / 2, taille / 2 - 6, 0, Math.PI * 2);
       this.ctx.fill();
     });
   }
@@ -443,6 +475,16 @@ export async function jouerEvenements(scene, evenements, { ralenti = 1, apresCha
       for (let cy = evt.cible_y; cy >= 0 && scene.grille[cy][cx] === "D"; cy--) {
         scene.grille[cy][cx] = ".";
       }
+    } else if (evt.type === "explosion") {
+      // La dynamite explose : la case et les rochers voisins disparaissent.
+      const { cible_x: cx, cible_y: cy } = evt;
+      for (let dx = -1; dx <= 1; dx++) {
+        const x = cx + dx;
+        if (x >= 0 && x < COLONNES && (scene.grille[cy][x] === "O" || scene.grille[cy][x] === "Z")) {
+          scene.grille[cy][x] = ".";
+        }
+      }
+      await image(duree).catch(() => {});
     } else if (evt.type === "ouvrir") {
       scene.coffreOuvert = true;
       scene.gagne = true;

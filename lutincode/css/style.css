@@ -265,7 +265,7 @@ details.bloc-outil[open] > summary { margin-bottom: 8px; }
   /* Colonne de droite : la scène, puis l'éditeur juste en dessous (pas de troisième colonne). */
   .colonne-jeu { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   /* La scène garde son rapport 3:2 et reste visible avec ses boutons sur l'écran. */
-  #canvas-jeu { width: min(100%, calc((100svh - 260px) * 1.5)); }
+  #canvas-jeu { width: min(100%, calc((100svh - 260px) * 1.5238)); }
   .colonne-jeu .editeur { min-height: 220px; max-height: none; }
   .colonne-jeu .numeros-lignes { min-height: 100%; }
 }

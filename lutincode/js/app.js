@@ -14,7 +14,7 @@ import {
 import { creerEditeurBlocs } from "./blocs/blockly-setup.js";
 import { nombreDeLignes } from "./blocs/generator.js";
 
-const NB_NIVEAUX = 11;
+const NB_NIVEAUX = 8;
 const DELAI_DEBOUNCE_MS = 400;
 const params = new URLSearchParams(window.location.search);
 const MODE = params.get("mode") === "blocs" ? "blocs" : "python";
@@ -32,6 +32,7 @@ let niveau = null;       // données JSON du niveau courant
 let niveauJson = null;   // même chose, sous forme de texte (pour le worker)
 let grilleDepart = null; // grille résolue (renvoyée par Python, sans valeur secrète)
 let pancartes = []; // [x, y, texte] : valeurs écrites sur les pancartes du niveau
+let dangers = []; // [x, "bas"|"haut"] : danger de chaque planche du niveau
 let graine = null;
 // Vrai après un essai raté d'un niveau à valeurs aléatoires : la carte change au prochain essai.
 let nouvelleCartePourProchainEssai = false;
@@ -238,7 +239,8 @@ async function preparerNiveau() {
     const resultat = await runner.preparer(niveauJson, graine);
     grilleDepart = resultat.grille;
     pancartes = resultat.pancartes || [];
-    scene.setNiveau({ grille: grilleDepart, pancartes, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    dangers = resultat.dangers || [];
+    scene.setNiveau({ grille: grilleDepart, pancartes, dangers, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     $("btn-reessayer").hidden = true;
   } catch (err) {
     consoleJeu.ajouter("erreur", err.message);
@@ -344,7 +346,7 @@ async function executer() {
   consoleJeu.ajouter("info", "Ton lutin se met en route…");
   try {
     const res = await runner.executer(code, JSON.stringify(reglesDuMode(niveau)), graine);
-    scene.setNiveau({ grille: grilleDepart, pancartes, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    scene.setNiveau({ grille: grilleDepart, pancartes, dangers, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     await jouerEvenements(scene, res.evenements, { ralenti: RALENTI / vitesseChoisie() });
 
     if (!res.gagne) nouvelleCartePourProchainEssai = true;
@@ -366,7 +368,7 @@ async function executer() {
     } else if (err.code === "timeout") {
       nouvelleCartePourProchainEssai = true;
       consoleJeu.ajouter("erreur", "Ton programme a dépassé le temps imparti (10 s). Vérifie qu'aucune boucle ne tourne indéfiniment.");
-      scene.setNiveau({ grille: grilleDepart, pancartes, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+      scene.setNiveau({ grille: grilleDepart, pancartes, dangers, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     } else {
       consoleJeu.ajouter("erreur", err.message);
     }
@@ -525,7 +527,7 @@ function brancherEvenements() {
   $("btn-arreter").addEventListener("click", () => {
     runner.arreter();
     consoleJeu.ajouter("info", "Programme arrêté.");
-    scene.setNiveau({ grille: grilleDepart, pancartes, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    scene.setNiveau({ grille: grilleDepart, pancartes, dangers, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     verrouiller(false);
   });
   $("btn-reinitialiser").addEventListener("click", reinitialiserCode);

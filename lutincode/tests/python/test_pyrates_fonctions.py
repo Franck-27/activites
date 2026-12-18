@@ -59,11 +59,6 @@ class TestCoup(unittest.TestCase):
 
 
 class TestSauts(unittest.TestCase):
-    def test_sauter_hauteur_equivaut_a_sauter(self):
-        m = monde(depart=(2, 9))
-        m.sauter_hauteur(2)
-        self.assertEqual(m.y, 7)
-
     def test_sauter_haut_monte_de_trois_cases(self):
         m = monde(depart=(2, 9))
         m.sauter_haut()
@@ -84,7 +79,7 @@ class TestPlanchesDangereuses(unittest.TestCase):
         m = monde(depart=(2, 9), objets={"danger": {2: "bas"}})
         with self.assertRaises(LutinError) as cm:
             m.avancer()
-        self.assertIn("pieuvre", cm.exception.message)
+        self.assertIn("rat", cm.exception.message)
 
     def test_mouette_passee_en_rampant(self):
         m = monde(depart=(2, 9), objets={"danger": {2: "haut"}})
@@ -97,7 +92,7 @@ class TestPlanchesDangereuses(unittest.TestCase):
         m = monde(depart=(2, 9), objets={"danger": {2: "haut"}})
         with self.assertRaises(LutinError) as cm:
             m.avancer()
-        self.assertIn("mouette", cm.exception.message)
+        self.assertIn("chauve-souris", cm.exception.message)
 
     def test_la_posture_ne_vaut_que_sur_sa_planche(self):
         m = monde(depart=(2, 9), objets={"danger": {3: "bas"}})

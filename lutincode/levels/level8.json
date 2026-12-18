@@ -1,12 +1,12 @@
 {
   "id": 8,
-  "titre": "L'escalier de caisses",
-  "notion": "boucle_for_avec_compteur",
-  "notion_detail": "compteur_depuis_0",
-  "situation": "parcours_structure",
-  "description": "Quatre caisses, de plus en plus hautes, bloquent le chemin. Le saut change à chaque caisse : une boucle avec un compteur peut le faire varier.",
-  "decor": "atelier",
-  "objectif": "atteindre le coffre à cadeaux",
+  "titre": "Un bâton de dynamite",
+  "notion": "boucle_avec_distance_et_sens",
+  "notion_detail": "pyrates",
+  "situation": "parcours_pyrates",
+  "description": "Deux groupes de rochers, à droite puis à gauche. Un bâton de dynamite est posé au milieu de chaque groupe : touché, il explose et détruit les rochers voisins. Vise chaque bâton avec tirer(distance), change de sens avec tourner(), puis ouvre le coffre. Tu as une limite de 5 lignes : tirer rocher par rocher ne suffit pas.",
+  "decor": "mine_pierre",
+  "objectif": "faire exploser les bâtons de dynamite à droite puis à gauche, ouvrir le coffre",
   "map": [
     "................",
     "................",
@@ -14,25 +14,23 @@
     "................",
     "................",
     "................",
-    ".........X......",
-    ".......X.X......",
-    ".....X.X.X......",
-    "..SX.X.X.X.P...."
+    "................",
+    "................",
+    "................",
+    ".OZO.SPOZO......"
   ],
   "max_lignes": 5,
-  "max_lignes_blocs": 7,
-  "solution_blocs": "i = 0\nwhile not (i == 4):\n    sauter(i + 1)\n    avancer()\n    avancer()\n    i = i + 1\nouvrir()",
   "aleatoire": {},
   "fonctions_disponibles": [
-    "avancer",
-    "sauter",
+    "tirer",
+    "tourner",
     "ouvrir"
   ],
-  "solution_exemple": "for i in range(0, 4):\n    sauter(i + 1)\n    avancer()\n    avancer()\nouvrir()",
+  "solution_exemple": "tirer(3)\ntourner()\ntirer(3)\nouvrir()",
   "solutions_alternatives": [],
   "indices": [
-    "Chaque caisse est plus haute que la précédente : le saut doit changer à chaque tour.",
-    "Utilise `for i in range(4):` : `i` vaut 0, puis 1, puis 2, puis 3.",
-    "Dans la boucle, écris `sauter(i + 1)` puis deux `avancer()`. Après la boucle, `ouvrir()`."
+    "`tirer(distance)` vise la case située à `distance` cases devant toi. Un bâton touché explose.",
+    "`tourner()` change le sens du lutin : il peut ensuite viser vers la gauche.",
+    "Un seul tir par bâton suffit : l'explosion détruit les rochers voisins."
   ]
 }
