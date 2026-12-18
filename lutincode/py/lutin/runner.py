@@ -8,18 +8,37 @@ Les deux fonctions renvoient une chaîne JSON : c'est la forme la plus simple à
 échanger avec JavaScript.
 """
 
+import ast
 import contextlib
 import io
 import json
 
-from .engine import LutinError, Victoire, World
+from .engine import FONCTIONS, LutinError, Victoire, World
 from .errors import ligne_du_programme, traduire
 from .levels import objets, pancartes, resoudre
+
+# Fonctions Python ordinaires : elles ne sont pas des notions de niveau.
+_BUILTINS_AUTORISES = {"print"}
 
 
 def _nb_lignes_utiles(code):
     """Compte les lignes non vides et non commentées (règle des lignes max)."""
     return sum(1 for l in code.split("\n") if l.strip() and not l.strip().startswith("#"))
+
+
+def fonction_non_disponible(arbre, disponibles):
+    """
+    Renvoie (nom, ligne) du premier appel à une fonction du jeu qui n'est pas
+    disponible dans ce niveau, sinon None. Les fonctions que l'élève définit
+    lui-même (def) ne sont jamais refusées.
+    """
+    definies = {n.name for n in ast.walk(arbre) if isinstance(n, ast.FunctionDef)}
+    interdites = set(FONCTIONS) - set(disponibles) - _BUILTINS_AUTORISES - definies
+    for noeud in ast.walk(arbre):
+        if isinstance(noeud, ast.Call) and isinstance(noeud.func, ast.Name):
+            if noeud.func.id in interdites:
+                return noeud.func.id, noeud.lineno
+    return None
 
 
 def _etoiles(niveau, code, gagne):
@@ -82,8 +101,19 @@ def run(code, niveau_json, seed):
 
     try:
         objet = compile(code, "<programme>", "exec")
+        arbre = ast.parse(code, "<programme>")
     except (SyntaxError, IndentationError) as exc:
         resultat["erreur"] = traduire(exc, code)
+        return json.dumps(resultat)
+
+    # Une fonction vue plus tard dans la progression n'est pas utilisable ici.
+    interdite = fonction_non_disponible(arbre, niveau.get("fonctions_disponibles", []))
+    if interdite is not None:
+        nom, ligne = interdite
+        resultat["erreur"] = {
+            "message": f"La fonction {nom}() n'est pas encore disponible dans ce niveau. Utilise seulement les fonctions de l'aide.",
+            "ligne": ligne,
+        }
         return json.dumps(resultat)
 
     try:

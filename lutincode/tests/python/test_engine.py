@@ -9,6 +9,7 @@ RACINE = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "py"))
 
 from lutin import runner  # noqa: E402
+from lutin.engine import FONCTIONS  # noqa: E402
 
 
 def niveau(n):
@@ -17,6 +18,14 @@ def niveau(n):
 
 def lancer(n, code, seed=1):
     return json.loads(runner.run(code, json.dumps(niveau(n)), seed))
+
+
+def lancer_complet(n, code, seed=1):
+    """Messages du moteur : toutes les fonctions sont disponibles.
+    La règle de progression (fonction absente du niveau) est testée dans TestProgression."""
+    data = niveau(n)
+    data["fonctions_disponibles"] = list(FONCTIONS)
+    return json.loads(runner.run(code, json.dumps(data), seed))
 
 
 class TestMauvaisesSolutions(unittest.TestCase):
@@ -65,7 +74,7 @@ class TestMauvaisesSolutions(unittest.TestCase):
             self.assertEqual(res["impressions"], [str(attendu)], f"graine {seed}")
 
     def test_sans_ouvrir(self):
-        res = lancer(2, "reculer()")
+        res = lancer_complet(2, "reculer()")
         self.assertFalse(res["gagne"])
         self.assertIn("ouvrir()", res["erreur"]["message"])
 
@@ -147,7 +156,7 @@ class TestMessagesFrancais(unittest.TestCase):
         self.assertEqual(res["evenements"], [], "le programme ne doit pas s'exécuter")
 
     def test_boucle_infinie_interrompue(self):
-        res = lancer(11, "while True:\n    attendre()\nouvrir()")
+        res = lancer_complet(11, "while True:\n    attendre()\nouvrir()")
         self.assertIn("trop d'actions", res["erreur"]["message"])
 
     def test_saut_hauteur_invalide(self):
@@ -155,8 +164,41 @@ class TestMessagesFrancais(unittest.TestCase):
         self.assertIn("entier au moins égal à 1", res["erreur"]["message"])
 
     def test_lire_pancarte_absente(self):
-        res = lancer(2, "n = lire_pancarte()\nouvrir()")
+        res = lancer_complet(2, "n = lire_pancarte()\nouvrir()")
         self.assertIn("pas de pancarte", res["erreur"]["message"])
+
+
+class TestProgression(unittest.TestCase):
+    """Une fonction vue plus tard dans la progression n'est pas utilisable avant son niveau."""
+
+    def test_lire_pancarte_refusee_au_niveau_1(self):
+        res = lancer(1, "lire_pancarte()\navancer()\nouvrir()")
+        self.assertFalse(res["gagne"])
+        self.assertIn("lire_pancarte() n'est pas encore disponible", res["erreur"]["message"])
+        self.assertEqual(res["erreur"]["ligne"], 1)
+        self.assertEqual(res["evenements"], [], "le programme ne doit pas s'exécuter")
+
+    def test_fonction_du_niveau_acceptee(self):
+        # Niveau 4 : lire_pancarte fait partie des fonctions disponibles.
+        res = lancer(4, "n = lire_pancarte()\nsauter(n)\navancer()\nouvrir()")
+        self.assertNotIn("disponible", res["erreur"] and res["erreur"]["message"] or "")
+
+    def test_print_toujours_permis(self):
+        # Niveau 7 : la solution tient en 11 lignes, il reste la place pour un print().
+        solution = niveau(7)["solution_exemple"]
+        res = lancer(7, "print('bonjour')\n" + solution)
+        self.assertIsNone(res["erreur"])
+        self.assertTrue(res["gagne"])
+
+    def test_fonction_definie_par_l_eleve_non_refusee(self):
+        # Le nom est refusé seulement s'il appartient à une fonction du jeu non disponible.
+        res = lancer(1, "def lire_pancarte():\n    return 1\nlire_pancarte()")
+        self.assertNotIn("pas encore disponible", res["erreur"] and res["erreur"]["message"] or "")
+
+    def test_appel_dans_branche_jamais_executee_refuse(self):
+        # L'analyse porte sur le programme entier, pas seulement sur ce qui s'exécute.
+        res = lancer(7, "if False:\n    lire_pancarte()\navancer()\nouvrir()")
+        self.assertIn("pas encore disponible", res["erreur"]["message"])
 
 
 class TestRegles(unittest.TestCase):
@@ -171,7 +213,7 @@ class TestRegles(unittest.TestCase):
         self.assertIn("bonjour", res["impressions"])
 
     def test_couper_sans_buisson(self):
-        res = lancer(2, "couper()\nouvrir()")
+        res = lancer_complet(2, "couper()\nouvrir()")
         self.assertIn("aucun buisson", res["erreur"]["message"])
 
     def test_couper_coupe_toute_la_colonne(self):

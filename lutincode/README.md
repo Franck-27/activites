@@ -80,6 +80,8 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 - Un obstacle ou un plafond arrête le lutin : le programme s'arrête et un message en français explique pourquoi.
 - `ouvrir()` gagne si le coffre est sur la case du lutin ou à côté.
 
+Une fonction du jeu absente de la liste « fonctions_disponibles » du niveau est refusée avec un message en français, même dans une branche jamais exécutée. Une fonction définie par l'élève avec `def` n'est jamais refusée.
+
 | Fonction | Rôle |
 |---|---|
 | `avancer()` / `reculer()` | déplacement d'une case, puis gravité |
@@ -107,7 +109,7 @@ tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 | 10 | Les buissons à couper | `for` sans variable, avec une action | `for _ in range(3):` `couper()` `avancer()` |
 | 11 | Le chemin du sapin géant | `while` et combinaison | `n = lire_pancarte()`, `sauter(n)`, puis `while devant_est_buisson():` |
 
-**Aléatoire** : chaque partie est tirée avec une graine (`seed`) gardée sur l'appareil. Hauteur de la pile (niveaux 4 et 11),
+**Aléatoire** : chaque niveau à valeurs tirées (`seed`) change de carte à chaque nouvel essai raté, pour qu'un élève ne puisse pas coder la valeur en dur. Un essai qui échoue entraîne une nouvelle carte au prochain « Exécuter ». Le bouton « nouvelle carte » reste disponible. `?seed=N` fixe la carte et désactive ce renouvellement. Hauteur de la pile (niveaux 4 et 11),
 sens du mur (niveau 6), nombre de buissons (niveau 11). La hauteur `n` est écrite sur la pancarte (case `C`, à droite du lutin) :
 l'élève la lit avec `lire_pancarte()` dans son programme. Elle se voit aussi sur la pile, mais la solution doit marcher pour toute valeur.
 Le navigateur ne reçoit jamais la valeur tirée elle-même : seulement la grille déjà dessinée.

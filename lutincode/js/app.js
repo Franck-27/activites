@@ -33,6 +33,8 @@ let niveauJson = null;   // même chose, sous forme de texte (pour le worker)
 let grilleDepart = null; // grille résolue (renvoyée par Python, sans valeur secrète)
 let pancartes = []; // [x, y, texte] : valeurs écrites sur les pancartes du niveau
 let graine = null;
+// Vrai après un essai raté d'un niveau à valeurs aléatoires : la carte change au prochain essai.
+let nouvelleCartePourProchainEssai = false;
 let scene = null;
 let editeurBlocs = null;
 let sauvegardeEnAttente = null;
@@ -67,6 +69,21 @@ async function chargerNiveau(id) {
 
 function nouvelleGraine() {
   return 1 + Math.floor(Math.random() * 2147483646);
+}
+
+/** Un niveau a des valeurs tirées au hasard (?, pancartes, colonnes aléatoires). */
+function niveauAleatoire() {
+  return Object.keys(niveau?.aleatoire || {}).length > 0 && SEED_IMPOSEE === null;
+}
+
+async function changerCartePourEssai() {
+  nouvelleCartePourProchainEssai = false;
+  graine = nouvelleGraine();
+  etat.seeds[niveau.id] = graine;
+  sauvegarder();
+  $("badge-graine").textContent = `Carte n° ${graine}`;
+  await preparerNiveau();
+  consoleJeu.ajouter("info", "Nouvelle carte : les valeurs ont changé pour ce nouvel essai.");
 }
 
 function graineDuNiveau(id) {
@@ -163,6 +180,7 @@ async function ouvrirNiveau(id, { forcer = false } = {}) {
   }
   niveau = donnees;
   niveauJson = JSON.stringify(donnees);
+  nouvelleCartePourProchainEssai = false;
   graine = graineDuNiveau(id);
 
   $("ecran-accueil").hidden = true;
@@ -318,12 +336,18 @@ async function executer() {
   }
   verrouiller(true);
   consoleJeu.vider();
+  try {
+    if (nouvelleCartePourProchainEssai && niveauAleatoire()) await changerCartePourEssai();
+  } catch (err) {
+    consoleJeu.ajouter("erreur", err.message);
+  }
   consoleJeu.ajouter("info", "Ton lutin se met en route…");
   try {
     const res = await runner.executer(code, JSON.stringify(reglesDuMode(niveau)), graine);
     scene.setNiveau({ grille: grilleDepart, pancartes, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     await jouerEvenements(scene, res.evenements, { ralenti: RALENTI / vitesseChoisie() });
 
+    if (!res.gagne) nouvelleCartePourProchainEssai = true;
     for (const texte of res.impressions) consoleJeu.ajouter("info", texte);
     for (const lecture of res.lectures) {
       consoleJeu.ajouter("lecture", `${lecture.fonction}() renvoie ${lecture.valeur}`);
@@ -340,6 +364,7 @@ async function executer() {
     if (err.code === "arret") {
       // Arrêt demandé par l'élève : le message est déjà affiché par le bouton.
     } else if (err.code === "timeout") {
+      nouvelleCartePourProchainEssai = true;
       consoleJeu.ajouter("erreur", "Ton programme a dépassé le temps imparti (10 s). Vérifie qu'aucune boucle ne tourne indéfiniment.");
       scene.setNiveau({ grille: grilleDepart, pancartes, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
     } else {
