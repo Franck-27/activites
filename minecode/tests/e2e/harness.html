@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <base href="../../" />
+  <title>Banc d'essai du rendu Mine Code</title>
+  <style>body{margin:0;background:#222}canvas{display:block;image-rendering:pixelated;width:960px;height:640px}</style>
+</head>
+<body>
+  <canvas id="canvas-jeu" width="960" height="640"></canvas>
+  <script type="module">
+    // Rejoue un journal réel produit par le moteur Python (tests/e2e/make_fixtures.py).
+    import { chargerSprites, Scene, jouerEvenements } from "../../js/render.js";
+    const nom = new URLSearchParams(location.search).get("fixture") || "level1";
+    const fixture = await (await fetch(`tests/e2e/fixtures/${nom}.json`)).json();
+    const sprites = await chargerSprites();
+    const scene = new Scene(document.getElementById("canvas-jeu"), sprites);
+    scene.setNiveau({ grille: fixture.grille_depart, titre: fixture.titre, decor: fixture.decor, skin: "m" });
+    const boucle = (t) => { scene.dessiner(t); requestAnimationFrame(boucle); };
+    requestAnimationFrame(boucle);
+    window.__erreurs = [];
+    window.addEventListener("error", (e) => window.__erreurs.push(e.message));
+    await jouerEvenements(scene, fixture.evenements, { ralenti: 0.05 });
+    await new Promise((r) => setTimeout(r, 900));
+    window.__fini = true;
+  </script>
+</body>
+</html>

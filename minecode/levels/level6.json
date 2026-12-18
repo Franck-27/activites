@@ -1,0 +1,60 @@
+{
+  "id": 6,
+  "titre": "Défi : les tas de roches",
+  "notion": "mesure et saut",
+  "notion_detail": "`h = mesurer_hauteur()` renvoie le nombre de blocs juste devant le héros : on garde ce nombre dans une variable, puis on saute avec `sauter(h)`.",
+  "situation": "parcours_pyrates",
+  "description": "Trois tas de roches, de hauteur différente à chaque partie. Mesure chaque tas juste devant toi, saute exactement sa hauteur, puis ouvre le coffre. Pas d'être vivant : seulement des pierres.",
+  "decor": "mine_ardoise",
+  "objectif": "lire chaque hauteur, sauter, ouvrir le coffre",
+  "map": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "..1..2..3.......",
+    "..1..2..3.......",
+    "..1..2..3.......",
+    "..1..2..3.......",
+    "S.1..2..3.P....."
+  ],
+  "max_lignes": 12,
+  "aleatoire": {
+    "h1": {
+      "min": 2,
+      "max": 5,
+      "symbole": "1",
+      "forme": "pile",
+      "bloc": "M"
+    },
+    "h2": {
+      "min": 2,
+      "max": 5,
+      "symbole": "2",
+      "forme": "pile",
+      "bloc": "M"
+    },
+    "h3": {
+      "min": 2,
+      "max": 5,
+      "symbole": "3",
+      "forme": "pile",
+      "bloc": "M"
+    }
+  },
+  "pancartes": [],
+  "fonctions_disponibles": [
+    "avancer",
+    "sauter",
+    "mesurer_hauteur",
+    "ouvrir"
+  ],
+  "solution_exemple": "for _ in range(3):\n    avancer()\n    h = mesurer_hauteur()\n    sauter(h)\n    avancer()\n    avancer()\nouvrir()",
+  "solutions_alternatives": [],
+  "indices": [
+    "`mesurer_hauteur()` renvoie le nombre de blocs juste devant toi. Garde-le dans une variable.",
+    "Après un `avancer()`, le tas est juste devant toi : c'est là qu'il faut mesurer.",
+    "Le même motif se répète trois fois : écris-le une seule fois dans un `for`."
+  ]
+}
