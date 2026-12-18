@@ -234,13 +234,18 @@ async function chargerJson(url) {
   return reponse.json();
 }
 
+/** Dessine le niveau courant (grille de départ, pancartes, décor) dans la scène. */
+function afficherNiveauEnScene() {
+  scene.setNiveau({ grille: grilleDepart, pancartes, dangers, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+}
+
 async function preparerNiveau() {
   try {
     const resultat = await runner.preparer(niveauJson, graine);
     grilleDepart = resultat.grille;
     pancartes = resultat.pancartes || [];
     dangers = resultat.dangers || [];
-    scene.setNiveau({ grille: grilleDepart, pancartes, dangers, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    afficherNiveauEnScene();
     $("btn-reessayer").hidden = true;
   } catch (err) {
     consoleJeu.ajouter("erreur", err.message);
@@ -346,7 +351,7 @@ async function executer() {
   consoleJeu.ajouter("info", "Ton lutin se met en route…");
   try {
     const res = await runner.executer(code, JSON.stringify(reglesDuMode(niveau)), graine);
-    scene.setNiveau({ grille: grilleDepart, pancartes, dangers, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    afficherNiveauEnScene();
     await jouerEvenements(scene, res.evenements, { ralenti: RALENTI / vitesseChoisie() });
 
     if (!res.gagne) nouvelleCartePourProchainEssai = true;
@@ -368,7 +373,7 @@ async function executer() {
     } else if (err.code === "timeout") {
       nouvelleCartePourProchainEssai = true;
       consoleJeu.ajouter("erreur", "Ton programme a dépassé le temps imparti (10 s). Vérifie qu'aucune boucle ne tourne indéfiniment.");
-      scene.setNiveau({ grille: grilleDepart, pancartes, dangers, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+      afficherNiveauEnScene();
     } else {
       consoleJeu.ajouter("erreur", err.message);
     }
@@ -527,7 +532,7 @@ function brancherEvenements() {
   $("btn-arreter").addEventListener("click", () => {
     runner.arreter();
     consoleJeu.ajouter("info", "Programme arrêté.");
-    scene.setNiveau({ grille: grilleDepart, pancartes, dangers, titre: niveau.titre, decor: niveau.decor, skin: etat.skin });
+    afficherNiveauEnScene();
     verrouiller(false);
   });
   $("btn-reinitialiser").addEventListener("click", reinitialiserCode);

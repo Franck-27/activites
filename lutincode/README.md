@@ -65,8 +65,8 @@ data/api.json, data/memo.json        aide-mémoire des fonctions et mémo Scratc
 assets/                    sprites et décors utilisés par le jeu (pixel art, 80 px par case)
 hors_jeu/assets/             fichiers mis de côté (non chargés par le jeu, voir hors_jeu/README.md)
 docs/brief-assets.md       cahier des charges pour régénérer les graphismes
-tests/python/              tests du moteur et de tous les niveaux (CPython)
-tests/js/blocs_mine.test.mjs, blocs_niveaux.test.mjs    tests du générateur de blocs et des niveaux en blocs (Node)
+tests/python/              tests du moteur (test_engine), des niveaux (test_niveaux) et de l'aide commune (aide.py)
+tests/js/blocs.test.mjs, blocs_aide.mjs    tests du générateur de blocs, des niveaux en blocs et de la boîte à outils (Node)
 tests/e2e/                 banc d'essai du rendu (rejeu de journaux réels)
 ```
 

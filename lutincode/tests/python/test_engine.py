@@ -5,26 +5,7 @@ import pathlib
 import sys
 import unittest
 
-RACINE = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(RACINE / "py"))
-
-from lutin import runner  # noqa: E402
-from lutin.engine import FONCTIONS  # noqa: E402
-
-
-def niveau(n):
-    return json.loads((RACINE / "levels" / f"level{n}.json").read_text(encoding="utf-8"))
-
-
-def lancer(n, code, seed=1):
-    return json.loads(runner.run(code, json.dumps(niveau(n)), seed))
-
-
-def lancer_complet(n, code, seed=1):
-    """Messages du moteur : toutes les fonctions sont disponibles (la règle de progression est testée à part)."""
-    data = niveau(n)
-    data["fonctions_disponibles"] = list(FONCTIONS)
-    return json.loads(runner.run(code, json.dumps(data), seed))
+from aide import RACINE, lancer, niveau, runner  # noqa: E402
 
 
 class TestMauvaisesSolutions(unittest.TestCase):
@@ -49,7 +30,7 @@ class TestMauvaisesSolutions(unittest.TestCase):
 
     def test_couper_sans_buisson_echoue(self):
         code = "avancer()\ncouper()\navancer()\nouvrir()"
-        self.assertFalse(lancer_complet(1, code)["gagne"])
+        self.assertFalse(lancer(1, complet=True, code=code)["gagne"])
 
     def test_niveau7_elif_sans_mesure_echoue(self):
         # Sans mesurer_hauteur, avancer partout heurte le premier bloc.
@@ -152,7 +133,7 @@ class TestMessagesFrancais(unittest.TestCase):
         self.assertEqual(res["evenements"], [], "le programme ne doit pas s'exécuter")
 
     def test_boucle_infinie_interrompue(self):
-        res = lancer_complet(7, "while True:\n    attendre()\nouvrir()")
+        res = lancer(7, complet=True, code="while True:\n    attendre()\nouvrir()")
         self.assertIn("trop d'actions", res["erreur"]["message"])
 
     def test_saut_hauteur_invalide(self):
@@ -160,7 +141,7 @@ class TestMessagesFrancais(unittest.TestCase):
         self.assertIn("entier au moins égal à 1", res["erreur"]["message"])
 
     def test_lire_pancarte_absente(self):
-        res = lancer_complet(2, "n = lire_pancarte()\nouvrir()")
+        res = lancer(2, complet=True, code="n = lire_pancarte()\nouvrir()")
         self.assertIn("pas de pancarte", res["erreur"]["message"])
 
 
@@ -176,7 +157,7 @@ class TestRegles(unittest.TestCase):
         self.assertIn("bonjour", res["impressions"])
 
     def test_couper_sans_buisson(self):
-        res = lancer_complet(1, "couper()\nouvrir()")
+        res = lancer(1, complet=True, code="couper()\nouvrir()")
         self.assertIn("aucun buisson", res["erreur"]["message"])
 
 

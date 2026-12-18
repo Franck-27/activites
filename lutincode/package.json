@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "test:python": "python3 -m unittest discover -s tests/python -v",
-    "test:blocs": "node --test tests/js/blocs_mine.test.mjs tests/js/blocs_niveaux.test.mjs",
+    "test:blocs": "node --test tests/js/blocs.test.mjs",
     "test": "npm run test:python && npm run test:blocs",
     "fixtures": "python3 tests/e2e/make_fixtures.py",
     "serve": "python3 -m http.server 8080"
