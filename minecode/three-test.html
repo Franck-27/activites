@@ -21,9 +21,15 @@
       const reponse = await fetch(`levels/level${niveau}.json`);
       const donnees = await reponse.json();
       const scene = new Scene3D(document.getElementById("scene"));
+      await scene.chargerModeles();
       scene.setNiveau({ map: donnees.map });
-      scene.dessiner();
       window.scene3d = scene;
+      // Boucle de rendu comme dans le jeu : les textures arrivent après le premier dessin.
+      const boucle = (t) => {
+        scene.dessiner(t);
+        requestAnimationFrame(boucle);
+      };
+      requestAnimationFrame(boucle);
     } catch (e) {
       erreur.textContent = "Erreur : " + e.message;
       console.error(e);
