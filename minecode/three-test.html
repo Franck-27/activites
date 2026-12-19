@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mine Code 3D : test</title>
+  <style>
+    html, body { margin: 0; background: #1d2a33; height: 100%; }
+    canvas { display: block; width: 100vw; height: auto; max-height: 100vh; image-rendering: auto; }
+    #erreur { color: #ff8a8a; font: 14px system-ui; padding: 8px; }
+  </style>
+</head>
+<body>
+  <canvas id="scene" width="1280" height="840"></canvas>
+  <div id="erreur"></div>
+  <script type="module">
+    import { Scene3D } from "./js/render3d.js";
+    const erreur = document.getElementById("erreur");
+    try {
+      const niveau = new URLSearchParams(location.search).get("niveau") || "8";
+      const reponse = await fetch(`levels/level${niveau}.json`);
+      const donnees = await reponse.json();
+      const scene = new Scene3D(document.getElementById("scene"));
+      scene.setNiveau({ map: donnees.map });
+      scene.dessiner();
+      window.scene3d = scene;
+    } catch (e) {
+      erreur.textContent = "Erreur : " + e.message;
+      console.error(e);
+    }
+  </script>
+</body>
+</html>
