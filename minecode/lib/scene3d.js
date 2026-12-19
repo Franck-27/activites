@@ -2,50 +2,23 @@
  * Rendu 3D de Mine Code avec Three.js (prototype de la branche three-version).
  *
  * Caméra orthographique : pas de perspective, donc la grille reste lisible.
- * Les blocs et le personnage sont des modèles Kenney (CC0), chargés avec js/glb.js.
+ * Les modèles viennent du catalogue `ressources.js` et sont chargés avec `glb.js`.
  * Si le personnage ne charge pas, un personnage de substitution fait de formes simples
  * reste affiché.
  *
- * Interface volontairement proche de `Scene` (render.js) : chargerModeles(),
+ * Interface volontairement proche de `Scene` (js/render.js) : chargerModeles(),
  * setNiveau(), setPose(), dessiner().
  */
 import * as THREE from "../vendor/three/three.module.min.js";
 import { chargerGlb } from "./glb.js";
-
-/** Modèle Kenney utilisé pour chaque lettre de la carte (lettres du moteur Python). */
-const MODELES = {
-  G: "block-grass", // terre
-  F: "block-grass", // terre foncée
-  A: "block-grass", // bloc spécial
-  M: "block-snow", // pierre
-  B: "block-snow", // roche sombre
-  "|": "block-snow", // mur
-  D: "block-snow", // terre à casser
-  N: "block-snow", // bloc spécial
-  X: "block-snow", // bloc spécial
-  Q: "block-snow", // rocher friable
-  O: "rocks", // rocher
-  Z: "bomb", // dynamite
-  K: "key", // clé
-};
-
-/** Modèles de petite taille : posés au sol, sans réduction. */
-const PETITS = new Set(["rocks", "bomb", "key"]);
-
-/** Teinte appliquée au modèle pour distinguer les types de case. */
-const TEINTES = {
-  F: 0x9a7a5a,
-  D: 0xffb070,
-  B: 0x8a8a9a,
-  "|": 0x777788,
-  Q: 0xc8c8c8,
-  A: 0x9fd08a,
-  N: 0x9aa0aa,
-  X: 0xd8c6a0,
-};
-
-/** Réduction des blocs complets : leur emprise fait environ 1,08 case, on laisse un liseré. */
-const ECHELLE_BLOC = 0.925;
+import {
+  DOSSIERS,
+  ECHELLE_BLOC,
+  MODELES_CASES,
+  PERSONNAGE,
+  PETITS_MODELES,
+  TEINTES_CASES,
+} from "./ressources.js";
 
 export class Scene3D {
   /**
@@ -67,7 +40,8 @@ export class Scene3D {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x1d2a33);
+    this.scene.background = new THREE.Color(0x2a3b46);
+    this.renderer.toneMappingExposure = 1.15;
 
     // Vue orthographique, légèrement inclinée vers le bas pour donner du relief.
     const hauteurVue = lignes + 1.6;
@@ -92,10 +66,10 @@ export class Scene3D {
   }
 
   _eclairer() {
-    const ambiante = new THREE.HemisphereLight(0xcfe3ff, 0x3a2a1a, 0.9);
+    const ambiante = new THREE.HemisphereLight(0xcfe3ff, 0x5a4330, 1.6);
     this.scene.add(ambiante);
 
-    const soleil = new THREE.DirectionalLight(0xffe2b0, 2.2);
+    const soleil = new THREE.DirectionalLight(0xffe2b0, 2.8);
     soleil.position.set(4, 8, 14);
     soleil.castShadow = true;
     soleil.shadow.mapSize.set(2048, 2048);
@@ -152,8 +126,8 @@ export class Scene3D {
    * Charge les modèles 3D (blocs et personnage). À appeler avant setNiveau().
    * Si le personnage ne charge pas, le personnage de substitution reste affiché.
    */
-  async chargerModeles({ dossierBlocs = "assets/kenney/platformer/", heros = "assets/kenney/blocky/character-a.glb" } = {}) {
-    const noms = [...new Set(Object.values(MODELES))];
+  async chargerModeles({ dossierBlocs = DOSSIERS.blocs, heros = PERSONNAGE } = {}) {
+    const noms = [...new Set(Object.values(MODELES_CASES))];
     const charges = await Promise.all(noms.map((nom) => chargerGlb(`${dossierBlocs}${nom}.glb`)));
     this.modeles = new Map(noms.map((nom, i) => [nom, charges[i]]));
 
@@ -183,6 +157,24 @@ export class Scene3D {
     this.substitut.visible = false;
     this.hero.add(modele);
     this.heroModele = modele;
+
+    // Animations du modèle : « idle » en boucle, « walk » joué à chaque déplacement.
+    this.mixer = new THREE.AnimationMixer(modele);
+    this.mixer.addEventListener("finished", () => this.jouer("idle"));
+    this.jouer("idle");
+  }
+
+  /** Lance une animation du personnage par son nom (ex. « idle », « walk »). */
+  jouer(nom, { unefois = false } = {}) {
+    if (!this.mixer) return;
+    const clip = this.heroModele.animations.find((c) => c.name === nom);
+    if (!clip) return;
+    const action = this.mixer.clipAction(clip);
+    this.mixer.stopAllAction();
+    action.reset();
+    action.setLoop(unefois ? THREE.LoopOnce : THREE.LoopRepeat, Infinity);
+    action.clampWhenFinished = unefois;
+    action.play();
   }
 
   /** Position monde d'une case (x, y) de la grille, la ligne 0 étant en haut. */
@@ -193,10 +185,10 @@ export class Scene3D {
   /** Gabarit d'un bloc : modèle teinté si besoin, préparé une fois par lettre. */
   _gabarit(lettre) {
     if (this.gabarits.has(lettre)) return this.gabarits.get(lettre);
-    const nom = MODELES[lettre] ?? "block-grass";
+    const nom = MODELES_CASES[lettre] ?? "block-grass";
     const gabarit = this.modeles.get(nom).clone(true);
-    if (TEINTES[lettre] !== undefined) {
-      const teinte = new THREE.Color(TEINTES[lettre]);
+    if (TEINTES_CASES[lettre] !== undefined) {
+      const teinte = new THREE.Color(TEINTES_CASES[lettre]);
       gabarit.traverse((o) => {
         if (o.isMesh) {
           o.material = o.material.clone();
@@ -204,7 +196,7 @@ export class Scene3D {
         }
       });
     }
-    const echelle = PETITS.has(nom) ? 1 : ECHELLE_BLOC;
+    const echelle = PETITS_MODELES.has(nom) ? 1 : ECHELLE_BLOC;
     gabarit.scale.setScalar(echelle);
     this.gabarits.set(lettre, gabarit);
     return gabarit;
@@ -239,20 +231,26 @@ export class Scene3D {
     fond.receiveShadow = true;
     this.groupeNiveau.add(fond);
 
+    this.pose = null; // pas de marche au chargement du niveau
     this.setPose({ x: depart.x, y: depart.y });
   }
 
   setPose({ x, y }) {
+    const avant = this.pose;
     this.pose = { x, y };
     const { x: mx, y: my } = this._monde(x, y);
     this.hero.position.set(mx, my - 0.5, 0.2);
     this.lampe.position.set(mx, my + 0.6, 1.2);
+    if (avant && (avant.x !== x || avant.y !== y)) this.jouer("walk", { unefois: true });
   }
 
   /** Dessine la scène. Le paramètre `maintenant` est accepté pour rester compatible avec Scene. */
   dessiner(maintenant = performance.now()) {
     const t = maintenant / 1000;
+    const dt = this._dernier === undefined ? 0 : Math.min(t - this._dernier, 0.1);
+    this._dernier = t;
     this.lampe.intensity = 3 + 0.3 * Math.sin(t * 3);
+    if (this.mixer) this.mixer.update(dt);
     this.renderer.render(this.scene, this.camera);
   }
 }

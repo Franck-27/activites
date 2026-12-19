@@ -1,7 +1,7 @@
-// Tests de la bibliothèque d'effets (js/effets.js). Lancer avec : npm run test:effets
+// Tests de la bibliothèque d'effets (lib/effets.js). Lancer avec : npm run test:effets
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Effets, decalageSecousse, positionParticule } from "../../js/effets.js";
+import { Effets, decalageSecousse, positionParticule } from "../../lib/effets.js";
 
 // Contexte factice : enregistre seulement les appels, sans dessiner.
 function ctxFactice() {

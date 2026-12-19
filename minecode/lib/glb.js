@@ -135,10 +135,13 @@ function construireModele(json, bin, urlBase) {
     return geo;
   };
 
+  const groupes = new Map(); // indice de nœud glTF -> THREE.Group (pour les animations)
+
   const construireNoeud = (indice) => {
     const noeud = json.nodes[indice];
     const groupe = new THREE.Group();
     groupe.name = noeud.name ?? "";
+    groupes.set(indice, groupe);
     if (noeud.matrix) {
       groupe.matrix.fromArray(noeud.matrix);
       groupe.matrix.decompose(groupe.position, groupe.quaternion, groupe.scale);
@@ -163,6 +166,32 @@ function construireModele(json, bin, urlBase) {
   const racine = new THREE.Group();
   const scene = json.scenes?.[json.scene ?? 0];
   for (const indice of scene?.nodes ?? []) racine.add(construireNoeud(indice));
-  racine.userData.animations = (json.animations ?? []).map((a) => a.name ?? "");
+  racine.animations = (json.animations ?? []).map((a, i) => construireClip(a, i, json, bin, groupes));
   return racine;
+}
+
+/**
+ * Construit un THREE.AnimationClip à partir d'une animation glTF.
+ * Les pistes visent les groupes par leur uuid. Interpolation linéaire pour tous les canaux
+ * (les interpolations STEP sont ramenées à linéaire).
+ */
+function construireClip(animation, indice, json, bin, groupes) {
+  const pistes = [];
+  for (const canal of animation.channels) {
+    const cible = groupes.get(canal.target.node);
+    if (!cible) continue;
+    const echantillon = animation.samplers[canal.sampler];
+    const temps = lireAccesseur(json, bin, echantillon.input);
+    const valeurs = lireAccesseur(json, bin, echantillon.output);
+    const chemin = canal.target.path;
+    if (chemin === "rotation") {
+      pistes.push(new THREE.QuaternionKeyframeTrack(`${cible.uuid}.quaternion`, temps, valeurs));
+    } else if (chemin === "translation") {
+      pistes.push(new THREE.VectorKeyframeTrack(`${cible.uuid}.position`, temps, valeurs));
+    } else if (chemin === "scale") {
+      pistes.push(new THREE.VectorKeyframeTrack(`${cible.uuid}.scale`, temps, valeurs));
+    }
+  }
+  const duree = pistes.reduce((max, p) => Math.max(max, p.times[p.times.length - 1] ?? 0), 0);
+  return new THREE.AnimationClip(animation.name || `animation-${indice}`, duree, pistes);
 }

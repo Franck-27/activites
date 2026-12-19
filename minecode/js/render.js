@@ -5,7 +5,7 @@
  * d'actions renvoyé par le moteur Python (évenements).
  */
 
-import { Effets } from "./effets.js";
+import { Effets } from "../lib/effets.js";
 
 export const CASE = 80;
 export const COLONNES = 16;

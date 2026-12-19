@@ -8,10 +8,11 @@
     "test:python": "python3 -m unittest discover -s tests/python -v",
     "test:blocs": "node --test tests/js/blocs.test.mjs",
     "test:effets": "node --test tests/js/effets.test.mjs",
-    "test": "npm run test:python && npm run test:blocs && npm run test:effets",
+    "test": "npm run test:python && npm run test:blocs && npm run test:effets && npm run test:lib",
     "fixtures": "python3 tests/e2e/make_fixtures.py",
     "serve": "python3 -m http.server 8080",
-    "verifier": "python3 tools/verifier_niveaux.py"
+    "verifier": "python3 tools/verifier_niveaux.py",
+    "test:lib": "node --test tests/js/ressources.test.mjs"
   },
   "engines": {
     "node": ">=18"

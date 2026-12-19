@@ -14,7 +14,7 @@
   <canvas id="scene" width="1280" height="840"></canvas>
   <div id="erreur"></div>
   <script type="module">
-    import { Scene3D } from "./js/render3d.js";
+    import { Scene3D } from "./lib/index.js";
     const erreur = document.getElementById("erreur");
     try {
       const niveau = new URLSearchParams(location.search).get("niveau") || "8";

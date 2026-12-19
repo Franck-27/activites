@@ -1,12 +1,12 @@
 # Bibliothèque d'effets visuels
 
-`js/effets.js` regroupe les effets de rendu pour un canvas 2D. Elle ne dépend d'aucune
+`lib/effets.js` regroupe les effets de rendu pour un canvas 2D. Elle ne dépend d'aucune
 bibliothèque : on peut la copier telle quelle dans un autre jeu.
 
 ## Utilisation
 
 ```js
-import { Effets } from "./js/effets.js";
+import { Effets } from "./lib/effets.js";
 
 const fx = new Effets(ctx, { largeur: 1280, hauteur: 840 });
 
