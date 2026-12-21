@@ -1,27 +1,19 @@
-# Héroïne Mine Code — références et blockout 3D
+# Héroïne Mine Code — références et modèles 3D
 
-Branche de travail : `three-version`. Direction artistique validée : **Cartoon 3D soigné**.
+Branche : `three-version`. Direction artistique : **Cartoon 3D soigné**.
 
 ## Référence artistique
-Sprite source fourni par l'utilisateur : mineuse rousse avec queue-de-cheval, casque jaune et lampe ronde, chemise à carreaux bleus, jupe brune, gants jaunes et bottes brunes. Deux planches conceptuelles existent dans la conversation : turnaround / expressions / animations et pack visuel du niveau 1.
+Sprite original : mineuse rousse avec queue-de-cheval, casque jaune et lampe ronde, chemise à carreaux bleus, jupe brune, gants jaunes et bottes brunes. Les planches conceptuelles de turnaround et du niveau 1 sont des guides visuels. Les images source restent à transférer en binaires dans ce dossier.
 
-**Images binaires :** le sprite et les planches ne sont pas encore committés dans ce dossier. Les ajouter lors du transfert des pièces jointes.
+## Modèles produits
+- v0.2 : blockout statique composé de primitives, remplacé comme base de travail par v0.3.
+- v0.3 : `minecode-heroine-cartoon3d-v03.glb`, 148 géométries, axe vertical Y, modèle statique. Livré en pièce jointe dans la conversation, pas encore committé en binaire dans GitHub.
+- Aperçu : `minecode-heroine-cartoon3d-v03-preview.png`, également livré en pièce jointe.
 
-## Modèle 3D v0.2
-Un blockout GLB statique a été généré :
-- fichier livré dans la conversation : `minecode-heroine-cartoon3d-v02.glb` ;
-- 99 géométries, hauteur approximative 3,45 unités ;
-- casque, lampe, cheveux, visage simplifié, chemise, jupe, gants et bottes.
-
-Le binaire GLB est livré en pièce jointe, mais n'est pas encore committé dans le dépôt. Le script reproductible est versionné dans `minecode/tools/build_heroine_cartoon3d_v02.py`.
-
-## Limites
-- pas de rig, squelette ou animations ;
-- maillage composé de volumes primitifs, à détailler ;
-- pas de textures UV peintes ;
-- compatibilité avec `minecode/lib/glb.js` non encore testée.
+## Évaluation honnête
+v0.3 est une nouvelle base de travail, pas le modèle final. Il reprend les éléments identitaires, mais reste en dessous de la planche : volumes encore séparés, mains et vêtements simplifiés, absence de textures PBR et de détails sculptés. Aucun rig ni animation. Le lecteur `lib/glb.js` ne gère pas les skins.
 
 ## Reprise
-Lire `minecode/docs/etudes/reprise-mine-code-heroine-2026-12-21.md` pour l'état livré, les chemins, les commandes et les prochaines étapes.
+Lire `minecode/docs/etudes/reprise-mine-code-heroine-v03-2026-12-21.md` pour l'inventaire exact, les limites et les contrôles requis.
 
-Ne pas présenter ce blockout comme un personnage final ou animé.
+Ne pas présenter v0.3 comme « parfait » ou prêt à intégrer sans tests.
