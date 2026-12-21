@@ -80,6 +80,14 @@ Règle retenue : on n'intègre une ressource qu'après avoir vérifié sa licenc
 
 Piste en attente : **MakeHuman** (corps paramétrables) associé à SkinTokens. Sa licence n'a pas encore été vérifiée.
 
+### Rendu Three.js et modélisation (étudiés)
+
+| Dossier | Contenu | Licence | Utilité pour Mine Code |
+|---|---|---|---|
+| `review/Skills` (MengTo) | Fiches agents pour Three.js : bois, métal, tissu, lumière, objets (consoles, livres), personnages | MIT | **Retenu pour le rendu réaliste** : `agent-skills/3d/3d-wood-material`, `3d-metal-material`, `3d-cloth-material`, `light-a-threejs-workspace`, `3d-high-resolution-textures`. Code écrit pour Three.js r169 : à adapter à r187 avant reprise. Citer l'auteur si du code est repris |
+| `review/img2threejs` | Reconstruction d'un objet à partir d'une photo, en code Three.js procédural | Apache 2.0 | **À tester plus tard** pour les objets sans texture. Le mode procédural ne demande pas de service payant ; le mode texturé utilise Tripo (payant) et Blender : exclu. Nécessite un agent et un état de suivi (`forge/`) |
+| `review/UltraGameStudio` | Agent de bureau pour le jeu, génération d'assets | MIT | Inchangé : application et non bibliothèque ; génération via services payants ou à faible coût, incompatible avec la contrainte gratuite |
+
 ### Ressources graphiques et anciennes versions
 
 | Dossier | Contenu | Statut |
