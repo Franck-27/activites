@@ -1,6 +1,6 @@
 # Inventaire des ressources de Mine Code
 
-Mis à jour le 19/12/2026. Deux parties : ce qui est dans le dépôt (et donc versionné), et les
+Mis à jour le 21/12/2026. Deux parties : ce qui est dans le dépôt (et donc versionné), et les
 ressources de référence hors dépôt (clones d'étude, dans `/home/claude/`).
 
 ## 1. Dans le dépôt (`minecode/`)
@@ -58,11 +58,27 @@ Clones d'étude dans `/home/claude/`. Ils ne sont pas versionnés avec le projet
 | `baylel-games/susuki` | Moteur Rust/WebGPU | MIT | Idées seulement |
 | `majidmanzarpour/threejs-game-skills` | Compétences Three.js (lumière, QA) | MIT | Bonnes pratiques |
 | `cayden970207/nb3-pixel-character-craft` | Pipeline de sprites du personnage 2D | À vérifier | Pipeline du personnage 2D (`heroine/`) |
-| `gamedev-skills/awesome-gamedev-agent-skills` | Liste de compétences gamedev | À vérifier | Référence |
+| `gamedev-skills/awesome-gamedev-agent-skills` | 82 compétences pour agents de codage (Apache 2.0, NOTICE : contenu original) | Apache 2.0 | Lecture de référence : `skills/web-engines/threejs-*` (chargement GLB, matériaux, lumières, mise en scène), `web-game-playtest`, `disciplines/level-design`, `game-feel`, `game-ui-ux`. Pas de code à copier ; pas d'assets |
 | `jayspiffy/gameassetstudio` | Génération d'assets (GPU/Docker) | À vérifier | Peu probable (matériel requis) |
 | `selimagirel/opensprite` | Éditeur de sprites 2D | MIT | Peu probable (on garde les sprites actuels) |
 | `lukasdias/oh-my-sprite` | Studio de pixel art (Docker) | Pas de fichier LICENSE | Abandonné (Docker non disponible) |
 | `zeikar/dotomata` | Pipeline de sprites rigués | MIT | Peu probable |
+
+### Personnages et modélisation 3D (étudiés, non intégrés)
+
+Règle retenue : on n'intègre une ressource qu'après avoir vérifié sa licence **par élément**. Le code d'un dépôt ne suffit pas.
+
+| Dossier | Contenu | Licence | Utilité pour Mine Code |
+|---|---|---|---|
+| `review/mazat` | Éditeur de personnages anime (VRM 1.0), export glTF | Code MIT ; personnages créés autorisés en commercial (README) ; éléments importés (vêtements VRoID, démo) à vérifier un par un ; crédits sur mazat.maravilla.fun/docs/license | Candidat **retenu** pour les personnages (rendu jugé suffisamment réaliste par l'enseignant). Styles proposés : anime, chibi, PS2, manga, Hoyo. Le dépôt recommande MetaHuman (Epic) pour l'humain photoréaliste. Chargeur VRM à ajouter à `lib/glb.js`. Éléments importés à vérifier un par un |
+| `review/humanoit` | Génération de personnages humanoïdes | Code MIT ; assets sous conditions de l'éditeur (Epic) ; cartes Soft Porcelain MIT | Code utilisable ; assets à vérifier avant usage |
+| `review/MHR` | Modèle de corps (facebookresearch) | Code Apache 2.0 ; licence des assets non précisée | En attente. Export nécessite PyMomentum. Licence des assets à clarifier avant tout usage |
+| `review/SkinTokens` | Skinning automatique | MIT | Nécessite une carte NVIDIA d'au moins 14 Go : hors de portée pour l'instant |
+| `review/WHAM` | Estimation de mouvement à partir de vidéo | Code MIT ; modèle SMPL non commercial | Exclu pour un usage commercial |
+| `review/scenario-labs-skills` | Pilotage du service payant Scenario | MIT | Non retenu (service payant) |
+| `review/UltraGameStudio` | Application de bureau agentique | MIT | Non utilisable comme bibliothèque |
+
+Piste en attente : **MakeHuman** (corps paramétrables) associé à SkinTokens. Sa licence n'a pas encore été vérifiée.
 
 ### Ressources graphiques et anciennes versions
 
