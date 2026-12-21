@@ -57,3 +57,26 @@ test("le lecteur GLB lit un modèle Kenney", async () => {
   assert.equal(json.asset.version, "2.0");
   assert.ok(json.meshes.length >= 1);
 });
+
+test("projection boîte : UV dans [0, 1] et axe correct par face", async () => {
+  const { projectionBoite } = await import("../../lib/glb.js");
+  // Face du dessus (normale +Y) d'un cube de 2 unités centré à l'origine, puis face avant (+Z).
+  const positions = new Float32Array([
+    -1, 1, -1,  1, 1, -1,  1, 1, 1,  -1, 1, 1,   // dessus
+    -1, -1, 1,  1, -1, 1,                        // avant (deux sommets)
+  ]);
+  const normales = new Float32Array([
+    0, 1, 0,  0, 1, 0,  0, 1, 0,  0, 1, 0,
+    0, 0, 1,  0, 0, 1,
+  ]);
+  const uv = projectionBoite(positions, normales);
+  for (const v of uv) assert.ok(v >= 0 && v <= 1, `uv hors [0,1] : ${v}`);
+  // Dessus (sommets 0 à 3) : u suit x, v suit z.
+  assert.deepEqual([uv[0], uv[1]], [0, 0]);  // (-1,1,-1)
+  assert.deepEqual([uv[2], uv[3]], [1, 0]);  // (1,1,-1)
+  assert.deepEqual([uv[4], uv[5]], [1, 1]);  // (1,1,1)
+  assert.deepEqual([uv[6], uv[7]], [0, 1]);  // (-1,1,1)
+  // Avant (sommets 4 et 5, normale +Z) : u suit x, v suit y.
+  assert.deepEqual([uv[8], uv[9]], [0, 0]);  // (-1,-1,1)
+  assert.deepEqual([uv[10], uv[11]], [1, 0]); // (1,-1,1)
+});

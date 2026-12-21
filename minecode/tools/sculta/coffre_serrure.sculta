@@ -1,0 +1,2 @@
+# Serrure sur la face avant (y négatif), à mi-hauteur du haut du corps.
+serrure = box(0.1, 0.05, 0.1) | move(0, -0.275, 0.3)

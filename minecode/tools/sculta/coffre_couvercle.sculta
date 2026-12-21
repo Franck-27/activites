@@ -1,0 +1,2 @@
+# Couvercle posé sur le corps (haut du corps à z = 0.3).
+couvercle = box(0.92, 0.62, 0.2) | move(0, 0, 0.4)

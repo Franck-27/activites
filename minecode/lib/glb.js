@@ -68,6 +68,44 @@ function lireAccesseur(json, bin, index, pourIndices = false) {
   return sortie;
 }
 
+/**
+ * Coordonnées de texture par projection « boîte » : pour chaque sommet, l'axe dominant de la
+ * normale donne le plan de projection (X, Y ou Z). Les coordonnées sont ramenées dans [0, 1]
+ * à partir de l'emprise du maillage. Convient aux formes à faces planes (caisses, coffres).
+ * @param {Float32Array} positions  tableau xyz xyz...
+ * @param {Float32Array} normales   tableau xyz xyz...
+ * @returns {Float32Array} tableau uv uv...
+ */
+export function projectionBoite(positions, normales) {
+  const n = positions.length / 3;
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < n; i++) {
+    for (let c = 0; c < 3; c++) {
+      min[c] = Math.min(min[c], positions[i * 3 + c]);
+      max[c] = Math.max(max[c], positions[i * 3 + c]);
+    }
+  }
+  const etendue = max.map((v, c) => Math.max(v - min[c], 1e-6));
+  const uv = new Float32Array(n * 2);
+  for (let i = 0; i < n; i++) {
+    const nx = Math.abs(normales[i * 3]);
+    const ny = Math.abs(normales[i * 3 + 1]);
+    const nz = Math.abs(normales[i * 3 + 2]);
+    const x = (positions[i * 3] - min[0]) / etendue[0];
+    const y = (positions[i * 3 + 1] - min[1]) / etendue[1];
+    const z = (positions[i * 3 + 2] - min[2]) / etendue[2];
+    let u;
+    let v;
+    if (nx >= ny && nx >= nz) { u = z; v = y; }   // faces +X / -X
+    else if (ny >= nz) { u = x; v = z; }           // faces +Y / -Y (dessus, dessous)
+    else { u = x; v = y; }                         // faces +Z / -Z
+    uv[i * 2] = u;
+    uv[i * 2 + 1] = v;
+  }
+  return uv;
+}
+
 /** Charge un GLB depuis une URL et renvoie un THREE.Group prêt à être ajouté à une scène. */
 export async function chargerGlb(url) {
   const reponse = await fetch(url);
@@ -129,7 +167,12 @@ function construireModele(json, bin, urlBase) {
     const att = primitive.attributes;
     if (att.POSITION !== undefined) geo.setAttribute("position", new THREE.BufferAttribute(lireAccesseur(json, bin, att.POSITION), 3));
     if (att.NORMAL !== undefined) geo.setAttribute("normal", new THREE.BufferAttribute(lireAccesseur(json, bin, att.NORMAL), 3));
-    if (att.TEXCOORD_0 !== undefined) geo.setAttribute("uv", new THREE.BufferAttribute(lireAccesseur(json, bin, att.TEXCOORD_0), 2));
+    if (att.TEXCOORD_0 !== undefined) {
+      geo.setAttribute("uv", new THREE.BufferAttribute(lireAccesseur(json, bin, att.TEXCOORD_0), 2));
+    } else if (att.NORMAL !== undefined) {
+      // Pas d'UV dans le fichier (ex. accessoires générés) : projection « boîte » depuis les normales.
+      geo.setAttribute("uv", new THREE.BufferAttribute(projectionBoite(geo.attributes.position.array, geo.attributes.normal.array), 2));
+    }
     if (primitive.indices !== undefined) geo.setIndex(new THREE.BufferAttribute(lireAccesseur(json, bin, primitive.indices, true), 1));
     if (att.NORMAL === undefined) geo.computeVertexNormals();
     return geo;
