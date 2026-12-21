@@ -3,27 +3,26 @@
 Branche de travail : `three-version`.
 
 ## Références artistiques
-Les références validées dans la conversation sont :
-- sprite source : héroïne de mineuse rousse, casque jaune avec lampe, chemise à carreaux bleus, jupe brune, gants jaunes et bottes brunes ;
-- planche de turnaround / expressions / animations ;
-- planche pack visuel du niveau 1.
+- Sprite source fourni par le projet : mineuse rousse, casque jaune avec lampe, chemise à carreaux bleus, jupe brune, gants jaunes et bottes brunes.
+- Deux planches conceptuelles générées : turnaround / expressions / animations et pack visuel du niveau 1.
 
-**État du dépôt :** les images de référence ne sont pas encore stockées dans ce dossier. Elles doivent être ajoutées en WebP lors du transfert des fichiers binaires. Ne pas considérer les descriptions ci-dessus comme des fichiers image.
+**État du dépôt :** les images binaires ne sont pas encore transférées dans ce dossier. Les planches sont actuellement disponibles dans la conversation et doivent être ajoutées au dépôt lors du transfert des fichiers binaires.
 
 ## Modèle 3D v0.1
-Le fichier `minecode/assets/generes/heroine_blockout_v01.glb` est un blockout statique assemblé à partir de volumes simples. Il sert à valider l'échelle, la silhouette et la palette.
+Un blockout statique GLB a été généré localement : `minecode-heroine-blockout-v01.glb`. Il est assemblé à partir de volumes simples pour valider l'échelle, la silhouette et la palette. **Ce GLB n'est pas encore présent dans le dépôt.**
 
-Limites connues :
+Limites :
 - pas de rig / squelette ;
 - pas d'animations ;
-- détails du visage et chemise simplifiés ;
-- pas encore optimisé ni validé dans le chargeur GLB de Mine Code.
+- détails du visage et de la chemise simplifiés ;
+- pas encore testé dans le chargeur GLB de Mine Code.
 
 ## Suite
-1. Valider silhouette et proportions dans Three.js.
-2. Remplacer les volumes par une modélisation détaillée.
-3. Ajouter UV / textures et détails de tenue.
-4. Créer le rig et les animations idle, marche, saut, victoire.
-5. Exporter GLB et tester avec le chargeur maison.
+1. Transférer les images de référence et le GLB dans ce dossier / le dossier d'assets approprié.
+2. Valider silhouette et proportions dans Three.js.
+3. Remplacer les volumes par une modélisation détaillée.
+4. Ajouter UV / textures et détails de tenue.
+5. Créer le rig et les animations idle, marche, saut, victoire.
+6. Tester le GLB avec le chargeur maison.
 
 Le modèle est un prototype de travail, pas un asset final.
