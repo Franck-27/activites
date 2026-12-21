@@ -4,6 +4,8 @@ Ce dossier regroupe les études et documents de décision de Mine Code, copiés 
 
 | Fichier | Date | Sujet |
 |---|---|---|
+| `guide-creation-heroine-mazat-opencode.md` | 21/12/2026 | Guide opératoire pas à pas : prérequis, installations, prompts OpenCode et points d'arrêt |
+| `fiche-technique-heroine-v1.md` | 21/12/2026 | Direction artistique, paramètres Mazat, livrables et critères d'acceptation |
 | `passation-mine-code-3d-2026-12-21.md` | 21/12/2026 | Document de reprise : contraintes, état technique, ressources, décisions ouvertes |
 | `revue-repos-3d-2026-12-19.md` | 19/12/2026 | Revue de dépôts Three.js ; décision sur le style final plus réaliste que Kenney |
 | `audit-lutincode-2026-12-18.md` | 18/12/2026 | Audit de LutinCode : progression, graine, fonctions imposées, accessibilité |
@@ -11,4 +13,4 @@ Ce dossier regroupe les études et documents de décision de Mine Code, copiés 
 | `pyrates-guide-analyse-niveaux-2026-12-16.md` | 16/12/2026 | Analyse du guide pédagogique Pyrates niveau par niveau |
 | `lutincode-progression-vs-pyrates-2026-12-16.md` | 16/12/2026 | Comparaison de la progression de LutinCode avec le guide Pyrates |
 
-Le document le plus à jour pour reprendre le travail est `passation-mine-code-3d-2026-12-21.md`.
+Pour la création de l'héroïne, commencer par `guide-creation-heroine-mazat-opencode.md`, puis consulter la fiche technique.
