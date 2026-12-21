@@ -11,6 +11,7 @@ ressources de référence hors dépôt (clones d'étude, dans `/home/claude/`).
 | `assets/kenney/platformer/` | Blocs et objets 3D (Kenney Platformer Kit 4.1), GLB + textures + licence | Prototype 3D (style cartoon) |
 | `assets/kenney/blocky/` | Personnage 3D (Kenney Blocky Characters 2.0), GLB + texture + licence | Prototype 3D (style cartoon) |
 | `assets/generes/` | Accessoires générés par script (coffre en 3 pièces, caisse), GLB | Prototype, généré avec Sculta |
+| `tools/textures/` | Vérification du raccord des textures (test 2×2, `verifier_raccord.py`), sans service externe | Outil de contrôle |
 | `tools/sculta/` | Sources `.sculta` des accessoires et script `generer.sh` (nécessite un clone de Sculta, `SCULTA_DIR`) | Outil de génération |
 | `tools/blender/` | Script de conversion FBX vers GLB avec Blender | Mis de côté pour l'instant (non testé) |
 | `vendor/three/` | Three.js r187 (`three.module.min.js`, `three.core.min.js`), licence MIT | En service |
