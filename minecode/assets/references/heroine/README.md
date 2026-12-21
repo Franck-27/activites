@@ -1,19 +1,41 @@
 # Héroïne Mine Code — références et modèles 3D
 
-Branche : `three-version`. Direction artistique : **Cartoon 3D soigné**.
+Branche : `three-version`. Direction artistique : **Anime / cartoon 3D soigné**.
 
-## Référence artistique
-Sprite original : mineuse rousse avec queue-de-cheval, casque jaune et lampe ronde, chemise à carreaux bleus, jupe brune, gants jaunes et bottes brunes. Les planches conceptuelles de turnaround et du niveau 1 sont des guides visuels. Les images source restent à transférer en binaires dans ce dossier.
+## Référence artistique V1 validée
 
-## Modèles produits
-- v0.2 : blockout statique composé de primitives, remplacé comme base de travail par v0.3.
-- v0.3 : `minecode-heroine-cartoon3d-v03.glb`, 148 géométries, axe vertical Y, modèle statique. Livré en pièce jointe dans la conversation, pas encore committé en binaire dans GitHub.
-- Aperçu : `minecode-heroine-cartoon3d-v03-preview.png`, également livré en pièce jointe.
+Le design de la première version est désormais sans casque :
+- personnage féminin, style Anime, morphologie de départ Athletic ;
+- cheveux roux cuivrés en Warrior Tail ;
+- chemise bleue à carreaux ;
+- jupe brune ;
+- gants jaunes ;
+- bottes brunes ;
+- aucun casque ni lampe frontale.
 
-## Évaluation honnête
-v0.3 est une nouvelle base de travail, pas le modèle final. Il reprend les éléments identitaires, mais reste en dessous de la planche : volumes encore séparés, mains et vêtements simplifiés, absence de textures PBR et de détails sculptés. Aucun rig ni animation. Le lecteur `lib/glb.js` ne gère pas les skins.
+La planche conceptuelle générée le 21/12/2026 présente les vues avant, arrière et profil ainsi que des expressions du visage. Elle sert de référence artistique et non de modèle 3D.
+
+**Fichier image cible :** `heroine-v1-reference.png` dans ce dossier. Le fichier binaire de l'image générée reste à ajouter ; pour l'instant, il est disponible dans la conversation ChatGPT. Ne pas considérer l'image comme publiée tant que le PNG n'est pas visible dans le dépôt.
+
+## Documents de pilotage
+
+- Guide opératoire : `minecode/docs/etudes/guide-creation-heroine-mazat-opencode.md`
+- Fiche technique : `minecode/docs/etudes/fiche-technique-heroine-v1.md`
+
+## Modèles produits précédemment
+
+- v0.2 : blockout statique composé de primitives.
+- v0.3 : `minecode-heroine-cartoon3d-v03.glb`, 148 géométries, axe vertical Y, modèle statique. Livré en pièce jointe dans une conversation précédente, pas encore committé en binaire dans GitHub.
+- Aperçu v0.3 : `minecode-heroine-cartoon3d-v03-preview.png`, également livré en pièce jointe.
+
+Ces modèles antérieurs ne sont pas la nouvelle héroïne V1 basée sur Mazat et ne doivent pas être présentés comme modèles finaux.
+
+## Évaluation honnête de v0.3
+
+v0.3 reste une base de travail : volumes encore séparés, mains et vêtements simplifiés, absence de textures PBR et de détails sculptés, aucun rig ni animation. Le lecteur `lib/glb.js` ne gère pas les skins.
 
 ## Reprise
-Lire `minecode/docs/etudes/reprise-mine-code-heroine-v03-2026-12-21.md` pour l'inventaire exact, les limites et les contrôles requis.
 
-Ne pas présenter v0.3 comme « parfait » ou prêt à intégrer sans tests.
+Lire `minecode/docs/etudes/guide-creation-heroine-mazat-opencode.md` avant de lancer les étapes. Procéder une étape à la fois et attendre la validation de chaque rapport.
+
+Ne pas présenter un blockout ou une première génération comme un personnage final.
