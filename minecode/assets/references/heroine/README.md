@@ -1,28 +1,27 @@
-# Héroïne Mine Code — références et premier blockout
+# Héroïne Mine Code — références et blockout 3D
 
-Branche de travail : `three-version`.
+Branche de travail : `three-version`. Direction artistique validée : **Cartoon 3D soigné**.
 
-## Références artistiques
-- Sprite source fourni par le projet : mineuse rousse, casque jaune avec lampe, chemise à carreaux bleus, jupe brune, gants jaunes et bottes brunes.
-- Deux planches conceptuelles générées : turnaround / expressions / animations et pack visuel du niveau 1.
+## Référence artistique
+Sprite source fourni par l'utilisateur : mineuse rousse avec queue-de-cheval, casque jaune et lampe ronde, chemise à carreaux bleus, jupe brune, gants jaunes et bottes brunes. Deux planches conceptuelles existent dans la conversation : turnaround / expressions / animations et pack visuel du niveau 1.
 
-**État du dépôt :** les images binaires ne sont pas encore transférées dans ce dossier. Les planches sont actuellement disponibles dans la conversation et doivent être ajoutées au dépôt lors du transfert des fichiers binaires.
+**Images binaires :** le sprite et les planches ne sont pas encore committés dans ce dossier. Les ajouter lors du transfert des pièces jointes.
 
-## Modèle 3D v0.1
-Un blockout statique GLB a été généré localement : `minecode-heroine-blockout-v01.glb`. Il est assemblé à partir de volumes simples pour valider l'échelle, la silhouette et la palette. **Ce GLB n'est pas encore présent dans le dépôt.**
+## Modèle 3D v0.2
+Un blockout GLB statique a été généré :
+- fichier livré dans la conversation : `minecode-heroine-cartoon3d-v02.glb` ;
+- 99 géométries, hauteur approximative 3,45 unités ;
+- casque, lampe, cheveux, visage simplifié, chemise, jupe, gants et bottes.
 
-Limites :
-- pas de rig / squelette ;
-- pas d'animations ;
-- détails du visage et de la chemise simplifiés ;
-- pas encore testé dans le chargeur GLB de Mine Code.
+Le binaire GLB est livré en pièce jointe, mais n'est pas encore committé dans le dépôt. Le script reproductible est versionné dans `minecode/tools/build_heroine_cartoon3d_v02.py`.
 
-## Suite
-1. Transférer les images de référence et le GLB dans ce dossier / le dossier d'assets approprié.
-2. Valider silhouette et proportions dans Three.js.
-3. Remplacer les volumes par une modélisation détaillée.
-4. Ajouter UV / textures et détails de tenue.
-5. Créer le rig et les animations idle, marche, saut, victoire.
-6. Tester le GLB avec le chargeur maison.
+## Limites
+- pas de rig, squelette ou animations ;
+- maillage composé de volumes primitifs, à détailler ;
+- pas de textures UV peintes ;
+- compatibilité avec `minecode/lib/glb.js` non encore testée.
 
-Le modèle est un prototype de travail, pas un asset final.
+## Reprise
+Lire `minecode/docs/etudes/reprise-mine-code-heroine-2026-12-21.md` pour l'état livré, les chemins, les commandes et les prochaines étapes.
+
+Ne pas présenter ce blockout comme un personnage final ou animé.
