@@ -1,0 +1,165 @@
+# Guide pas à pas — héroïne Mine Code V1 avec Mazat et OpenCode
+
+Date : 21 décembre 2026  
+Branche : `three-version`  
+Répertoire de travail : `minecode/assets/references/heroine/`
+
+## 1. Objectif et décisions verrouillées
+
+Créer un véritable avatar 3D de qualité cartoon/anime soigné, éditable dans Mazat, exportable en VRM 1.0 et utilisable dans Three.js.
+
+Design validé :
+- personnage féminin, style Anime ; morphologie de départ Athletic ;
+- visage expressif, grands yeux chaleureux ;
+- cheveux roux cuivrés, coiffure Warrior Tail ;
+- chemise bleue à carreaux ;
+- jupe brune ;
+- gants jaunes ;
+- bottes brunes ;
+- **aucun casque**.
+
+La planche de référence est une direction artistique, pas une géométrie à convertir automatiquement. Les rendus générés par IA ne remplacent pas un modèle 3D réel.
+
+## 2. Environnement : quoi installer ?
+
+État connu de la machine :
+- Windows ;
+- OpenCode Desktop 2.6.6 installé ;
+- Microsoft Edge installé ;
+- Node.js et npm déjà présents selon le contrôle précédent ;
+- pas de carte graphique dédiée ; WebGL 2 a été vérifié fonctionnel.
+
+À vérifier par OpenCode avant toute installation :
+```powershell
+node --version
+npm --version
+git --version
+```
+
+Installer uniquement ce qui manque :
+1. **Git for Windows** si `git --version` échoue.
+2. **Node.js LTS** uniquement si Node.js est absent ou incompatible avec les exigences du dépôt Mazat.
+3. Les dépendances du projet Mazat avec la commande correspondant au lockfile : `npm ci` si `package-lock.json` existe ; sinon suivre le gestionnaire réellement déclaré par le dépôt.
+
+Ne pas installer à ce stade :
+- Blender ;
+- Playwright ou un navigateur supplémentaire ;
+- Python ou SDK 3D supplémentaires sans besoin démontré ;
+- extensions ou dépendances non requises par Mazat.
+
+Edge est déjà disponible. Playwright pourra être envisagé plus tard seulement si les contrôles visuels via le navigateur de Mazat ne suffisent pas.
+
+## 3. Règles de sécurité et périmètre
+
+- Cloner Mazat dans un dossier isolé, par exemple `Documents/MineCode-Mazat-Work`.
+- Ne jamais cloner Mazat à l'intérieur du dépôt Mine Code.
+- Ne pas modifier le code applicatif Mine Code pendant la création du personnage.
+- Ne pas écraser un dossier existant.
+- Ne pas lancer de mise à jour générale de l'environnement.
+- Ne pas supprimer de fichiers.
+- Avant chaque étape qui modifie un fichier de projet, annoncer les fichiers concernés.
+- Après chaque étape, fournir un rapport et attendre la validation de l'utilisateur.
+
+Dépôt officiel Mazat : https://github.com/maravillalabs/mazat  
+Studio : https://mazat.maravilla.fun/studio/
+
+## 4. Déroulement guidé — prompts à envoyer à OpenCode
+
+### Étape 0 — Vérifier les prérequis (maintenant)
+
+Envoyer :
+
+> Vérifie l'environnement Windows sans rien installer ni modifier. Exécute node --version, npm --version et git --version. Vérifie la mémoire disponible et la capacité WebGL 2 si cela peut être fait sans installer de logiciel. Indique les versions et les éventuels prérequis manquants pour Mazat. Ne lance aucune installation. Termine par un rapport et attends.
+
+**Point d'arrêt :** transmettre le rapport avant d'installer quoi que ce soit. Si Git ou Node manque, installer uniquement l'élément manquant, puis revérifier.
+
+### Étape 1 — Cloner Mazat et installer ses dépendances
+
+À envoyer après validation de l'étape 0 :
+
+> Prépare Mazat dans un dossier indépendant Documents/MineCode-Mazat-Work. Si le dossier existe, ne l'écrase pas et propose un autre nom. Clone https://github.com/maravillalabs/mazat.git. Identifie le gestionnaire de paquets à partir des fichiers du dépôt. Installe les dépendances avec la commande reproductible correspondant au lockfile (npm ci seulement si package-lock.json est présent). Ne touche pas au dépôt Mine Code. N'installe ni Playwright ni Blender. Ne génère aucun avatar. Rapporte le chemin, la branche, le commit, les commandes exécutées, les avertissements et les commandes de lancement. Arrête-toi.
+
+**Point d'arrêt :** vérifier le rapport avant de lancer Mazat.
+
+### Étape 2 — Lire les compétences et vérifier le lancement
+
+À envoyer après validation de l'installation :
+
+> Lis intégralement les compétences officielles .agents/skills/create-avatar/SKILL.md et .agents/skills/import-mazat/SKILL.md. Repère les outils MCP/CLI disponibles, leurs schémas et les paramètres de recette. Lance Mazat selon les instructions du dépôt, sans créer ni sauvegarder de personnage. Vérifie que le Studio s'ouvre et qu'une scène 3D s'affiche. Rapporte les étapes, les erreurs et les limites. Ne modifie pas Mine Code et attends.
+
+**Point d'arrêt :** transmettre le rapport et confirmer que le Studio fonctionne.
+
+### Étape 3 — Inventorier les pièces nécessaires
+
+À envoyer après validation du Studio :
+
+> En utilisant les outils officiels Mazat, inventorie les pièces disponibles pour le personnage : corps féminin Anime, Warrior Tail, chemise/top compatible texture personnalisée, jupe, gants et bottes. Cherche les finishes, dyes, tints et éventuelles textures UV. Ne génère pas encore l'avatar. Propose une recette précise avec les identifiants réels retournés par Mazat. Pour chaque élément absent, propose une alternative et indique clairement l'écart visuel. Le casque doit être absent. Attends validation.
+
+**Point d'arrêt :** examiner les identifiants et les compromis avant la génération.
+
+### Étape 4 — Créer une première version de l'avatar
+
+À envoyer après validation de la recette :
+
+> Crée une première version de l'avatar à partir de la recette validée et de la planche de référence artistique. Respecte le style Anime, le corps féminin, les cheveux roux cuivrés Warrior Tail, la chemise bleue à carreaux, la jupe brune, les gants jaunes et les bottes brunes. Aucun casque. Utilise les tints hexadécimaux ou textures personnalisées lorsque les outils officiels les prennent en charge. Enregistre le fichier source .avatar.json et exporte un VRM 1.0. Ne copie aucun fichier dans le dépôt Mine Code. Fournis les chemins absolus, les journaux, les avertissements et les limites. Ne prétends pas que le modèle est final.
+
+**Point d'arrêt :** examiner les fichiers et les captures avant toute intégration.
+
+### Étape 5 — Contrôle qualité visuel et technique
+
+À envoyer après réception des exports :
+
+> Contrôle le .avatar.json et le VRM exporté. Vérifie que le VRM est bien en version 1.0, que le modèle est orienté correctement, que les vêtements couvrent le corps, que les cheveux et les accessoires ne traversent pas le visage ou les vêtements, que les mains et les bottes sont correctes, et que le casque est absent. Ouvre le modèle dans un visualiseur compatible VRM si disponible. Fournis des captures face, dos, profil et gros plan visage. Vérifie aussi les métadonnées et le nombre de matériaux. Liste les défauts sans les masquer. Ne modifie pas Mine Code.
+
+**Point d'arrêt :** décider des corrections à effectuer avant une nouvelle génération.
+
+### Étape 6 — Itérations et validation finale
+
+À envoyer après chaque liste de corrections validée :
+
+> Applique uniquement les corrections listées et validées. Conserve une copie versionnée de chaque .avatar.json et VRM précédent. Régénère les exports et répète les contrôles visuels et techniques. N'intègre rien dans Mine Code avant validation explicite.
+
+Le personnage ne sera déclaré final qu'après validation visuelle et vérification de son chargement dans une scène Three.js de test.
+
+### Étape 7 — Préparer l'intégration Three.js (plus tard)
+
+À envoyer uniquement après validation de l'avatar :
+
+> Étudie l'intégration du VRM 1.0 dans la version Three.js de Mine Code. Vérifie les dépendances et la structure existantes, puis propose un plan minimal de chargement via three-vrm ou la solution compatible déjà utilisée. Ne modifie aucun fichier. Précise les tests nécessaires sur notre configuration Windows sans GPU dédié. Attends validation avant toute intégration.
+
+## 5. Repères techniques Mazat déjà connus
+
+- Mazat Studio : création de personnage, rubriques Face, Hair, Body, Clothes, Shading et Motion.
+- Le format source `.avatar.json` est éditable.
+- L'export annoncé par Mazat est VRM 1.0 avec MToon.
+- Les vêtements peuvent utiliser des tints hexadécimaux et des textures PNG UV-mappées.
+- La palette de cheveux de l'interface est limitée ; vérifier si la recette officielle permet un réglage plus précis.
+- Le Studio propose des animations et expressions de prévisualisation ; ne pas supposer qu'elles sont automatiquement exportées ou correctement riggées sans test.
+- Les outils officiels et leurs schémas doivent être relus dans les compétences du dépôt cloné : ne pas inventer d'identifiants de pièces ou de paramètres.
+
+## 6. Critères d'acceptation
+
+- [ ] Source `.avatar.json` sauvegardée et réouvrable.
+- [ ] VRM 1.0 exporté et chargeable.
+- [ ] Silhouette et proportions proches de la référence.
+- [ ] Coiffure Warrior Tail et couleur roux cuivré satisfaisantes.
+- [ ] Chemise à carreaux bleus visible et correctement ajustée.
+- [ ] Jupe brune, gants jaunes, bottes brunes.
+- [ ] Aucun casque.
+- [ ] Pas de traversées majeures, pièces manquantes ou artefacts évidents.
+- [ ] Captures face, dos, profil et visage.
+- [ ] Chargement validé dans une scène Three.js de test.
+- [ ] Sources, exports et versions documentés.
+
+## 7. Références
+
+- Dépôt Mazat : https://github.com/maravillalabs/mazat
+- Mazat Studio : https://mazat.maravilla.fun/studio/
+- Guide officiel de création : `.agents/skills/create-avatar/SKILL.md` dans le clone local.
+- Guide officiel d'import : `.agents/skills/import-mazat/SKILL.md` dans le clone local.
+- Image de référence : `minecode/assets/references/heroine/heroine-v1-reference.png` (à ajouter au dépôt avec le binaire image).
+- Dossier des références : `minecode/assets/references/heroine/`
+
+## 8. Principe de travail
+
+Une étape à la fois. OpenCode exécute uniquement l'étape demandée, rend compte, puis attend. L'utilisateur transmet le rapport à ChatGPT pour validation et préparation du prompt suivant. Aucun passage automatique à l'étape suivante.
