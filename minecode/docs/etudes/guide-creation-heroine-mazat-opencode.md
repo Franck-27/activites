@@ -63,6 +63,15 @@ Edge est déjà disponible. Playwright pourra être envisagé plus tard seulemen
 Dépôt officiel Mazat : https://github.com/maravillalabs/mazat  
 Studio : https://mazat.maravilla.fun/studio/
 
+## 0.1. Déposer l'image de référence
+
+Le PNG généré dans la conversation ChatGPT doit être enregistré localement dans le dossier du dépôt :
+`minecode/assets/references/heroine/heroine-v1-reference.png`.
+
+Cette image n'est pas encore présente comme fichier binaire dans GitHub. Enregistre l'image affichée dans cette conversation sous ce nom exact, puis demande à OpenCode de vérifier sa présence. Si elle n'est pas au bon endroit, OpenCode doit te demander de la copier ; il ne doit pas fabriquer une image de remplacement.
+
+Après clonage, OpenCode pourra committer ce PNG avec les documents si le dépôt local est propre et que la branche active est bien `three-version`. Avant le commit, il doit montrer le statut Git et la liste précise des fichiers qui seront ajoutés. Ne jamais inclure d'autres fichiers de travail ou exports temporaires.
+
 ## 4. Déroulement guidé — prompts à envoyer à OpenCode
 
 ### Étape 0 — Vérifier les prérequis (maintenant)
