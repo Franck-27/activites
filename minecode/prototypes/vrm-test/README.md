@@ -77,3 +77,31 @@ Le serveur HTTP est nécessaire : les modules ES et le `fetch` du VRM ne fonctio
 - La pose des bras reste celle du VRM source (T-pose) : leur abaissement sera traité séparément après inspection des axes et amplitudes des os, pour éviter une torsion incorrecte du rig.
 - Les textures sont embarquées dans le GLB ; aucun fichier de texture externe n'est nécessaire.
 - Le prototype est isolé sous `E:\Perso\minecode\.tmp\vrm-test`. Les dépôts `activites` et `mazat` ne sont pas modifiés.
+
+
+## Comparateur VRM / Meshy GLB
+
+Une page de comparaison indépendante a été ajoutée :
+
+- Page : `compare.html`
+- Script : `compare.js`
+- Styles : `compare.css`
+- Décodeur Meshopt : `vendor/three/addons/libs/meshopt_decoder.module.js` (version issue de Three.js r187)
+
+La page charge le VRM local `heroine-v1.vrm` et le GLB Meshy depuis le dépôt GitHub public. Les deux modèles sont mis à la même hauteur de référence (1,60 m) et affichés côte à côte. Cette normalisation sert uniquement à la comparaison visuelle ; elle ne modifie aucun fichier source.
+
+### Lancement
+
+Depuis le dossier du prototype :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\serve.ps1
+```
+
+Ouvrir ensuite :
+
+```
+http://127.0.0.1:8773/compare.html
+```
+
+La page nécessite une connexion Internet pour charger le GLB Meshy hébergé sur GitHub. Le VRM et les modules Three.js sont chargés localement. Les deux modèles restent statiques : cette page compare leur géométrie et leur apparence, elle ne réalise ni rigging ni conversion VRM.
