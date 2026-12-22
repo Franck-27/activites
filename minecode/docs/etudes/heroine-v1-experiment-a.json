@@ -1,0 +1,38 @@
+{
+  "variant": "heroine-v1-experiment-a",
+  "source": "heroine-v1.avatar.json",
+  "purpose": "Variante de proportions prudente pour rapprocher l'avatar de la planche de reference.",
+  "safety": "Ne pas remplacer la recette source ni le VRM existant. Importer cette copie comme nouveau projet dans Mazat.",
+  "values": {
+    "eyeSize": 22,
+    "jaw": -12,
+    "chin": -4,
+    "nose": -2,
+    "mouth": 3,
+    "hairVolume": 20
+  },
+  "sculpt": {
+    "preset": "Athletic",
+    "values": {
+      "frame": 25,
+      "bust": 10,
+      "lift": 22,
+      "waist": -30,
+      "hips": 24,
+      "seat": 38,
+      "thighs": 32,
+      "calves": 36
+    }
+  },
+  "unchanged": [
+    "base", "outfit", "style", "rigPreset", "shading", "wear",
+    "locks", "hair", "iris", "eyeColor", "lip", "brow", "browColor",
+    "tints", "textures", "hat", "tone"
+  ],
+  "notes": [
+    "AllHair-ronin est confirme comme Warrior tail dans le catalogue Mazat.",
+    "Les valeurs de visage et de cheveux restent dans la plage documentee de -100 a +100.",
+    "Les valeurs sculpt remplacent seulement les champs explicites; les autres valeurs du preset Athletic sont conservees.",
+    "Ces reglages sont une premiere hypothese visuelle, a valider dans Mazat avant export VRM."
+  ]
+}
