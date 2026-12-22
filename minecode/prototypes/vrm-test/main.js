@@ -166,8 +166,7 @@ let blinkCountdown = 2.4;
 let blinkRemaining = 0;
 const blinkDuration = 0.16;
 let blinkWeight = 0;
-let breathNode = null;
-const breathBaseQuaternion = new THREE.Quaternion();
+const breathBones = [];
 const breathOffsetQuaternion = new THREE.Quaternion();
 const breathAxis = new THREE.Vector3(1, 0, 0);
 
@@ -310,16 +309,31 @@ function onLoaded(gltf) {
   setDiag("VRM", `spec ${vrmExtension.specVersion ?? "?"} — ${vrm.meta?.name ?? "sans nom"}`);
   setDiag("Note", "T-pose : le VRM ne contient aucune animation.");
 
-  // Choisit le meilleur os disponible pour une respiration très discrète.
-  breathNode =
-    vrm.humanoid.getNormalizedBoneNode("upperChest") ??
-    vrm.humanoid.getNormalizedBoneNode("chest") ??
-    vrm.humanoid.getNormalizedBoneNode("spine") ??
-    null;
-  if (breathNode) breathBaseQuaternion.copy(breathNode.quaternion);
+  // Respiration répartie sur la colonne et la cage thoracique.
+  // Les amplitudes restent faibles pour éviter de déformer les épaules ou le cou.
+  const breathingRig = [
+    { bone: "spine", rotation: 0.006, scale: 0 },
+    { bone: "chest", rotation: 0.014, scale: 0.008 },
+    { bone: "upperChest", rotation: 0.022, scale: 0 },
+  ];
+  for (const config of breathingRig) {
+    const node = vrm.humanoid.getNormalizedBoneNode(config.bone);
+    if (!node || breathBones.some((entry) => entry.node === node)) continue;
+    breathBones.push({
+      name: config.bone,
+      node,
+      rotation: config.rotation,
+      scale: config.scale,
+      baseQuaternion: node.quaternion.clone(),
+      baseScale: node.scale.clone(),
+    });
+  }
 
-  setDiag("Idle procédural", "respiration + clignement");
-  setDiag("Os respiration", breathNode?.name ?? "indisponible");
+  setDiag("Idle procédural", "respiration thoracique + clignement");
+  setDiag(
+    "Os respiration",
+    breathBones.map((entry) => entry.name + ":" + entry.node.name).join(", ") || "indisponible"
+  );
 
   frame("three-quarter");
   loadingEl.hidden = true;
@@ -414,7 +428,10 @@ idleEl.addEventListener("change", () => {
 function resetProceduralIdle() {
   blinkWeight = 0;
   blinkRemaining = 0;
-  if (breathNode) breathNode.quaternion.copy(breathBaseQuaternion);
+  for (const entry of breathBones) {
+    entry.node.quaternion.copy(entry.baseQuaternion);
+    entry.node.scale.copy(entry.baseScale);
+  }
   vrm?.expressionManager?.setValue("blink", 0);
 }
 
@@ -423,11 +440,22 @@ function updateProceduralIdle(delta) {
 
   idleTime += delta;
 
-  // Respiration lente : amplitude limitée à environ 0,7 degré.
-  if (breathNode) {
-    const breathAngle = Math.sin((idleTime / 3.8) * Math.PI * 2) * 0.012;
-    breathOffsetQuaternion.setFromAxisAngle(breathAxis, breathAngle);
-    breathNode.quaternion.copy(breathBaseQuaternion).multiply(breathOffsetQuaternion);
+  // Cycle respiratoire lent (4,2 s) : inspiration progressive, expiration douce.
+  // La cage thoracique s'ouvre légèrement, tandis que la colonne accompagne le mouvement.
+  const breathPhase = (idleTime / 4.2) * Math.PI * 2;
+  const inhale = 0.5 - 0.5 * Math.cos(breathPhase);
+  const breathWave = Math.sin(breathPhase);
+
+  for (const entry of breathBones) {
+    const angle = entry.rotation * breathWave;
+    breathOffsetQuaternion.setFromAxisAngle(breathAxis, angle);
+    entry.node.quaternion.copy(entry.baseQuaternion).multiply(breathOffsetQuaternion);
+    const expansion = entry.scale * inhale;
+    entry.node.scale.set(
+      entry.baseScale.x * (1 + expansion),
+      entry.baseScale.y,
+      entry.baseScale.z * (1 + expansion * 1.5)
+    );
   }
 
   // Clignement périodique avec une fermeture/ouverture douce.
