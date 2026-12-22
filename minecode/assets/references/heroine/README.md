@@ -39,3 +39,13 @@ v0.3 reste une base de travail : volumes encore séparés, mains et vêtements s
 Lire `minecode/docs/etudes/guide-creation-heroine-mazat-opencode.md` avant de lancer les étapes. Procéder une étape à la fois et attendre la validation de chaque rapport.
 
 Ne pas présenter un blockout ou une première génération comme un personnage final.
+
+
+## Ressource d'animations humanoïdes
+
+- [Humanoid Clips — dépôt GitHub](https://github.com/IAFahim/humanoid-clips) : bibliothèque open source de clips d'animation humanoïde (marche, course, saut, nage, actions et interactions), publiée sous licence CC0.
+- **Pourquoi la conserver :** une fois l'héroïne dotée d'un squelette et de poids de skinning, ces mouvements pourraient servir de base à son animation et éviter de créer chaque mouvement de zéro.
+- **Limites importantes :** le dépôt fournit des animations et des mannequins FBX, pas un outil d'auto-rigging. Il ne transforme donc pas le GLB Meshy statique en personnage animé, ne fournit pas le rig de l'héroïne ni ses expressions faciales, et ne produit pas directement un VRM. Le package vise Unity ; l'extraction des clips FBX, leur conversion éventuelle en glTF/GLB et leur retargeting vers le rig de l'héroïne devront être validés séparément avant toute intégration dans Three.js.
+- **Licence :** CC0-1.0 selon le dépôt ; vérifier les fichiers et notices de la version effectivement récupérée avant redistribution.
+- **Décision :** ressource à garder en réserve pour la phase animation, après le choix du rig et la validation du modèle VRM. Ne pas ajouter Unity comme dépendance au moteur Mine Code.
+- [Évaluation technique et pistes d'intégration](../../docs/etudes/ressource-humanoid-clips.md).
