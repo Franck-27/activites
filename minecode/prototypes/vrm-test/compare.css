@@ -1,0 +1,23 @@
+.model-label {
+  position: fixed;
+  z-index: 5;
+  top: 16px;
+  padding: 8px 13px;
+  min-width: 150px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 9px;
+  background: rgba(18,22,28,.78);
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,.24);
+}
+.model-label strong, .model-label span { display:block; }
+.model-label strong { font-size: 13px; }
+.model-label span { color: #aab5c2; font-size: 11px; }
+.label-vrm { left: 50%; transform: translateX(-100%); margin-left: -12px; }
+.label-meshy { left: 50%; margin-left: 12px; }
+@media (max-width: 720px) {
+  .model-label { top: auto; bottom: 124px; min-width: 120px; padding: 6px 8px; }
+  .label-vrm { left: 12px; transform:none; margin:0; }
+  .label-meshy { left:auto; right:12px; margin:0; }
+}
