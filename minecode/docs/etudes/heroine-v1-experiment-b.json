@@ -1,0 +1,21 @@
+{
+  "variant": "heroine-v1-experiment-b",
+  "source": "heroine-v1-experiment-a.avatar.json",
+  "purpose": "Tester l'ajout d'une ceinture sans modifier les proportions ni les autres éléments validés de la variante A.",
+  "safety": "Copie expérimentale indépendante. Ne pas remplacer A ni la recette source.",
+  "wear": {
+    "AccessoryWaist": "Bottoms-d273f9f381ebe19d"
+  },
+  "unchanged": [
+    "base", "outfit", "style", "rigPreset", "shading", "values", "sculpt",
+    "Tops", "Bottoms", "AccessoryArm", "Shoes", "locks", "hair", "iris",
+    "eyeColor", "lip", "brow", "browColor", "tints", "textures", "hat", "tone"
+  ],
+  "notes": [
+    "Bottoms-d273f9f381ebe19d est identifié dans le catalogue Mazat comme Utility belt.",
+    "Le code Mazat mappe explicitement cette pièce au slot AccessoryWaist.",
+    "La ceinture est ajoutée sans changer la jupe Bottoms-104 ni la chemise Tops-Oxford.",
+    "Aucune teinte n'est forcée : la couleur native de la pièce sera évaluée dans Studio avant toute retouche.",
+    "Les jupes alternatives repérées dans le catalogue ne sont pas substituées dans cette première B : leur rendu doit être comparé visuellement pour éviter une régression."
+  ]
+}
