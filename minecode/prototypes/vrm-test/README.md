@@ -73,6 +73,7 @@ Le serveur HTTP est nécessaire : les modules ES et le `fetch` du VRM ne fonctio
 
 ## Notes
 
-- Le VRM ne contient **aucune animation** : le personnage est affiché en T-pose. C'est attendu à cette étape.
+- Le VRM ne contient **aucune animation intégrée**. Le prototype ajoute un idle procédural léger : respiration discrète du torse et clignements via l’expression VRM `blink`. Il peut être désactivé dans les contrôles.
+- La pose des bras reste celle du VRM source (T-pose) : leur abaissement sera traité séparément après inspection des axes et amplitudes des os, pour éviter une torsion incorrecte du rig.
 - Les textures sont embarquées dans le GLB ; aucun fichier de texture externe n'est nécessaire.
 - Le prototype est isolé sous `E:\Perso\minecode\.tmp\vrm-test`. Les dépôts `activites` et `mazat` ne sont pas modifiés.
