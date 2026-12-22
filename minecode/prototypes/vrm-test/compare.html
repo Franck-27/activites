@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mine Code — comparaison VRM / Meshy GLB</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./compare.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/",
+      "@pixiv/three-vrm": "./vendor/three-vrm/three-vrm.module.min.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Comparaison des deux héroïnes en 3D"></canvas>
+  <div id="loading" class="panel loading"><strong>Chargement des deux modèles…</strong><span id="progress">Initialisation</span></div>
+  <div id="error" class="banner" hidden role="alert"></div>
+
+  <aside id="diagnostic" class="panel diagnostic">
+    <h1>Comparaison des modèles</h1>
+    <p id="status" class="status">Initialisation…</p>
+    <div id="diag"></div>
+  </aside>
+
+  <div class="model-label label-vrm"><strong>VRM Mazat</strong><span>Référence actuelle</span></div>
+  <div class="model-label label-meshy"><strong>Meshy GLB</strong><span>Nouveau modèle</span></div>
+
+  <nav class="panel controls" aria-label="Contrôles de caméra">
+    <div class="row">
+      <button type="button" data-view="front">Face</button>
+      <button type="button" data-view="three-quarter">Trois-quarts</button>
+      <button type="button" data-view="profile">Profil</button>
+      <button type="button" data-view="back">Dos</button>
+      <button type="button" id="reset">Réinitialiser</button>
+    </div>
+    <div class="row options">
+      <label><input id="auto-rotate" type="checkbox" /> Rotation auto</label>
+      <label><input id="toggle-grid" type="checkbox" checked /> Grille</label>
+      <label><input id="toggle-axes" type="checkbox" /> Axes</label>
+    </div>
+  </nav>
+
+  <script type="module" src="./compare.js"></script>
+</body>
+</html>
