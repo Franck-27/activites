@@ -1,8 +1,8 @@
 # Guide pas à pas — héroïne Mine Code V1 avec Mazat et OpenCode
 
-Date : 21 décembre 2026  
-Branche : `three-version`  
-Répertoire de travail : `minecode/assets/references/heroine/`
+Date : 22 décembre 2026  
+Branche GitHub Mine Code : `three-version`  
+Racine de travail locale : `E:\\Perso\\minecode`
 
 ## 1. Objectif et décisions verrouillées
 
@@ -51,8 +51,12 @@ Edge est déjà disponible. Playwright pourra être envisagé plus tard seulemen
 
 ## 3. Règles de sécurité et périmètre
 
-- Cloner Mazat dans un dossier isolé, par exemple `Documents/MineCode-Mazat-Work`.
-- Ne jamais cloner Mazat à l'intérieur du dépôt Mine Code.
+- Utiliser exclusivement le lecteur `E:` pour les dépôts, dépendances, caches et exports de ce travail, dans la mesure où les outils le permettent.
+- Racine locale : `E:\\Perso\\minecode`.
+- Cloner le dépôt Mine Code dans `E:\\Perso\\minecode\\activites` (branche `three-version`).
+- Cloner Mazat séparément dans `E:\\Perso\\minecode\\mazat` ; les deux dépôts sont frères et Mazat n'est pas imbriqué dans Mine Code.
+- Avant toute écriture, vérifier l'espace libre du lecteur E:, l'existence des dossiers et ne jamais écraser un dossier existant.
+- Ne pas installer les outils ou dépendances sur C: volontairement. Si un installateur Windows impose C: ou si un cache ne peut pas être redirigé, s'arrêter et demander une décision.
 - Ne pas modifier le code applicatif Mine Code pendant la création du personnage.
 - Ne pas écraser un dossier existant.
 - Ne pas lancer de mise à jour générale de l'environnement.
@@ -65,30 +69,42 @@ Studio : https://mazat.maravilla.fun/studio/
 
 ## 0.1. Déposer l'image de référence
 
-Le PNG généré dans la conversation ChatGPT doit être enregistré localement dans le dossier du dépôt :
-`minecode/assets/references/heroine/heroine-v1-reference.png`.
+Le PNG généré dans la conversation ChatGPT doit être enregistré localement dans :
+`E:\\Perso\\minecode\\activites\\minecode\\assets\\references\\heroine\\heroine-v1-reference.png`.
 
 Cette image n'est pas encore présente comme fichier binaire dans GitHub. Enregistre l'image affichée dans cette conversation sous ce nom exact, puis demande à OpenCode de vérifier sa présence. Si elle n'est pas au bon endroit, OpenCode doit te demander de la copier ; il ne doit pas fabriquer une image de remplacement.
 
-Après clonage, OpenCode pourra committer ce PNG avec les documents si le dépôt local est propre et que la branche active est bien `three-version`. Avant le commit, il doit montrer le statut Git et la liste précise des fichiers qui seront ajoutés. Ne jamais inclure d'autres fichiers de travail ou exports temporaires.
+OpenCode ne connaît pas encore ce dépôt : lui communiquer explicitement l'URL `https://github.com/Franck-27/activites.git` et la branche `three-version`. Après clonage, il pourra committer le PNG seulement si l'utilisateur l'autorise, si le dépôt local est propre et si la branche active est bien `three-version`. Avant le commit, il doit montrer le statut Git et la liste précise des fichiers qui seront ajoutés. Ne jamais inclure d'autres fichiers de travail ou exports temporaires.
 
 ## 4. Déroulement guidé — prompts à envoyer à OpenCode
 
-### Étape 0 — Vérifier les prérequis (maintenant)
+### Étape 0 — Vérifier le lecteur E: et les prérequis (maintenant)
 
-Envoyer :
+Envoyer ce prompt en premier. OpenCode ne connaît pas encore le dépôt GitHub : l'URL et la branche sont données explicitement ci-dessous.
 
-> Vérifie l'environnement Windows sans rien installer ni modifier. Exécute node --version, npm --version et git --version. Vérifie la mémoire disponible et la capacité WebGL 2 si cela peut être fait sans installer de logiciel. Indique les versions et les éventuels prérequis manquants pour Mazat. Ne lance aucune installation. Termine par un rapport et attends.
+> Nous préparons Mine Code et Mazat sur Windows. Je veux utiliser le lecteur E: exclusivement pour les dossiers de travail : racine `E:\\Perso\\minecode`. Ne crée, ne télécharge et n'installe encore rien. Vérifie que le lecteur E: existe, son espace libre, les droits d'accès, et l'état des dossiers `E:\\Perso\\minecode`, `E:\\Perso\\minecode\\activites` et `E:\\Perso\\minecode\\mazat`. Vérifie aussi `node --version`, `npm --version` et `git --version`. Indique si Git semble pouvoir accéder à GitHub ; ne demande ni ne collecte de mot de passe ou jeton. Dépôt Mine Code : `https://github.com/Franck-27/activites.git`, branche `three-version`. Dépôt Mazat : `https://github.com/maravillalabs/mazat.git`. Ne lance aucun clonage, aucune installation et aucune modification. Rapporte les résultats et attends.
 
-**Point d'arrêt :** transmettre le rapport avant d'installer quoi que ce soit. Si Git ou Node manque, installer uniquement l'élément manquant, puis revérifier.
+**Point d'arrêt :** transmettre le rapport. Si E: manque d'espace ou si un dossier existe déjà, décider de la suite avant toute écriture. Si GitHub demande une authentification, OpenCode doit signaler le message exact et attendre ; ne jamais coller de secret dans le chat.
 
-### Étape 1 — Cloner Mazat et installer ses dépendances
+### Étape 1 — Récupérer le dépôt Mine Code et ses instructions
 
 À envoyer après validation de l'étape 0 :
 
-> Prépare Mazat dans un dossier indépendant Documents/MineCode-Mazat-Work. Si le dossier existe, ne l'écrase pas et propose un autre nom. Clone https://github.com/maravillalabs/mazat.git. Identifie le gestionnaire de paquets à partir des fichiers du dépôt. Installe les dépendances avec la commande reproductible correspondant au lockfile (npm ci seulement si package-lock.json est présent). Ne touche pas au dépôt Mine Code. N'installe ni Playwright ni Blender. Ne génère aucun avatar. Rapporte le chemin, la branche, le commit, les commandes exécutées, les avertissements et les commandes de lancement. Arrête-toi.
+> Récupère le dépôt Mine Code depuis `https://github.com/Franck-27/activites.git`, branche `three-version`, dans `E:\\Perso\\minecode\\activites`. Si le dossier existe déjà, ne l'écrase pas : inspecte-le et rapporte son état Git avant toute action. Si GitHub nécessite une authentification, arrête-toi et explique comment je peux m'authentifier avec Git Credential Manager ou le navigateur, sans me demander de transmettre un jeton. Après clonage, vérifie le dépôt distant, la branche et le commit. Lis ensuite `minecode/docs/etudes/guide-creation-heroine-mazat-opencode.md` et `minecode/docs/etudes/fiche-technique-heroine-v1.md`. Ne modifie aucun fichier, ne lance aucune installation. Arrête-toi avec un rapport.
 
-**Point d'arrêt :** vérifier le rapport avant de lancer Mazat.
+**Point d'arrêt :** confirmer que le bon dépôt et la bonne branche sont accessibles.
+
+### Étape 1 bis — Préparer l'image de référence
+
+Enregistrer le PNG dans `E:\\Perso\\minecode\\activites\\minecode\\assets\\references\\heroine\\heroine-v1-reference.png`. Demander à OpenCode de vérifier le fichier, sa taille et son format. Ne pas lui demander de recréer l'image. Le commit de l'image sera une opération distincte, après vérification du statut Git et autorisation explicite.
+
+### Étape 1 ter — Cloner Mazat et installer ses dépendances
+
+À envoyer après validation de l'accès au dépôt Mine Code :
+
+> Clone le dépôt officiel Mazat `https://github.com/maravillalabs/mazat.git` dans `E:\\Perso\\minecode\\mazat`. Ce dossier doit être frère de `activites`, jamais imbriqué dedans. Si le dossier existe, ne l'écrase pas. Vérifie le lockfile et le gestionnaire de paquets avant installation. Installe les dépendances dans la mesure du possible sur E: (projet et caches npm/pnpm/yarn). N'utilise `npm ci` que si `package-lock.json` existe. Ne touche pas au dépôt Mine Code. N'installe ni Playwright ni Blender. Ne génère aucun avatar. Rapporte les chemins, la branche, le commit, les commandes, les avertissements et les éventuels fichiers qui auraient été écrits sur C:. Arrête-toi.
+
+**Point d'arrêt :** vérifier l'installation avant de lancer Mazat. Si une dépendance ou un outil veut écrire sur C: de façon importante ou inévitable, s'arrêter et demander.
 
 ### Étape 2 — Lire les compétences et vérifier le lancement
 
@@ -169,6 +185,14 @@ Le personnage ne sera déclaré final qu'après validation visuelle et vérifica
 - Image de référence : `minecode/assets/references/heroine/heroine-v1-reference.png` (à ajouter au dépôt avec le binaire image).
 - Dossier des références : `minecode/assets/references/heroine/`
 
-## 8. Principe de travail
+## 8. Gestion de l'espace disque
+
+- Tous les dépôts et livrables de ce projet doivent être sous `E:\\Perso\\minecode`.
+- Dossiers attendus : `E:\\Perso\\minecode\\activites` (Mine Code) et `E:\\Perso\\minecode\\mazat` (Mazat).
+- Configurer les caches de paquets sur E: si cela est pris en charge, sans modifier globalement l'environnement Windows.
+- Ne pas déplacer le profil utilisateur, OpenCode ou Edge ; leurs installations existantes peuvent rester sur C:.
+- Ne pas supposer que toutes les dépendances peuvent éviter C:. Signaler les exceptions avant de continuer.
+
+## 9. Principe de travail
 
 Une étape à la fois. OpenCode exécute uniquement l'étape demandée, rend compte, puis attend. L'utilisateur transmet le rapport à ChatGPT pour validation et préparation du prompt suivant. Aucun passage automatique à l'étape suivante.
