@@ -38,6 +38,10 @@ Les couleurs ci-dessous sont des directions visuelles à ajuster sur les matéri
 
 Les identifiants précis des pièces, couleurs et finishes doivent être lus dans le catalogue Mazat local ; ne pas les deviner.
 
+## Emplacement de travail Windows
+
+Tous les fichiers de travail doivent être placés sous `E:\\Perso\\minecode` : dépôt Mine Code dans `E:\\Perso\\minecode\\activites`, dépôt Mazat dans `E:\\Perso\\minecode\\mazat`. Ne pas imbriquer Mazat dans le dépôt Mine Code.
+
 ## Formats livrables
 
 1. `.avatar.json` : source éditable.
