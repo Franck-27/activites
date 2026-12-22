@@ -25,6 +25,7 @@ const diagEl = document.querySelector("#diag");
 const autoRotateEl = document.querySelector("#auto-rotate");
 const gridEl = document.querySelector("#toggle-grid");
 const axesEl = document.querySelector("#toggle-axes");
+const idleEl = document.querySelector("#toggle-idle");
 
 // ---------------------------------------------------------------------------
 // Diagnostic
@@ -156,6 +157,19 @@ const modelSize = new THREE.Vector3(1, 1, 1);
 const modelCenter = new THREE.Vector3(0, 0.8, 0);
 let loadStarted = 0;
 let loaded = false;
+
+// Animation procédurale légère : respiration du torse et clignements.
+// La pose des bras reste volontairement inchangée à ce stade.
+let idleEnabled = true;
+let idleTime = 0;
+let blinkCountdown = 2.4;
+let blinkRemaining = 0;
+const blinkDuration = 0.16;
+let blinkWeight = 0;
+let breathNode = null;
+const breathBaseQuaternion = new THREE.Quaternion();
+const breathOffsetQuaternion = new THREE.Quaternion();
+const breathAxis = new THREE.Vector3(1, 0, 0);
 
 // Accès de diagnostic pour les vérifications dans la console (prototype isolé).
 window.__vrmTest = {
@@ -296,10 +310,21 @@ function onLoaded(gltf) {
   setDiag("VRM", `spec ${vrmExtension.specVersion ?? "?"} — ${vrm.meta?.name ?? "sans nom"}`);
   setDiag("Note", "T-pose : le VRM ne contient aucune animation.");
 
+  // Choisit le meilleur os disponible pour une respiration très discrète.
+  breathNode =
+    vrm.humanoid.getNormalizedBoneNode("upperChest") ??
+    vrm.humanoid.getNormalizedBoneNode("chest") ??
+    vrm.humanoid.getNormalizedBoneNode("spine") ??
+    null;
+  if (breathNode) breathBaseQuaternion.copy(breathNode.quaternion);
+
+  setDiag("Idle procédural", "respiration + clignement");
+  setDiag("Os respiration", breathNode?.name ?? "indisponible");
+
   frame("three-quarter");
   loadingEl.hidden = true;
   loaded = true;
-  setStatus("Chargé — T-pose (aucune animation dans le VRM)", "ok");
+  setStatus("Chargé — idle procédural activé", "ok");
 
   console.info("[vrm-test] Three.js r" + THREE.REVISION);
   console.info("[vrm-test] three-vrm " + THREE_VRM_VERSION);
@@ -380,6 +405,48 @@ axesEl.addEventListener("change", () => {
   axes.visible = axesEl.checked;
 });
 
+idleEl.addEventListener("change", () => {
+  idleEnabled = idleEl.checked;
+  if (!idleEnabled) resetProceduralIdle();
+  setDiag("Idle procédural", idleEnabled ? "activé" : "désactivé");
+});
+
+function resetProceduralIdle() {
+  blinkWeight = 0;
+  blinkRemaining = 0;
+  if (breathNode) breathNode.quaternion.copy(breathBaseQuaternion);
+  vrm?.expressionManager?.setValue("blink", 0);
+}
+
+function updateProceduralIdle(delta) {
+  if (!vrm || !idleEnabled) return;
+
+  idleTime += delta;
+
+  // Respiration lente : amplitude limitée à environ 0,7 degré.
+  if (breathNode) {
+    const breathAngle = Math.sin((idleTime / 3.8) * Math.PI * 2) * 0.012;
+    breathOffsetQuaternion.setFromAxisAngle(breathAxis, breathAngle);
+    breathNode.quaternion.copy(breathBaseQuaternion).multiply(breathOffsetQuaternion);
+  }
+
+  // Clignement périodique avec une fermeture/ouverture douce.
+  if (blinkRemaining > 0) {
+    blinkRemaining = Math.max(0, blinkRemaining - delta);
+    const progress = 1 - blinkRemaining / blinkDuration;
+    blinkWeight = Math.sin(progress * Math.PI);
+  } else {
+    blinkWeight = 0;
+    blinkCountdown -= delta;
+    if (blinkCountdown <= 0) {
+      blinkRemaining = blinkDuration;
+      blinkCountdown = 2.8 + Math.random() * 2.4;
+    }
+  }
+
+  vrm.expressionManager?.setValue("blink", blinkWeight);
+}
+
 // ---------------------------------------------------------------------------
 // Boucle de rendu
 // ---------------------------------------------------------------------------
@@ -395,7 +462,10 @@ function animate() {
 
   timer.update();
   const delta = Math.min(timer.getDelta(), 0.1);
-  if (vrm) vrm.update(delta); // humanoid, lookAt, expressions, spring bones, matériaux
+  if (vrm) {
+    vrm.update(delta); // humanoid, lookAt, expressions, spring bones, matériaux
+    updateProceduralIdle(delta);
+  }
   controls.update();
   renderer.render(scene, camera);
 
